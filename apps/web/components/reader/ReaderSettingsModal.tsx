@@ -1,14 +1,40 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from '../../i18n/navigation';
 import type { ReaderPreferences } from '../../data/bible/types';
+import { applyThemeWithTransition } from '../../lib/theme/themeTransition';
 import styles from './ReaderSettingsModal.module.css';
+
+export interface ReaderSettingsToolActions {
+  isFullscreen: boolean;
+  onToggleFullscreen: () => void;
+  isCurrentChapterCompleted: boolean;
+  onToggleCompleted: () => void;
+  isParallel: boolean;
+  onToggleParallel: () => void;
+  isAudioOpen: boolean;
+  onToggleAudio: () => void;
+  crossRefCount: number;
+  onOpenRefs: () => void;
+  onOpenWordStudy: () => void;
+  isAutoScrolling: boolean;
+  onToggleAutoScroll: () => void;
+  onOpenContext: () => void;
+  vamsavaliLabel: string;
+  onOpenVamsavali: () => void;
+  focusEnabled: boolean;
+  focusWpm: number;
+  onToggleFocus: () => void;
+  onOpenVoiceNav: () => void;
+}
 
 interface ReaderSettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   preferences: ReaderPreferences;
   onUpdate: (partial: Partial<ReaderPreferences>) => void;
+  tools?: ReaderSettingsToolActions;
 }
 
 export function ReaderSettingsModal({
@@ -16,7 +42,26 @@ export function ReaderSettingsModal({
   onClose,
   preferences,
   onUpdate,
+  tools,
 }: ReaderSettingsModalProps) {
+  const [activeTheme, setActiveTheme] = useState<'light' | 'dark' | 'glass'>(
+    'light',
+  );
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      if (current === 'dark' || current === 'glass') {
+        setActiveTheme(current);
+      } else {
+        setActiveTheme('light');
+      }
+    };
+    syncTheme();
+    window.addEventListener('ub-theme-change', syncTheme);
+    return () => window.removeEventListener('ub-theme-change', syncTheme);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -26,6 +71,16 @@ export function ReaderSettingsModal({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  const handleSelectTheme = (nextTheme: 'light' | 'dark' | 'glass') => {
+    setActiveTheme(nextTheme);
+    try {
+      localStorage.setItem('understand_bible_ui_theme', nextTheme);
+    } catch {
+      // Ignore storage errors
+    }
+    applyThemeWithTransition(nextTheme);
+  };
 
   if (!isOpen) return null;
 
@@ -52,7 +107,7 @@ export function ReaderSettingsModal({
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
-            <span>Reader Appearance & Zoom</span>
+            <span>Reader Settings &amp; Study Tools</span>
           </h2>
           <button
             type="button"
@@ -75,6 +130,165 @@ export function ReaderSettingsModal({
         </div>
 
         <div className={styles.body}>
+          {tools && (
+            <div className={styles.settingGroup}>
+              <div className={styles.labelRow}>
+                <span>Study Tools &amp; Reading Mode</span>
+                <button
+                  type="button"
+                  className={`${styles.inlinePillBtn} ${tools.isFullscreen ? styles.inlinePillBtnActive : ''}`}
+                  onClick={() => {
+                    tools.onToggleFullscreen();
+                    onClose();
+                  }}
+                >
+                  {tools.isFullscreen ? '✕ Exit Full Screen' : '⛶ Full Screen'}
+                </button>
+              </div>
+              <div className={styles.toolsGrid}>
+                <button
+                  type="button"
+                  className={`${styles.toolGridBtn} ${tools.isCurrentChapterCompleted ? styles.toolGridBtnActive : ''}`}
+                  onClick={() => {
+                    tools.onToggleCompleted();
+                    onClose();
+                  }}
+                >
+                  <span>
+                    {tools.isCurrentChapterCompleted
+                      ? '✓ Completed'
+                      : '○ Complete'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolGridBtn} ${tools.isParallel ? styles.toolGridBtnActive : ''}`}
+                  onClick={() => {
+                    tools.onToggleParallel();
+                    onClose();
+                  }}
+                >
+                  <span>Parallel View</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolGridBtn} ${tools.isAudioOpen ? styles.toolGridBtnActive : ''}`}
+                  onClick={() => {
+                    tools.onToggleAudio();
+                    onClose();
+                  }}
+                >
+                  <span>Audio Bible</span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.toolGridBtn}
+                  onClick={() => {
+                    onClose();
+                    tools.onOpenRefs();
+                  }}
+                >
+                  <span>
+                    Refs{tools.crossRefCount ? ` (${tools.crossRefCount})` : ''}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.toolGridBtn}
+                  onClick={() => {
+                    onClose();
+                    tools.onOpenWordStudy();
+                  }}
+                >
+                  <span>Word Study</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolGridBtn} ${tools.isAutoScrolling ? styles.toolGridBtnActive : ''}`}
+                  onClick={() => {
+                    tools.onToggleAutoScroll();
+                    onClose();
+                  }}
+                >
+                  <span>
+                    {tools.isAutoScrolling ? 'Pause Scroll' : 'Auto-Scroll'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.toolGridBtn}
+                  onClick={() => {
+                    onClose();
+                    tools.onOpenContext();
+                  }}
+                >
+                  <span>Context (9D)</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="reader-vamsavali-btn"
+                  className={styles.toolGridBtn}
+                  onClick={() => {
+                    onClose();
+                    tools.onOpenVamsavali();
+                  }}
+                >
+                  <span>{tools.vamsavaliLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolGridBtn} ${tools.focusEnabled ? styles.toolGridBtnActive : ''}`}
+                  onClick={() => {
+                    onClose();
+                    tools.onToggleFocus();
+                  }}
+                >
+                  <span>
+                    {tools.focusEnabled
+                      ? `Focus (${tools.focusWpm} WPM)`
+                      : 'Adaptive Focus'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.toolGridBtn}
+                  onClick={() => {
+                    onClose();
+                    tools.onOpenVoiceNav();
+                  }}
+                >
+                  <span>Voice Nav</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Theme Switcher */}
+          <div className={styles.settingGroup}>
+            <div className={styles.labelRow}>
+              <span>Theme</span>
+              <span className={styles.valueTag}>{activeTheme}</span>
+            </div>
+            <div className={styles.buttonRow}>
+              {(
+                [
+                  { id: 'light', label: 'Normal' },
+                  { id: 'dark', label: 'Dark' },
+                  { id: 'glass', label: 'Liquid Glass' },
+                ] as const
+              ).map((themeOpt) => (
+                <button
+                  key={themeOpt.id}
+                  type="button"
+                  className={`${styles.optionBtn} ${activeTheme === themeOpt.id ? styles.optionBtnActive : ''}`}
+                  onClick={() => handleSelectTheme(themeOpt.id)}
+                >
+                  {themeOpt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* 1. Font Size / Zoom */}
           <div className={styles.settingGroup}>
             <div className={styles.labelRow}>
@@ -286,6 +500,16 @@ export function ReaderSettingsModal({
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className={styles.footerLinks}>
+            <Link
+              href="/settings"
+              className={styles.fullSettingsLink}
+              onClick={onClose}
+            >
+              Open Full App Settings →
+            </Link>
           </div>
         </div>
       </div>

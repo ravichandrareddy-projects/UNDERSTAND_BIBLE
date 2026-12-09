@@ -532,7 +532,8 @@ function safeFitBounds(
     return;
   }
   map.fitBounds(bounds, {
-    padding,
+    paddingTopLeft: [padding[0], Math.max(padding[1], 58)],
+    paddingBottomRight: padding,
     maxZoom: Math.min(maxZoom, map.getMaxZoom()),
     animate,
   });
@@ -576,6 +577,13 @@ function fitMapToContext(
   map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, {
     animate: animate && isMapVisible(map),
   });
+}
+
+function getPrimaryWaypointRefText(wp: MapJourneyWaypoint): string {
+  const candidate =
+    wp.scriptureRef ??
+    (wp.verses && wp.verses.length > 0 ? wp.verses[0] : null);
+  return candidate ? formatPlainVerseRef(candidate) : '';
 }
 
 function renderHistoricalLabels(
@@ -671,6 +679,130 @@ function renderJourneyArrows(
   }
 }
 
+function renderJourneyStopLabels(
+  map: L.Map,
+  labelsLayer: L.LayerGroup,
+  journey: MapJourney | null | undefined,
+  activeWaypointIndex: number | null | undefined,
+  visible: boolean,
+  isFullscreen: boolean,
+  onSelectWaypoint?: (index: number) => void,
+): void {
+  labelsLayer.clearLayers();
+  if (!visible || !journey || journey.waypoints.length === 0) return;
+
+  const zoom = map.getZoom();
+  const waypoints = journey.waypoints;
+  // Always label START, END & active stop; reveal intermediate stops when zoomed in or fullscreen
+  const showAllZoomed = isFullscreen ? zoom >= 5 : zoom >= 6;
+  const allowTightStacking = zoom >= 9;
+
+  const placedBoxes: Array<{
+    minX: number;
+    maxX: number;
+    minY: number;
+    maxY: number;
+  }> = [];
+  const candidateOffsets: Array<{ dx: number; dy: number; dirClass: string }> =
+    [
+      { dx: 14, dy: -16, dirClass: 'ub-stop-ref-ne' },
+      { dx: 14, dy: 16, dirClass: 'ub-stop-ref-se' },
+      { dx: -14, dy: -16, dirClass: 'ub-stop-ref-nw' },
+      { dx: -14, dy: 16, dirClass: 'ub-stop-ref-sw' },
+    ];
+
+  const orderedIndices: number[] = [];
+  if (
+    typeof activeWaypointIndex === 'number' &&
+    activeWaypointIndex >= 0 &&
+    activeWaypointIndex < waypoints.length
+  ) {
+    orderedIndices.push(activeWaypointIndex);
+  }
+  if (!orderedIndices.includes(0)) orderedIndices.push(0);
+  if (waypoints.length > 1 && !orderedIndices.includes(waypoints.length - 1)) {
+    orderedIndices.push(waypoints.length - 1);
+  }
+  if (showAllZoomed) {
+    for (let i = 1; i < waypoints.length - 1; i += 1) {
+      if (!orderedIndices.includes(i)) orderedIndices.push(i);
+    }
+  }
+
+  for (const idx of orderedIndices) {
+    const wp = waypoints[idx]!;
+    const refText = getPrimaryWaypointRefText(wp);
+    const title = getWaypointTitle(wp);
+    if (!title && !refText) continue;
+
+    const pt = map.latLngToLayerPoint([wp.lat, wp.lon]);
+    const badgeText = getWaypointBadgeText(wp, idx, waypoints.length);
+    const titleLine =
+      badgeText === 'START' || badgeText === 'END'
+        ? `${badgeText} · ${title}`
+        : `${badgeText}. ${title}`;
+    const estWidth = Math.min(
+      210,
+      Math.max(titleLine.length, refText.length) * 6.6 + 22,
+    );
+    const estHeight = refText ? 34 : 22;
+
+    const isPriority =
+      idx === activeWaypointIndex || idx === 0 || idx === waypoints.length - 1;
+
+    let chosenOffset = candidateOffsets[idx % candidateOffsets.length]!;
+    let fits = false;
+
+    for (const offset of candidateOffsets) {
+      const boxMinX =
+        offset.dx > 0 ? pt.x + offset.dx : pt.x + offset.dx - estWidth;
+      const boxMaxX = boxMinX + estWidth;
+      const boxMinY =
+        offset.dy < 0 ? pt.y + offset.dy - estHeight : pt.y + offset.dy;
+      const boxMaxY = boxMinY + estHeight;
+
+      const overlaps = placedBoxes.some(
+        (b) =>
+          boxMinX < b.maxX + 6 &&
+          boxMaxX > b.minX - 6 &&
+          boxMinY < b.maxY + 4 &&
+          boxMaxY > b.minY - 4,
+      );
+      if (!overlaps) {
+        chosenOffset = offset;
+        placedBoxes.push({
+          minX: boxMinX,
+          maxX: boxMaxX,
+          minY: boxMinY,
+          maxY: boxMaxY,
+        });
+        fits = true;
+        break;
+      }
+    }
+
+    if (!fits && !isPriority && !allowTightStacking) continue;
+
+    const isActive = idx === activeWaypointIndex;
+    const icon = L.divIcon({
+      className: 'ub-stop-ref-wrapper',
+      iconSize: [0, 0],
+      iconAnchor: [-chosenOffset.dx, -chosenOffset.dy],
+      html: `<div class="ub-stop-ref-card ${chosenOffset.dirClass} ${isActive ? 'ub-stop-ref-active' : ''}"><span class="ub-stop-ref-place">${escapeHtml(titleLine)}</span>${refText ? `<span class="ub-stop-ref-verse">${escapeHtml(refText)}</span>` : ''}</div>`,
+    });
+
+    const labelMarker = L.marker([wp.lat, wp.lon], {
+      icon,
+      pane: 'ubStopLabelsPane',
+      zIndexOffset: isActive ? 1150 : isPriority ? 950 : 750,
+    });
+    labelMarker.on('click', () => {
+      onSelectWaypoint?.(idx);
+    });
+    labelMarker.addTo(labelsLayer);
+  }
+}
+
 /**
  * Real interactive Leaflet biblical antiquity map supporting historical base
  * layers (Ancient Atlas, NT/Roman Era, Earth Relief, Satellite), subtle
@@ -697,6 +829,7 @@ export function RealInteractiveBibleMap({
   const placesLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyArrowsLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const journeyStopLabelsLayerGroupRef = useRef<L.LayerGroup | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
   const [tileLayerId, setTileLayerId] =
@@ -704,6 +837,8 @@ export function RealInteractiveBibleMap({
   const [eraLabelsMode, setEraLabelsMode] = useState<'auto' | 'on' | 'off'>(
     'auto',
   );
+  const [showVerseLabels, setShowVerseLabels] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentZoom, setCurrentZoom] = useState<number>(DEFAULT_ZOOM);
   const [tileNotice, setTileNotice] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
@@ -726,6 +861,8 @@ export function RealInteractiveBibleMap({
     activeWaypointIndex,
     onSelectWaypoint,
     effectiveShowLabels,
+    showVerseLabels,
+    isFullscreen,
   });
   latestPropsRef.current = {
     places,
@@ -736,6 +873,8 @@ export function RealInteractiveBibleMap({
     activeWaypointIndex,
     onSelectWaypoint,
     effectiveShowLabels,
+    showVerseLabels,
+    isFullscreen,
   };
 
   const prevSelectedPlaceIdRef = useRef<string | null>(selectedPlaceId);
@@ -768,6 +907,7 @@ export function RealInteractiveBibleMap({
       zoom: DEFAULT_ZOOM,
       minZoom: 2,
       maxZoom: 17,
+      preferCanvas: true,
       zoomControl: false,
       attributionControl: true,
       dragging: true,
@@ -785,11 +925,15 @@ export function RealInteractiveBibleMap({
     labelsPane.style.zIndex = '350';
     labelsPane.style.pointerEvents = 'none';
 
+    const stopLabelsPane = map.createPane('ubStopLabelsPane');
+    stopLabelsPane.style.zIndex = '660';
+
     const baseGroup = L.layerGroup().addTo(map);
     const eraLabelsGroup = L.layerGroup().addTo(map);
     const placesGroup = L.layerGroup().addTo(map);
     const journeyGroup = L.layerGroup().addTo(map);
     const arrowsGroup = L.layerGroup().addTo(map);
+    const stopLabelsGroup = L.layerGroup().addTo(map);
 
     mapRef.current = map;
     baseLayerGroupRef.current = baseGroup;
@@ -797,6 +941,7 @@ export function RealInteractiveBibleMap({
     placesLayerGroupRef.current = placesGroup;
     journeyLayerGroupRef.current = journeyGroup;
     journeyArrowsLayerGroupRef.current = arrowsGroup;
+    journeyStopLabelsLayerGroupRef.current = stopLabelsGroup;
 
     fitMapToContext(map, latestPropsRef.current, false);
     setCurrentZoom(Math.round(map.getZoom()));
@@ -811,6 +956,15 @@ export function RealInteractiveBibleMap({
         arrowsGroup,
         current.activeJourney,
         current.activeWaypointIndex,
+        current.onSelectWaypoint,
+      );
+      renderJourneyStopLabels(
+        map,
+        stopLabelsGroup,
+        current.activeJourney,
+        current.activeWaypointIndex,
+        current.showVerseLabels,
+        current.isFullscreen,
         current.onSelectWaypoint,
       );
     };
@@ -903,11 +1057,31 @@ export function RealInteractiveBibleMap({
     let loadedTiles = 0;
     let failedTiles = 0;
 
+    // Fast edge-cached physical relief underlay (~300ms cold) prevents waiting on slower CAWM tiles
+    let reliefUnderlay: L.TileLayer | null = null;
+    if (tileLayerId === 'ancient') {
+      const reliefProvider = TILE_PROVIDERS.relief;
+      reliefUnderlay = L.tileLayer(reliefProvider.url, {
+        minZoom: provider.minZoom,
+        maxNativeZoom: reliefProvider.maxNativeZoom,
+        maxZoom: provider.maxZoom,
+        keepBuffer: 4,
+        updateWhenZooming: false,
+        updateWhenIdle: true,
+        zIndex: 1,
+      });
+      reliefUnderlay.addTo(baseGroup);
+    }
+
     const primaryLayer = L.tileLayer(provider.url, {
       attribution: provider.attribution,
       minZoom: provider.minZoom,
       maxNativeZoom: provider.maxNativeZoom,
       maxZoom: provider.maxZoom,
+      keepBuffer: 4,
+      updateWhenZooming: false,
+      updateWhenIdle: true,
+      zIndex: 2,
     });
 
     const handleTileLoad = () => {
@@ -946,6 +1120,7 @@ export function RealInteractiveBibleMap({
       cancelled = true;
       primaryLayer.off('tileload', handleTileLoad);
       primaryLayer.off('tileerror', handleTileError);
+      reliefUnderlay?.remove();
       baseGroup.clearLayers();
     };
   }, [mapReady, tileLayerId, retryNonce]);
@@ -969,6 +1144,8 @@ export function RealInteractiveBibleMap({
     const hasJourney = Boolean(
       activeJourney && activeJourney.waypoints.length > 0,
     );
+    // Keep journey routes completely clean without green/yellow/red site confidence dots
+    if (hasJourney) return;
 
     for (const place of places) {
       const confidence = resolvePlaceConfidence(place);
@@ -1045,10 +1222,13 @@ export function RealInteractiveBibleMap({
     const map = mapRef.current;
     const journeyGroup = journeyLayerGroupRef.current;
     const arrowsGroup = journeyArrowsLayerGroupRef.current;
-    if (!mapReady || !map || !journeyGroup || !arrowsGroup) return;
+    const stopLabelsGroup = journeyStopLabelsLayerGroupRef.current;
+    if (!mapReady || !map || !journeyGroup || !arrowsGroup || !stopLabelsGroup)
+      return;
 
     journeyGroup.clearLayers();
     arrowsGroup.clearLayers();
+    stopLabelsGroup.clearLayers();
 
     if (!activeJourney || activeJourney.waypoints.length === 0) return;
 
@@ -1128,7 +1308,7 @@ export function RealInteractiveBibleMap({
           className: 'ub-wp-wrapper',
           iconSize: [iconWidth, iconHeight],
           iconAnchor: [iconWidth / 2, iconHeight / 2],
-          html: `<div class="ub-wp-badge ${roleClass} ${isCandidate ? 'ub-wp-candidate' : ''} ${isActive ? 'ub-wp-active' : ''}" ${customStyle}>${escapeHtml(badgeText)}</div>`,
+          html: `<div class="ub-wp-badge ${roleClass} ${isActive ? 'ub-wp-active' : ''}" ${customStyle}>${escapeHtml(badgeText)}</div>`,
         }),
       });
 
@@ -1186,7 +1366,22 @@ export function RealInteractiveBibleMap({
       activeWaypointIndex,
       (idx) => latestPropsRef.current.onSelectWaypoint?.(idx),
     );
-  }, [mapReady, activeJourney, activeWaypointIndex]);
+    renderJourneyStopLabels(
+      map,
+      stopLabelsGroup,
+      activeJourney,
+      activeWaypointIndex,
+      showVerseLabels,
+      isFullscreen,
+      (idx) => latestPropsRef.current.onSelectWaypoint?.(idx),
+    );
+  }, [
+    mapReady,
+    activeJourney,
+    activeWaypointIndex,
+    showVerseLabels,
+    isFullscreen,
+  ]);
 
   // 5. Smooth camera transitions when props change (region, journey, stop, selected place)
   useEffect(() => {
@@ -1321,6 +1516,46 @@ export function RealInteractiveBibleMap({
     fitMapToContext(map, latestPropsRef.current, true);
   }, []);
 
+  // Fullscreen resize sync & Escape shortcut
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const map = mapRef.current;
+    const raf = requestAnimationFrame(() => {
+      map?.invalidateSize({ pan: false });
+      const current = latestPropsRef.current;
+      if (map && journeyStopLabelsLayerGroupRef.current) {
+        renderJourneyStopLabels(
+          map,
+          journeyStopLabelsLayerGroupRef.current,
+          current.activeJourney,
+          current.activeWaypointIndex,
+          current.showVerseLabels,
+          true,
+          current.onSelectWaypoint,
+        );
+      }
+    });
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      cancelAnimationFrame(raf);
+      requestAnimationFrame(() => {
+        mapRef.current?.invalidateSize({ pan: false });
+      });
+    };
+  }, [isFullscreen]);
+
   const tileOptions = useMemo(() => Object.values(TILE_PROVIDERS), []);
 
   const hasJourney = Boolean(
@@ -1329,16 +1564,19 @@ export function RealInteractiveBibleMap({
 
   return (
     <div
-      className={styles.mapFrame}
-      style={height ? { height } : undefined}
+      className={`${styles.mapFrame} ${
+        isFullscreen ? styles.mapFrameFullscreen : ''
+      }`}
+      style={!isFullscreen && height ? { height } : undefined}
       role="region"
       aria-label={ariaLabel}
       data-map-layer={tileLayerId}
       data-map-zoom={currentZoom}
+      data-fullscreen={isFullscreen ? 'true' : 'false'}
     >
       <div ref={containerRef} className={styles.mapCanvas} />
 
-      {/* Top Overlay: Historical Base Map Selector + Era Labels Toggle + Zoom Level */}
+      {/* Top Overlay: Historical Base Map Selector + Era Labels + Verse Refs + Full Screen + Zoom Level */}
       <div className={styles.topLeftControls}>
         <div
           className={styles.styleSelector}
@@ -1362,6 +1600,21 @@ export function RealInteractiveBibleMap({
         </div>
 
         <div className={styles.topRightMeta}>
+          {hasJourney && (
+            <button
+              type="button"
+              className={`${styles.labelsToggle} ${
+                showVerseLabels ? styles.labelsToggleActive : ''
+              }`}
+              aria-label="Toggle stop verse references"
+              aria-pressed={showVerseLabels}
+              title="Show or hide Bible book, chapter, and verse labels beside route stops"
+              onClick={() => setShowVerseLabels((v) => !v)}
+            >
+              Verse Refs
+            </button>
+          )}
+
           <button
             type="button"
             className={`${styles.labelsToggle} ${
@@ -1373,6 +1626,25 @@ export function RealInteractiveBibleMap({
             onClick={handleToggleLabels}
           >
             Era Labels
+          </button>
+
+          <button
+            type="button"
+            className={`${styles.labelsToggle} ${styles.fullscreenBtn} ${
+              isFullscreen ? styles.labelsToggleActive : ''
+            }`}
+            aria-label={
+              isFullscreen ? 'Exit full screen map' : 'Open full screen map'
+            }
+            aria-pressed={isFullscreen}
+            title={
+              isFullscreen
+                ? 'Exit full screen map (Esc)'
+                : 'Expand map to full screen'
+            }
+            onClick={() => setIsFullscreen((f) => !f)}
+          >
+            {isFullscreen ? '✕ Exit' : '⛶ Full Screen'}
           </button>
 
           <span

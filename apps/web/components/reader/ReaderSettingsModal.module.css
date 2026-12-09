@@ -17,6 +17,7 @@
   border-radius: 16px;
   width: 100%;
   max-width: 480px;
+  max-height: min(88dvh, 760px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -25,12 +26,13 @@
 }
 
 .header {
-  padding: 16px 20px;
+  padding: 14px 20px;
   border-bottom: 1px solid #ebe4d5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   background-color: #f7f4ea;
+  flex-shrink: 0;
 }
 
 .title {
@@ -64,10 +66,12 @@
 }
 
 .body {
-  padding: 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .settingGroup {
@@ -154,6 +158,95 @@
   background-color: #183d32;
   border-color: #183d32;
   color: #ffffff;
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.toolGridBtn {
+  padding: 9px 10px;
+  border: 1px solid #ebe4d5;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #292b28;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.toolGridBtn:hover {
+  border-color: #c5a15a;
+  color: #183d32;
+}
+
+.toolGridBtnActive {
+  background-color: #183d32;
+  border-color: #183d32;
+  color: #ffffff;
+}
+
+.inlinePillBtn {
+  appearance: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #c5a15a;
+  background-color: #f7f4ea;
+  color: #183d32;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inlinePillBtnActive {
+  background-color: #183d32;
+  color: #ffffff;
+  border-color: #183d32;
+}
+
+.footerLinks {
+  padding-top: 8px;
+  border-top: 1px solid #ebe4d5;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fullSettingsLink {
+  font-size: 13px;
+  font-weight: 700;
+  color: #183d32;
+  text-decoration: none;
+}
+
+.fullSettingsLink:hover {
+  text-decoration: underline;
+}
+
+:global([data-theme='dark']) .toolGridBtn,
+:global([data-theme='glass']) .toolGridBtn,
+:global([data-theme='dark']) .inlinePillBtn,
+:global([data-theme='glass']) .inlinePillBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f7f4ea;
+}
+
+:global([data-theme='dark']) .toolGridBtnActive,
+:global([data-theme='glass']) .toolGridBtnActive,
+:global([data-theme='dark']) .inlinePillBtnActive,
+:global([data-theme='glass']) .inlinePillBtnActive {
+  background-color: #1f6f54;
+  border-color: #f4d898;
+  color: #ffffff;
+}
+
+:global([data-theme='dark']) .fullSettingsLink,
+:global([data-theme='glass']) .fullSettingsLink {
+  color: #f4d898;
 }
 
 .toggleRow {

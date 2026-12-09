@@ -56,6 +56,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={dir} data-theme="light" suppressHydrationWarning>
       <head>
+        <link rel="dns-prefetch" href="https://server.arcgisonline.com" />
+        <link rel="preconnect" href="https://server.arcgisonline.com" />
+        <link rel="dns-prefetch" href="https://cawm.lib.uiowa.edu" />
+        <link rel="preconnect" href="https://cawm.lib.uiowa.edu" />
+        <link rel="dns-prefetch" href="https://dh.gu.se" />
+        <link rel="preconnect" href="https://dh.gu.se" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('understand_bible_ui_theme');if(t==='light'||t==='glass'||t==='dark'||t==='sepia'){document.documentElement.setAttribute('data-theme',t);}var p=localStorage.getItem('understand_bible_ui_palette');if(p==='sacred'||p==='heritage'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();`,

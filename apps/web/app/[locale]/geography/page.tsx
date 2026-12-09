@@ -631,7 +631,39 @@ export default function GeographyPage() {
     );
   }, [hasFocusedPlacesOnly, focusedPersonGeo, selectedFocusedPlaceId]);
 
+  const visibleJourneys = focusedJourneys;
+
+  const activeJourney = useMemo(
+    () =>
+      visibleJourneys.find((j) => j.id === selectedJourneyId) ??
+      visibleJourneys[0] ??
+      BIBLICAL_JOURNEYS[0]!,
+    [visibleJourneys, selectedJourneyId],
+  );
+
+  const placesOverlayJourney = useMemo(() => {
+    if (hasFocusedCuratedJourneys) {
+      return activeJourney;
+    }
+    if (isFocusedMode) {
+      return null;
+    }
+    return placesOverlayJourneyId === 'none'
+      ? null
+      : (BIBLICAL_JOURNEYS.find((j) => j.id === placesOverlayJourneyId) ??
+          null);
+  }, [
+    hasFocusedCuratedJourneys,
+    isFocusedMode,
+    activeJourney,
+    placesOverlayJourneyId,
+  ]);
+
   const mapPlaces = useMemo<MapPlaceItem[]>(() => {
+    // Keep any journey route cleanly focused without distracting OpenBible green/yellow/red dots
+    if (placesOverlayJourney) {
+      return [];
+    }
     if (isFocusedMode) {
       if (hasFocusedCuratedJourneys || isUnlocatedFocusedPerson) {
         return [];
@@ -671,6 +703,7 @@ export default function GeographyPage() {
       })),
     }));
   }, [
+    placesOverlayJourney,
     isFocusedMode,
     hasFocusedCuratedJourneys,
     isUnlocatedFocusedPerson,
@@ -685,34 +718,6 @@ export default function GeographyPage() {
       geographyData.places[0]!,
     [selectedPlaceId, filteredPlaces],
   );
-
-  const visibleJourneys = focusedJourneys;
-
-  const activeJourney = useMemo(
-    () =>
-      visibleJourneys.find((j) => j.id === selectedJourneyId) ??
-      visibleJourneys[0] ??
-      BIBLICAL_JOURNEYS[0]!,
-    [visibleJourneys, selectedJourneyId],
-  );
-
-  const placesOverlayJourney = useMemo(() => {
-    if (hasFocusedCuratedJourneys) {
-      return activeJourney;
-    }
-    if (isFocusedMode) {
-      return null;
-    }
-    return placesOverlayJourneyId === 'none'
-      ? null
-      : (BIBLICAL_JOURNEYS.find((j) => j.id === placesOverlayJourneyId) ??
-          null);
-  }, [
-    hasFocusedCuratedJourneys,
-    isFocusedMode,
-    activeJourney,
-    placesOverlayJourneyId,
-  ]);
 
   const journeyLegs = useMemo(
     () => getJourneyDirections(activeJourney),

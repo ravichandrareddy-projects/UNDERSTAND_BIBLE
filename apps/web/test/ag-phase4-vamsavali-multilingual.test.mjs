@@ -352,3 +352,62 @@ test('Phase 4 Real Interactive Biblical Map & Journey Explorer Integration', () 
     'vamsavali/page.tsx must not restrict Geography links to 4 figures',
   );
 });
+
+test('Phase 4 Geography Fullscreen, Stop Verse Labels & Clean Reader Mode without Greeting', () => {
+  const layoutSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/layout.tsx'),
+    'utf8',
+  );
+  assert.match(
+    layoutSrc,
+    /rel="preconnect" href="https:\/\/server\.arcgisonline\.com"/,
+  );
+  assert.match(
+    layoutSrc,
+    /rel="preconnect" href="https:\/\/cawm\.lib\.uiowa\.edu"/,
+  );
+
+  const realMapSrc = fs.readFileSync(
+    path.join(webRoot, 'components/geography/RealInteractiveBibleMap.tsx'),
+    'utf8',
+  );
+  assert.match(realMapSrc, /renderJourneyStopLabels/);
+  assert.match(realMapSrc, /mapFrameFullscreen/);
+  assert.match(realMapSrc, /if \(hasJourney\) return;/);
+  assert.match(realMapSrc, /reliefUnderlay/);
+
+  const geoPageSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/geography/page.tsx'),
+    'utf8',
+  );
+  assert.match(
+    geoPageSrc,
+    /if \(placesOverlayJourney\) \{\s*return \[\];\s*\}/,
+  );
+
+  const appShellSrc = fs.readFileSync(
+    path.join(webRoot, 'components/layout/AppShell.tsx'),
+    'utf8',
+  );
+  assert.match(appShellSrc, /isReaderRoute/);
+  assert.match(
+    appShellSrc,
+    /\{!isReaderRoute && <TopBar locale=\{locale\} \/>\}/,
+  );
+  assert.match(appShellSrc, /data-reader-fullscreen/);
+
+  const bibleReaderSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleReader.tsx'),
+    'utf8',
+  );
+  assert.match(bibleReaderSrc, /data-testid="reader-settings-btn"/);
+  assert.match(bibleReaderSrc, /isReaderFullscreen/);
+
+  const readerSettingsSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/ReaderSettingsModal.tsx'),
+    'utf8',
+  );
+  assert.match(readerSettingsSrc, /data-testid="reader-vamsavali-btn"/);
+  assert.match(readerSettingsSrc, /Word Study/);
+  assert.match(readerSettingsSrc, /Audio Bible/);
+});

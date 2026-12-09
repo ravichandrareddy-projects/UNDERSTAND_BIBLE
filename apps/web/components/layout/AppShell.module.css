@@ -181,4 +181,13 @@
     margin-inline-start: 16rem;
     padding-block-end: 0;
   }
+  .mainFullscreen {
+    margin-inline-start: 0 !important;
+    padding-block-end: 0 !important;
+  }
+}
+
+.mainFullscreen {
+  margin-inline-start: 0 !important;
+  padding-block-end: 0 !important;
 }

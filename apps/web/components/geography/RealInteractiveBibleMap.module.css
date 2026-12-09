@@ -11,6 +11,21 @@
   isolation: isolate;
 }
 
+.mapFrameFullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  z-index: 9999;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+.fullscreenBtn {
+  font-weight: 800;
+}
+
 :global([data-theme='dark']) .mapFrame,
 :global([data-theme='glass']) .mapFrame {
   background-color: #0b1914;
@@ -924,4 +939,89 @@
   text-shadow:
     0 1px 4px rgba(0, 0, 0, 0.95),
     0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Always-Visible Journey Stop Name + Plain Book Chapter:Verse Labels */
+.mapFrame :global(.ub-stop-ref-wrapper) {
+  background: transparent;
+  border: none;
+}
+
+.mapFrame :global(.ub-stop-ref-card) {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background-color: rgba(250, 247, 239, 0.94);
+  border: 1px solid rgba(197, 161, 90, 0.72);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  max-width: 215px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapFrame :global(.ub-stop-ref-ne) {
+  transform: translate(0, -100%);
+}
+
+.mapFrame :global(.ub-stop-ref-se) {
+  transform: translate(0, 0);
+}
+
+.mapFrame :global(.ub-stop-ref-nw) {
+  transform: translate(-100%, -100%);
+}
+
+.mapFrame :global(.ub-stop-ref-sw) {
+  transform: translate(-100%, 0);
+}
+
+.mapFrame :global(.ub-stop-ref-active) {
+  border-color: #183d32;
+  background-color: #fffcf5;
+  box-shadow:
+    0 0 0 2px rgba(197, 161, 90, 0.7),
+    0 5px 14px rgba(0, 0, 0, 0.3);
+}
+
+.mapFrame :global(.ub-stop-ref-place) {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #183d32;
+  line-height: 1.2;
+}
+
+.mapFrame :global(.ub-stop-ref-verse) {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c5616;
+  line-height: 1.2;
+}
+
+:global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-card),
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-card) {
+  background-color: rgba(11, 25, 20, 0.9);
+  border-color: rgba(244, 212, 140, 0.58);
+}
+
+:global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-active),
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-active) {
+  border-color: #f4d898;
+  background-color: rgba(24, 61, 50, 0.96);
+}
+
+:global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-place),
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-place) {
+  color: #faf7ef;
+}
+
+:global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-verse),
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-verse) {
+  color: #f4d898;
 }

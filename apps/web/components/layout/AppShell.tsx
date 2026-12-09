@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { Locale } from '../../i18n/config';
 import { usePathname } from '../../i18n/navigation';
 import { BottomNav } from './BottomNav';
@@ -15,6 +15,7 @@ interface AppShellProps {
 
 export function AppShell({ locale, children }: AppShellProps) {
   const pathname = usePathname();
+  const [isReaderFullscreen, setIsReaderFullscreen] = useState(false);
 
   // Restore user-selected theme and palette cleanly across routes
   useEffect(() => {
@@ -44,6 +45,30 @@ export function AppShell({ locale, children }: AppShellProps) {
     pathname.startsWith('/onboarding') ||
     pathname.startsWith('/welcome');
 
+  // Omit daily greeting TopBar while reading Scripture across web, mobile, and desktop
+  const isReaderRoute = pathname === '/read' || pathname.startsWith('/read/');
+
+  useEffect(() => {
+    if (!isReaderRoute) {
+      setIsReaderFullscreen(false);
+      document.documentElement.removeAttribute('data-reader-fullscreen');
+      return;
+    }
+    const syncFullscreen = () => {
+      setIsReaderFullscreen(
+        document.documentElement.getAttribute('data-reader-fullscreen') ===
+          'true',
+      );
+    };
+    syncFullscreen();
+    window.addEventListener('ub-reader-fullscreen', syncFullscreen);
+    return () => {
+      window.removeEventListener('ub-reader-fullscreen', syncFullscreen);
+    };
+  }, [isReaderRoute]);
+
+  const hideNavigation = isReaderRoute && isReaderFullscreen;
+
   if (isImmersiveRoute) {
     return (
       <main
@@ -65,14 +90,16 @@ export function AppShell({ locale, children }: AppShellProps) {
         <div className={styles.smokePlumeWhite} data-smoke-plume="true" />
         <div className={styles.smokeRibbonMist} data-smoke-plume="true" />
       </div>
-      <DesktopNav locale={locale} />
-      <div className={styles.main}>
-        <TopBar locale={locale} />
+      {!hideNavigation && <DesktopNav locale={locale} />}
+      <div
+        className={`${styles.main} ${hideNavigation ? styles.mainFullscreen : ''}`}
+      >
+        {!isReaderRoute && <TopBar locale={locale} />}
         <main id="main-content" style={{ flex: 1 }} role="main">
           {children}
         </main>
       </div>
-      <BottomNav locale={locale} />
+      {!hideNavigation && <BottomNav locale={locale} />}
     </div>
   );
 }

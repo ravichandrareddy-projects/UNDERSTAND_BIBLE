@@ -91,9 +91,36 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   const [refsFocusVerse, setRefsFocusVerse] = useState<number | null>(null);
   const [isWordStudyOpen, setIsWordStudyOpen] = useState(false);
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
+  const [isReaderFullscreen, setIsReaderFullscreen] = useState(false);
   const [pendingScrollVerse, setPendingScrollVerse] = useState<number | null>(
     null,
   );
+
+  // Sync full-screen reading state cleanly with AppShell
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      'data-reader-fullscreen',
+      isReaderFullscreen ? 'true' : 'false',
+    );
+    window.dispatchEvent(new Event('ub-reader-fullscreen'));
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isReaderFullscreen && !isSettingsOpen) {
+        setIsReaderFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isReaderFullscreen, isSettingsOpen]);
+
+  useEffect(() => {
+    return () => {
+      document.documentElement.removeAttribute('data-reader-fullscreen');
+      window.dispatchEvent(new Event('ub-reader-fullscreen'));
+    };
+  }, []);
   const [isOpeningAnimationActive, setIsOpeningAnimationActive] =
     useState(false);
   const [animationPlan, setAnimationPlan] = useState<AnimationPlan>(() =>
@@ -446,28 +473,6 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             </svg>
           </button>
 
-          {/* Parallel Comparison Toggle */}
-          <button
-            type="button"
-            className={`${styles.toolButton} ${isParallel ? styles.toolButtonActive : ''}`}
-            onClick={toggleParallel}
-            aria-pressed={isParallel}
-            aria-label="Toggle parallel comparison view"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <rect x="3" y="3" width="7" height="18" rx="1" />
-              <rect x="14" y="3" width="7" height="18" rx="1" />
-            </svg>
-            <span>Parallel</span>
-          </button>
-
           {/* If parallel is active, show comparison edition selector */}
           {isParallel && (
             <button
@@ -496,36 +501,21 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         </div>
 
         <div className={styles.toolbarRight}>
-          {/* Chapter Completion Toggle (Counts toward Overall Bible Progress) */}
           <button
             type="button"
-            className={`${styles.toolButton} ${isCurrentChapterCompleted ? styles.toolButtonActive : ''}`}
-            onClick={() => {
-              const nowDone = toggleCurrentChapterCompleted();
-              const label = `${currentBook.names[locale] || currentBook.names.en} ${chapterNumber}`;
-              setToastMessage(
-                nowDone
-                  ? `Marked ${label} completed`
-                  : `Removed ${label} completion`,
-              );
-            }}
-            aria-pressed={isCurrentChapterCompleted}
-            aria-label="Mark current chapter as completed"
-            title="Track chapter completion in overall Bible Progress"
-          >
-            <span>
-              {isCurrentChapterCompleted ? '✓ Completed' : '○ Complete'}
-            </span>
-          </button>
-
-          {/* Audio Bible Player Button */}
-          <button
-            type="button"
-            className={`${styles.toolButton} ${isAudioOpen ? styles.toolButtonActive : ''}`}
-            onClick={() => setIsAudioOpen((v) => !v)}
-            aria-pressed={isAudioOpen}
-            aria-label="Open Audio Bible player"
-            title="Listen to Scripture with multi-voice narration"
+            className={`${styles.toolButton} ${isReaderFullscreen ? styles.toolButtonActive : ''}`}
+            onClick={() => setIsReaderFullscreen((v) => !v)}
+            aria-pressed={isReaderFullscreen}
+            aria-label={
+              isReaderFullscreen
+                ? 'Exit full screen reading'
+                : 'Read in full screen'
+            }
+            title={
+              isReaderFullscreen
+                ? 'Exit full screen reading (Esc)'
+                : 'Expand scripture to full screen'
+            }
           >
             <svg
               viewBox="0 0 24 24"
@@ -536,204 +526,33 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
               strokeWidth="2"
               aria-hidden="true"
             >
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-            </svg>
-            <span>Audio</span>
-          </button>
-
-          {/* Cross-References Button */}
-          <button
-            type="button"
-            className={`${styles.toolButton} ${isRefsOpen ? styles.toolButtonActive : ''}`}
-            onClick={() => {
-              setRefsFocusVerse(selectedVerseNumber);
-              setIsRefsOpen(true);
-            }}
-            aria-label="Open Cross-References"
-            title="View linked Bible cross-references"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
-            <span>
-              Refs
-              {chapterCrossRefs.length ? ` (${chapterCrossRefs.length})` : ''}
-            </span>
-          </button>
-
-          {/* Concordance & Word Study Button */}
-          <button
-            type="button"
-            className={`${styles.toolButton} ${isWordStudyOpen ? styles.toolButtonActive : ''}`}
-            onClick={() => setIsWordStudyOpen(true)}
-            aria-label="Open Bible Concordance Word Study"
-            title="Inspect original Hebrew/Greek roots & word occurrences"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <span>Word Study</span>
-          </button>
-
-          {/* Auto-Scroll Teleprompter Toggle */}
-          <button
-            type="button"
-            className={`${styles.toolButton} ${isAutoScrolling ? styles.toolButtonActive : ''}`}
-            onClick={() => setIsAutoScrolling((v) => !v)}
-            aria-pressed={isAutoScrolling}
-            aria-label="Toggle hands-free auto-scroll"
-            title="Smooth hands-free teleprompter scroll"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              {isAutoScrolling ? (
+              {isReaderFullscreen ? (
                 <>
-                  <rect x="6" y="4" width="4" height="16" />
-                  <rect x="14" y="4" width="4" height="16" />
+                  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+                  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+                  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+                  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
                 </>
               ) : (
                 <>
-                  <path d="m7 6 5 5 5-5" />
-                  <path d="m7 13 5 5 5-5" />
+                  <path d="M15 3h6v6" />
+                  <path d="M9 21H3v-6" />
+                  <path d="M21 3l-7 7" />
+                  <path d="M3 21l7-7" />
                 </>
               )}
             </svg>
-            <span>{isAutoScrolling ? 'Scrolling' : 'Scroll'}</span>
+            <span>{isReaderFullscreen ? 'Exit' : 'Full Screen'}</span>
           </button>
 
-          {/* Contextual Study Panel Button */}
+          {/* Unified Top-Right Settings & Study Tools Button */}
           <button
             type="button"
-            className={`${styles.toolButton} ${isStudyPanelOpen ? styles.toolButtonActive : ''}`}
-            onClick={() => setIsStudyPanelOpen(true)}
-            aria-label="Open Contextual Study Panel (9 Dimensions)"
-            title="Open Contextual Study Panel (Speaker, Context, Geography, Culture, Vamsavali)"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-            </svg>
-            <span>Context</span>
-          </button>
-
-          {/* Book-Contextual Vamsavali Flowchart Button (mirrors Swipe Left) */}
-          <button
-            type="button"
-            data-testid="reader-vamsavali-btn"
-            className={styles.toolButton}
-            onClick={openBookVamsavali}
-            aria-label={tNav('vamsavali')}
-            title={`${tNav('vamsavali')} (Swipe ◂)`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M12 22v-8" />
-              <path d="M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6Z" />
-              <path d="M9 19h6" />
-            </svg>
-            <span>{tNav('vamsavali')}</span>
-          </button>
-
-          {/* Adaptive Focus Status Pill */}
-          <button
-            type="button"
-            className={`${styles.adaptiveFocusBadge} ${focusState.enabled ? styles.focusBadgeActive : ''}`}
-            onClick={() => {
-              if (focusState.enabled) disableFocus();
-              else triggerSuggestionModal();
-            }}
-            title={
-              focusState.enabled
-                ? `Adaptive Focus active (~${focusState.estimatedWpm} WPM). Click to disable.`
-                : 'Enable Adaptive Reading Focus (Temporary rhythm-following highlight)'
-            }
-            aria-label="Toggle Adaptive Reading Focus"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-            <span>
-              {focusState.enabled ? `${focusState.estimatedWpm} WPM` : 'Focus'}
-            </span>
-          </button>
-
-          {/* Voice Navigation Button */}
-          <button
-            type="button"
-            className={styles.toolButton}
-            onClick={() => setIsVoiceNavOpen(true)}
-            aria-label="Voice scripture navigation"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" y1="19" x2="12" y2="22" />
-            </svg>
-            <span>Voice</span>
-          </button>
-
-          {/* Appearance & Zoom Button */}
-          <button
-            type="button"
+            data-testid="reader-settings-btn"
             className={styles.toolButton}
             onClick={() => setIsSettingsOpen(true)}
-            aria-label="Adjust font size and reading settings"
+            aria-label="Open reader settings and study tools"
+            title="Reader Settings, Font, Theme, Audio, Context & Vamsavali"
           >
             <svg
               viewBox="0 0 24 24"
@@ -742,12 +561,12 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
+              aria-hidden="true"
             >
-              <polyline points="4 7 4 4 20 4 20 7" />
-              <line x1="9" y1="20" x2="15" y2="20" />
-              <line x1="12" y1="4" x2="12" y2="20" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
-            <span>{preferences.fontSize}px</span>
+            <span>Settings</span>
           </button>
         </div>
 
@@ -1258,6 +1077,42 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         onClose={() => setIsSettingsOpen(false)}
         preferences={preferences}
         onUpdate={updatePreferences}
+        tools={{
+          isFullscreen: isReaderFullscreen,
+          onToggleFullscreen: () => setIsReaderFullscreen((v) => !v),
+          isCurrentChapterCompleted,
+          onToggleCompleted: () => {
+            const nowDone = toggleCurrentChapterCompleted();
+            const label = `${currentBook.names[locale] || currentBook.names.en} ${chapterNumber}`;
+            setToastMessage(
+              nowDone
+                ? `Marked ${label} completed`
+                : `Removed ${label} completion`,
+            );
+          },
+          isParallel,
+          onToggleParallel: toggleParallel,
+          isAudioOpen,
+          onToggleAudio: () => setIsAudioOpen((v) => !v),
+          crossRefCount: chapterCrossRefs.length,
+          onOpenRefs: () => {
+            setRefsFocusVerse(selectedVerseNumber);
+            setIsRefsOpen(true);
+          },
+          onOpenWordStudy: () => setIsWordStudyOpen(true),
+          isAutoScrolling,
+          onToggleAutoScroll: () => setIsAutoScrolling((v) => !v),
+          onOpenContext: () => setIsStudyPanelOpen(true),
+          vamsavaliLabel: tNav('vamsavali'),
+          onOpenVamsavali: openBookVamsavali,
+          focusEnabled: focusState.enabled,
+          focusWpm: focusState.estimatedWpm,
+          onToggleFocus: () => {
+            if (focusState.enabled) disableFocus();
+            else triggerSuggestionModal();
+          },
+          onOpenVoiceNav: () => setIsVoiceNavOpen(true),
+        }}
       />
 
       <VoiceNavigator
