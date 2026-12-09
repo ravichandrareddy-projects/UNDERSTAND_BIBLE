@@ -132,22 +132,22 @@
 
 @media (max-width: 520px) {
   .toolbar {
-    padding: 8px 10px;
-    gap: 6px;
+    padding: 8px 8px;
+    gap: 5px;
   }
 
   .toolbarLeft,
   .toolbarRight {
-    gap: 5px;
+    gap: 4px;
   }
 
   .locationChip,
   .editionChip,
   .toolButton {
-    height: 34px;
-    min-height: 34px;
-    padding: 0 8px;
-    font-size: 12.5px;
+    height: 33px;
+    min-height: 33px;
+    padding: 0 7px;
+    font-size: 12px;
     gap: 4px;
   }
 }

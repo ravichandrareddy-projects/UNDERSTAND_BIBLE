@@ -62,9 +62,24 @@ export interface MapJourney {
   waypoints: MapJourneyWaypoint[];
 }
 
+export interface MapJourneyOption {
+  id: string;
+  title: string;
+  figureLabel: string;
+  routeColor?: string | undefined;
+}
+
 export interface RealInteractiveBibleMapProps {
   /** Ancient biblical sites to plot on the map */
   places?: MapPlaceItem[] | undefined;
+  /** Full searchable place catalog even when route view hides background dots */
+  searchablePlaces?: MapPlaceItem[] | undefined;
+  /** Extra journeys whose waypoints should be searchable from the map search bar */
+  searchableJourneys?: MapJourney[] | undefined;
+  /** Travelers / journeys list for switching directly inside fullscreen mode */
+  journeyOptions?: MapJourneyOption[] | undefined;
+  /** Fired when user switches traveler or clears to All Sites inside map controls */
+  onSelectJourneyOption?: ((journeyId: string) => void) | undefined;
   /** Currently selected place id */
   selectedPlaceId?: string | null | undefined;
   /** Fired when user selects a place marker */
@@ -586,6 +601,91 @@ function getPrimaryWaypointRefText(wp: MapJourneyWaypoint): string {
   return candidate ? formatPlainVerseRef(candidate) : '';
 }
 
+interface MapSearchEntry {
+  id: string;
+  name: string;
+  subtitle: string;
+  lat: number;
+  lon: number;
+  recommendedZoom: number;
+  kind: 'place' | 'region' | 'waypoint';
+  placeId?: string | undefined;
+  refText?: string | undefined;
+}
+
+function normalizeSearchText(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Phonetic key tolerating common biblical transliteration & spelling variants
+ * (e.g. "kannan" / "cannan" / "kanan" -> "canan" matching "Canaan",
+ * "sinay" -> "sinai", "galili" -> "galili"=="galilee").
+ */
+function phoneticPlaceKey(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/ph/g, 'f')
+    .replace(/[kq]/g, 'c')
+    .replace(/ee|ea/g, 'i')
+    .replace(/oo|ou/g, 'u')
+    .replace(/y/g, 'i')
+    .replace(/(.)\1+/g, '$1');
+}
+
+function boundedEditDistance(a: string, b: string, maxDist = 2): number {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > maxDist) return maxDist + 1;
+  const dp: number[] = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    let prev = dp[0]!;
+    dp[0] = i;
+    let rowMin = dp[0]!;
+    for (let j = 1; j <= b.length; j += 1) {
+      const temp = dp[j]!;
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[j] = Math.min(dp[j]! + 1, dp[j - 1]! + 1, prev + cost);
+      prev = temp;
+      if (dp[j]! < rowMin) rowMin = dp[j]!;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+  }
+  return dp[b.length]!;
+}
+
+function scoreSearchEntry(
+  entry: MapSearchEntry,
+  normQuery: string,
+  phonQuery: string,
+): number {
+  const normName = normalizeSearchText(entry.name);
+  const normSub = normalizeSearchText(entry.subtitle);
+  const phonName = phoneticPlaceKey(entry.name);
+
+  if (normName === normQuery || phonName === phonQuery) return 100;
+  if (normName.startsWith(normQuery) || phonName.startsWith(phonQuery))
+    return 85;
+  if (normName.includes(normQuery) || phonName.includes(phonQuery)) return 70;
+  if (normSub.includes(normQuery)) return 50;
+
+  if (phonQuery.length >= 4) {
+    const words = entry.name.split(/[\s\-(),/]+/).filter(Boolean);
+    for (const w of words) {
+      const pw = phoneticPlaceKey(w);
+      const dist = boundedEditDistance(phonQuery, pw, 2);
+      if (dist <= 2) return 60 - dist * 12;
+    }
+    const fullDist = boundedEditDistance(phonQuery, phonName, 2);
+    if (fullDist <= 2) return 55 - fullDist * 10;
+  }
+  return 0;
+}
+
 function renderHistoricalLabels(
   map: L.Map,
   labelsLayer: L.LayerGroup,
@@ -811,6 +911,10 @@ function renderJourneyStopLabels(
  */
 export function RealInteractiveBibleMap({
   places = [],
+  searchablePlaces,
+  searchableJourneys,
+  journeyOptions,
+  onSelectJourneyOption,
   selectedPlaceId = null,
   onSelectPlace,
   regionBounds,
@@ -830,6 +934,7 @@ export function RealInteractiveBibleMap({
   const journeyLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyArrowsLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyStopLabelsLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const searchHighlightLayerGroupRef = useRef<L.LayerGroup | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
   const [tileLayerId, setTileLayerId] =
@@ -839,6 +944,11 @@ export function RealInteractiveBibleMap({
   );
   const [showVerseLabels, setShowVerseLabels] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isTravelerMenuOpen, setIsTravelerMenuOpen] = useState(true);
+  const [placeQuery, setPlaceQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [highlightedSearchPlace, setHighlightedSearchPlace] =
+    useState<MapSearchEntry | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(DEFAULT_ZOOM);
   const [tileNotice, setTileNotice] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
@@ -928,12 +1038,16 @@ export function RealInteractiveBibleMap({
     const stopLabelsPane = map.createPane('ubStopLabelsPane');
     stopLabelsPane.style.zIndex = '660';
 
+    const searchHighlightPane = map.createPane('ubSearchHighlightPane');
+    searchHighlightPane.style.zIndex = '685';
+
     const baseGroup = L.layerGroup().addTo(map);
     const eraLabelsGroup = L.layerGroup().addTo(map);
     const placesGroup = L.layerGroup().addTo(map);
     const journeyGroup = L.layerGroup().addTo(map);
     const arrowsGroup = L.layerGroup().addTo(map);
     const stopLabelsGroup = L.layerGroup().addTo(map);
+    const searchHighlightGroup = L.layerGroup().addTo(map);
 
     mapRef.current = map;
     baseLayerGroupRef.current = baseGroup;
@@ -942,6 +1056,7 @@ export function RealInteractiveBibleMap({
     journeyLayerGroupRef.current = journeyGroup;
     journeyArrowsLayerGroupRef.current = arrowsGroup;
     journeyStopLabelsLayerGroupRef.current = stopLabelsGroup;
+    searchHighlightLayerGroupRef.current = searchHighlightGroup;
 
     fitMapToContext(map, latestPropsRef.current, false);
     setCurrentZoom(Math.round(map.getZoom()));
@@ -1028,6 +1143,8 @@ export function RealInteractiveBibleMap({
       placesLayerGroupRef.current = null;
       journeyLayerGroupRef.current = null;
       journeyArrowsLayerGroupRef.current = null;
+      journeyStopLabelsLayerGroupRef.current = null;
+      searchHighlightLayerGroupRef.current = null;
       setMapReady(false);
     };
   }, []);
@@ -1516,9 +1633,14 @@ export function RealInteractiveBibleMap({
     fitMapToContext(map, latestPropsRef.current, true);
   }, []);
 
-  // Fullscreen resize sync & Escape shortcut
+  // Fullscreen resize sync, compact mobile traveler drawer default, & Escape shortcut
   useEffect(() => {
     if (!isFullscreen) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setIsTravelerMenuOpen(false);
+    } else {
+      setIsTravelerMenuOpen(true);
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -1557,6 +1679,161 @@ export function RealInteractiveBibleMap({
   }, [isFullscreen]);
 
   const tileOptions = useMemo(() => Object.values(TILE_PROVIDERS), []);
+
+  const searchCatalog = useMemo<MapSearchEntry[]>(() => {
+    const seen = new Set<string>();
+    const entries: MapSearchEntry[] = [];
+
+    for (const label of HISTORICAL_LABELS) {
+      const key = `region:${label.name.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push({
+        id: key,
+        name: label.name,
+        subtitle:
+          label.kind === 'water'
+            ? 'Biblical Sea / River'
+            : label.kind === 'macro'
+              ? 'Biblical Region'
+              : 'Historical Territory',
+        lat: label.lat,
+        lon: label.lon,
+        recommendedZoom: label.kind === 'macro' ? 7 : 8,
+        kind: 'region',
+      });
+    }
+
+    const placeSource =
+      searchablePlaces && searchablePlaces.length > 0
+        ? searchablePlaces
+        : places;
+    for (const pl of placeSource) {
+      const key = `place:${pl.name.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const firstVerse = pl.verses?.[0]
+        ? formatPlainVerseRef(pl.verses[0])
+        : undefined;
+      const parts = [
+        pl.modernName || '',
+        pl.verseCount ? `${pl.verseCount} refs` : '',
+      ].filter(Boolean);
+      entries.push({
+        id: `place:${pl.id}`,
+        name: pl.name,
+        subtitle: parts.join(' · ') || 'Biblical Site',
+        lat: pl.lat,
+        lon: pl.lon,
+        recommendedZoom: 8,
+        kind: 'place',
+        placeId: pl.id,
+        refText: firstVerse,
+      });
+    }
+
+    const allJourneys = [
+      ...(activeJourney ? [activeJourney] : []),
+      ...(searchableJourneys ?? []),
+    ];
+    for (const j of allJourneys) {
+      for (const wp of j.waypoints) {
+        const title = getWaypointTitle(wp);
+        const key = `wp:${title.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const refText = getPrimaryWaypointRefText(wp) || undefined;
+        entries.push({
+          id: `wp:${j.id}:${wp.id ?? title}`,
+          name: title,
+          subtitle: `${j.title}${refText ? ` · ${refText}` : ''}`,
+          lat: wp.lat,
+          lon: wp.lon,
+          recommendedZoom: 8,
+          kind: 'waypoint',
+          refText,
+        });
+      }
+    }
+
+    return entries;
+  }, [places, searchablePlaces, activeJourney, searchableJourneys]);
+
+  const searchResults = useMemo(() => {
+    const norm = normalizeSearchText(placeQuery);
+    if (!norm) return [];
+    const phon = phoneticPlaceKey(placeQuery);
+    return searchCatalog
+      .map((entry) => ({
+        entry,
+        score: scoreSearchEntry(entry, norm, phon),
+      }))
+      .filter((item) => item.score > 0)
+      .sort(
+        (a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name),
+      )
+      .slice(0, 7)
+      .map((item) => item.entry);
+  }, [placeQuery, searchCatalog]);
+
+  const handleSelectSearchEntry = useCallback(
+    (entry: MapSearchEntry) => {
+      setHighlightedSearchPlace(entry);
+      setPlaceQuery(entry.name);
+      setIsSearchOpen(false);
+      if (entry.placeId && !activeJourney) {
+        latestPropsRef.current.onSelectPlace?.(entry.placeId);
+      }
+      const map = mapRef.current;
+      if (map) {
+        safeFlyTo(map, entry.lat, entry.lon, entry.recommendedZoom);
+      }
+    },
+    [activeJourney],
+  );
+
+  const handleClearSearchHighlight = useCallback(() => {
+    setPlaceQuery('');
+    setHighlightedSearchPlace(null);
+    setIsSearchOpen(false);
+  }, []);
+
+  // 4b. Render blinking circle highlight & target dot for searched biblical place/region
+  useEffect(() => {
+    const map = mapRef.current;
+    const highlightGroup = searchHighlightLayerGroupRef.current;
+    if (!mapReady || !map || !highlightGroup) return;
+
+    highlightGroup.clearLayers();
+    if (!highlightedSearchPlace) return;
+
+    const item = highlightedSearchPlace;
+    const icon = L.divIcon({
+      className: 'ub-search-highlight-wrapper',
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+      html: `<div class="ub-search-target" role="status" aria-label="Highlighted location: ${escapeHtml(item.name)}">
+        <span class="ub-search-blink-halo"></span>
+        <span class="ub-search-blink-ring"></span>
+        <span class="ub-search-blink-core"></span>
+        <div class="ub-search-target-label">
+          <span class="ub-search-target-name">${escapeHtml(item.name)}</span>
+          ${item.refText || item.subtitle ? `<span class="ub-search-target-meta">${escapeHtml(item.refText || item.subtitle)}</span>` : ''}
+        </div>
+      </div>`,
+    });
+
+    const marker = L.marker([item.lat, item.lon], {
+      icon,
+      pane: 'ubSearchHighlightPane',
+      zIndexOffset: 1300,
+    });
+    marker.addTo(highlightGroup);
+
+    return () => {
+      highlightGroup.clearLayers();
+    };
+  }, [mapReady, highlightedSearchPlace]);
 
   const hasJourney = Boolean(
     activeJourney && activeJourney.waypoints.length > 0,
@@ -1597,6 +1874,91 @@ export function RealInteractiveBibleMap({
               {opt.label}
             </button>
           ))}
+        </div>
+
+        <div className={styles.topSearchWrap}>
+          <div className={styles.searchBarBox} role="search">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              aria-hidden="true"
+              className={styles.searchIcon}
+            >
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="m20 20-3.8-3.8" />
+            </svg>
+            <input
+              type="search"
+              value={placeQuery}
+              onChange={(e) => {
+                setPlaceQuery(e.target.value);
+                setIsSearchOpen(true);
+                if (!e.target.value.trim()) {
+                  setHighlightedSearchPlace(null);
+                }
+              }}
+              onFocus={() => {
+                if (placeQuery.trim()) setIsSearchOpen(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && searchResults.length > 0) {
+                  e.preventDefault();
+                  handleSelectSearchEntry(searchResults[0]!);
+                } else if (e.key === 'Escape') {
+                  setIsSearchOpen(false);
+                }
+              }}
+              placeholder="Search place (e.g. Canaan, Sinai)..."
+              aria-label="Search place names on map"
+              data-testid="map-place-search-input"
+              className={styles.searchInput}
+            />
+            {(placeQuery || highlightedSearchPlace) && (
+              <button
+                type="button"
+                className={styles.searchClearBtn}
+                onClick={handleClearSearchHighlight}
+                aria-label="Clear searched place highlight"
+                title="Clear search highlight"
+              >
+                &times;
+              </button>
+            )}
+          </div>
+
+          {isSearchOpen && placeQuery.trim().length > 0 && (
+            <div
+              className={styles.searchDropdown}
+              role="listbox"
+              aria-label="Matching biblical places"
+            >
+              {searchResults.length > 0 ? (
+                searchResults.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="option"
+                    aria-selected={highlightedSearchPlace?.id === item.id}
+                    className={styles.searchOption}
+                    onClick={() => handleSelectSearchEntry(item)}
+                  >
+                    <span className={styles.searchOptionName}>{item.name}</span>
+                    <span className={styles.searchOptionSub}>
+                      {item.subtitle}
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <div className={styles.searchEmpty}>
+                  No place match for &ldquo;{placeQuery}&rdquo;
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className={styles.topRightMeta}>
@@ -1685,8 +2047,73 @@ export function RealInteractiveBibleMap({
         </div>
       )}
 
-      {/* Floating Right Navigation & Zoom Controls */}
+      {/* Floating Bottom-Right: Fullscreen Travelers Switcher (left of nav) + Navigation & Zoom Controls */}
       <div className={styles.navOverlay}>
+        {isFullscreen &&
+          journeyOptions &&
+          journeyOptions.length > 0 &&
+          onSelectJourneyOption && (
+            <div
+              className={styles.travelerDock}
+              data-testid="map-fullscreen-travelers"
+              aria-label="Switch traveler route in full screen"
+            >
+              <button
+                type="button"
+                className={styles.travelerHeaderBtn}
+                aria-expanded={isTravelerMenuOpen}
+                onClick={() => setIsTravelerMenuOpen((v) => !v)}
+              >
+                <span className={styles.travelerHeaderTitle}>
+                  {activeJourney
+                    ? `Traveler: ${activeJourney.title.split('—')[0]?.trim()}`
+                    : 'All Sites · Travelers'}
+                </span>
+                <span aria-hidden="true">{isTravelerMenuOpen ? '▾' : '▸'}</span>
+              </button>
+
+              {isTravelerMenuOpen && (
+                <div className={styles.travelerList} role="listbox">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={!activeJourney}
+                    className={`${styles.travelerItem} ${!activeJourney ? styles.travelerItemActive : ''}`}
+                    onClick={() => onSelectJourneyOption('none')}
+                  >
+                    <span
+                      className={styles.travelerDot}
+                      style={{ backgroundColor: '#c5a15a' }}
+                    />
+                    <span>All Sites</span>
+                  </button>
+
+                  {journeyOptions.map((opt) => {
+                    const isSelected = activeJourney?.id === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        className={`${styles.travelerItem} ${isSelected ? styles.travelerItemActive : ''}`}
+                        onClick={() => onSelectJourneyOption(opt.id)}
+                      >
+                        <span
+                          className={styles.travelerDot}
+                          style={{
+                            backgroundColor: opt.routeColor || '#1f6f54',
+                          }}
+                        />
+                        <span>{opt.figureLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
         <div
           className={styles.controlPanel}
           role="group"

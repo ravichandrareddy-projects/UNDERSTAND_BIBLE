@@ -6,6 +6,7 @@ import styles from './RealInteractiveBibleMap.module.css';
 
 export type {
   MapJourney,
+  MapJourneyOption,
   MapJourneyWaypoint,
   MapPlaceConfidence,
   MapPlaceItem,

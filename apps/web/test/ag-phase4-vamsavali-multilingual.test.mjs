@@ -375,6 +375,10 @@ test('Phase 4 Geography Fullscreen, Stop Verse Labels & Clean Reader Mode withou
   assert.match(realMapSrc, /mapFrameFullscreen/);
   assert.match(realMapSrc, /if \(hasJourney\) return;/);
   assert.match(realMapSrc, /reliefUnderlay/);
+  assert.match(realMapSrc, /map-fullscreen-travelers/);
+  assert.match(realMapSrc, /map-place-search-input/);
+  assert.match(realMapSrc, /phoneticPlaceKey/);
+  assert.match(realMapSrc, /ub-search-blink-ring/);
 
   const geoPageSrc = fs.readFileSync(
     path.join(webRoot, 'app/[locale]/geography/page.tsx'),

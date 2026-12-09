@@ -808,6 +808,70 @@ export default function GeographyPage() {
     setJourneyFitTrigger((n) => n + 1);
   }, []);
 
+  const fullscreenJourneyOptions = useMemo(
+    () =>
+      BIBLICAL_JOURNEYS.map((j) => ({
+        id: j.id,
+        title: j.title,
+        figureLabel: JOURNEY_SHORT_TAGS[j.id] ?? j.title,
+        routeColor: j.routeColor,
+      })),
+    [],
+  );
+
+  const allSearchablePlaces = useMemo<MapPlaceItem[]>(
+    () =>
+      geographyData.places.map((p) => ({
+        id: p.id,
+        name: p.name,
+        modernName: p.modernName,
+        lat: p.lat,
+        lon: p.lon,
+        confidenceScore: p.confidenceScore,
+        type: p.type,
+        verseCount: p.verseCount,
+        altIdentifications: p.altIdentifications,
+        comment: p.comment,
+        verses: p.verses.map((v) => ({
+          readable: formatPlainVerseRef(v),
+          usx: v.usx,
+        })),
+      })),
+    [],
+  );
+
+  const handleSelectMapJourneyFromFullscreen = useCallback(
+    (journeyId: string) => {
+      setIsTourPlaying(false);
+      setActiveWaypointIndex(null);
+
+      if (journeyId === 'none') {
+        setFocusedPersonKey(null);
+        setSelectedFocusedPlaceId(null);
+        setPlacesOverlayJourneyId('none');
+        removeGeoSession();
+        setActiveTab('places');
+        setPlacesFitTrigger((n) => n + 1);
+        return;
+      }
+
+      const chosen = BIBLICAL_JOURNEYS.find((j) => j.id === journeyId);
+      if (!chosen) return;
+
+      setSelectedJourneyId(chosen.id);
+      if (isFocusedMode) {
+        setFocusedPersonKey(chosen.figureKey);
+        setJourneyFitTrigger((n) => n + 1);
+      } else if (activeTab === 'places') {
+        setPlacesOverlayJourneyId(chosen.id);
+        setPlacesFitTrigger((n) => n + 1);
+      } else {
+        setJourneyFitTrigger((n) => n + 1);
+      }
+    },
+    [isFocusedMode, activeTab],
+  );
+
   const handleSelectWaypoint = useCallback((index: number) => {
     setIsTourPlaying(false);
     setActiveWaypointIndex(index);
@@ -1130,6 +1194,10 @@ export default function GeographyPage() {
             }
             defaultTileLayer={placesDefaultTileLayer}
             fitTrigger={placesFitTrigger}
+            searchablePlaces={allSearchablePlaces}
+            searchableJourneys={BIBLICAL_JOURNEYS}
+            journeyOptions={fullscreenJourneyOptions}
+            onSelectJourneyOption={handleSelectMapJourneyFromFullscreen}
             ariaLabel={
               isFocusedMode
                 ? `Focused antiquity map for ${focusedPersonDisplayName}`
@@ -1737,6 +1805,10 @@ export default function GeographyPage() {
             onSelectWaypoint={handleSelectWaypoint}
             defaultTileLayer={journeysDefaultTileLayer}
             fitTrigger={journeyFitTrigger}
+            searchablePlaces={allSearchablePlaces}
+            searchableJourneys={BIBLICAL_JOURNEYS}
+            journeyOptions={fullscreenJourneyOptions}
+            onSelectJourneyOption={handleSelectMapJourneyFromFullscreen}
             ariaLabel={`Interactive historical journey map for ${activeJourney.title}`}
           />
 
