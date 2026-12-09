@@ -1,6 +1,7 @@
 import type { ChapterContent, VerseContent } from '../types';
 import { getBook } from '../books';
 import { getEdition } from '../editions';
+import expandedPilotData from './expandedPilotChapters.generated.json';
 
 // =====================================================================
 // PILOT SCRIPTURE FIXTURES (PUBLIC DOMAIN / CC BY-SA 4.0 VERBATIM)
@@ -1221,7 +1222,16 @@ export function getChapterContent(
   chapterNumber: number,
   editionId: string = 'web',
 ): ChapterContent {
-  const book = getBook(bookId);
+  const isCatholicBook = [
+    'TOB',
+    'JDT',
+    'WIS',
+    'SIR',
+    'BAR',
+    '1MA',
+    '2MA',
+  ].includes(bookId.toUpperCase());
+  const book = getBook(bookId, isCatholicBook ? 'catholic' : 'protestant');
   const edition = getEdition(editionId);
   const key = `${book.id}_${chapterNumber}`;
 
@@ -1231,13 +1241,39 @@ export function getChapterContent(
     .replace('tel-', '')
     .replace('ara-', '')
     .replace('hin-', '');
-  const fixtureVerses =
+  const expandedMap = expandedPilotData as Record<
+    string,
+    Record<string, VerseContent[]>
+  >;
+
+  // Respect canon boundaries: Deuterocanonical books (e.g., Tobit) belong only to Catholic/DC editions like DRA
+  const editionHasFixtures =
     FIXTURES[key]?.[edition.id] ||
+    FIXTURES[key]?.[`${edition.language}-${shortId}`] ||
     FIXTURES[key]?.[shortId] ||
     FIXTURES[key]?.[edition.code.toLowerCase()] ||
-    FIXTURES[key]?.['web'];
+    expandedMap[key]?.[edition.id] ||
+    expandedMap[key]?.[shortId];
 
   const bookNames = book.names as Record<string, string>;
+
+  if (isCatholicBook && edition.tradition !== 'catholic') {
+    return {
+      bookId: book.id,
+      bookName: bookNames[edition.language] || book.names.en,
+      chapterNumber,
+      editionId: edition.id,
+      verses: [],
+      totalVerses: 0,
+      unavailableReason: `${book.names.en} is part of the Catholic Deuterocanon and is not included in ${edition.name}. Switch to Douay-Rheims (DRA) to read it natively.`,
+    };
+  }
+
+  const fixtureVerses =
+    editionHasFixtures ||
+    (!isCatholicBook
+      ? FIXTURES[key]?.['web'] || expandedMap[key]?.['eng-web']
+      : undefined);
 
   if (fixtureVerses && fixtureVerses.length > 0) {
     return {
@@ -1280,4 +1316,87 @@ export function getChapterContent(
     verses,
     totalVerses: verses.length,
   };
+}
+
+export interface VerifiedVerseSearchHit {
+  bookId: string;
+  bookName: string;
+  chapterNumber: number;
+  verseNumber: number;
+  text: string;
+  editionId: string;
+  editionCode: string;
+}
+
+/**
+ * Performs exact lexical concordance search across all curated verbatim Scripture chapters.
+ */
+export function searchVerifiedScriptureVerses(
+  query: string,
+  editionId: string = 'eng-web',
+  limit: number = 40,
+): VerifiedVerseSearchHit[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+
+  const edition = getEdition(editionId);
+  const shortId = edition.id
+    .replace('eng-', '')
+    .replace('tel-', '')
+    .replace('ara-', '')
+    .replace('hin-', '');
+  const expandedMap = expandedPilotData as Record<
+    string,
+    Record<string, VerseContent[]>
+  >;
+
+  const allKeys = Array.from(
+    new Set([...Object.keys(FIXTURES), ...Object.keys(expandedMap)]),
+  );
+
+  const hits: VerifiedVerseSearchHit[] = [];
+  const seen = new Set<string>();
+
+  for (const key of allKeys) {
+    const [bId, chStr] = key.split('_');
+    if (!bId || !chStr) continue;
+    const chNum = Number(chStr);
+    const verses =
+      FIXTURES[key]?.[edition.id] ||
+      FIXTURES[key]?.[`${edition.language}-${shortId}`] ||
+      FIXTURES[key]?.[shortId] ||
+      FIXTURES[key]?.[edition.code.toLowerCase()] ||
+      expandedMap[key]?.[edition.id] ||
+      expandedMap[key]?.[shortId] ||
+      expandedMap[key]?.['eng-web'] ||
+      FIXTURES[key]?.['web'];
+
+    if (!verses) continue;
+    const book = getBook(
+      bId,
+      ['TOB', 'JDT', 'WIS', 'SIR', 'BAR', '1MA', '2MA'].includes(bId)
+        ? 'catholic'
+        : 'protestant',
+    );
+
+    for (const v of verses) {
+      if (v.text.toLowerCase().includes(q)) {
+        const dedup = `${book.id}:${chNum}:${v.verseNumber}`;
+        if (seen.has(dedup)) continue;
+        seen.add(dedup);
+        hits.push({
+          bookId: book.id,
+          bookName: book.names.en,
+          chapterNumber: chNum,
+          verseNumber: v.verseNumber,
+          text: v.text,
+          editionId: edition.id,
+          editionCode: edition.code,
+        });
+        if (hits.length >= limit) return hits;
+      }
+    }
+  }
+
+  return hits;
 }

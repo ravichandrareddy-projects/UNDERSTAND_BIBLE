@@ -17,12 +17,12 @@ export interface BibleBook {
   testament: Testament;
   section: CanonSection;
   chaptersCount: number;
-  names: {
+  names: Partial<Record<string, string>> & {
     en: string;
     te: string;
     ar: string;
   };
-  abbreviations: {
+  abbreviations: Partial<Record<string, string[]>> & {
     en: string[];
     te: string[];
     ar: string[];
@@ -63,6 +63,7 @@ export interface ChapterContent {
   editionId: string;
   verses: VerseContent[];
   totalVerses: number;
+  unavailableReason?: string | undefined;
 }
 
 export interface ReadingPosition {
@@ -96,6 +97,9 @@ export interface Bookmark {
   createdAt: string;
 }
 
+export type PageAnimationStyle =
+  '3d-turn' | 'liquid-glass' | 'calm' | 'instant';
+
 export interface ReaderPreferences {
   fontSize: number; // in pixels, default 18
   lineSpacing: number; // e.g. 1.8
@@ -103,6 +107,9 @@ export interface ReaderPreferences {
   verseNumbers: 'superscript' | 'inline' | 'hidden';
   linkScrolling: boolean;
   batchSize: number; // default 5 verses per batch, adjustable
+  showWholeChapter?: boolean;
+  pageAnimationStyle?: PageAnimationStyle;
+  autoScrollWpm?: number;
   primaryEditionId?: string;
   secondaryEditionId?: string;
   tradition?: BibleTradition;

@@ -334,3 +334,50 @@
     transform: scale(1) translateY(0);
   }
 }
+
+:global([data-theme='glass']) .modal {
+  background-color: rgba(12, 26, 20, 0.86);
+  border-color: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(30px) saturate(165%);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
+}
+
+:global([data-theme='glass']) .header,
+:global([data-theme='glass']) .tabsRow,
+:global([data-theme='glass']) .searchContainer {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:global([data-theme='glass']) .title,
+:global([data-theme='glass']) .bookName,
+:global([data-theme='glass']) .numberButton,
+:global([data-theme='glass']) .tabBtnActive,
+:global([data-theme='glass']) .summaryHighlight {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .searchInput,
+:global([data-theme='glass']) .pill,
+:global([data-theme='glass']) .bookCard,
+:global([data-theme='glass']) .numberButton {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .bookMeta,
+:global([data-theme='glass']) .tabBtn,
+:global([data-theme='glass']) .selectionSummary {
+  color: rgba(247, 244, 234, 0.72);
+}
+
+:global([data-theme='glass']) .pillActive,
+:global([data-theme='glass']) .numberButtonActive {
+  background: rgba(229, 193, 120, 0.3);
+  border-color: #f4d898;
+  color: #ffffff;
+}

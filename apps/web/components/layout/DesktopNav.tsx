@@ -1,24 +1,59 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Link, usePathname } from '../../i18n/navigation';
+import { Link, usePathname, useRouter } from '../../i18n/navigation';
 import type { Locale } from '../../i18n/config';
+import enMessages from '../../messages/en.json';
 import styles from './DesktopNav.module.css';
 
+type NavKey = keyof typeof enMessages.nav;
+
+const DISCOVER_PREFIXES = [
+  '/explore',
+  '/vamsavali',
+  '/geography',
+  '/timeline',
+  '/people',
+  '/culture',
+  '/concordance',
+  '/commentaries',
+  '/perspectives',
+  '/qa',
+  '/library',
+  '/videos',
+  '/wallpapers',
+  '/search',
+];
+
 export function DesktopNav({ locale }: { locale: Locale }) {
-  const tNav = useTranslations('nav');
   const pathname = usePathname();
+  const router = useRouter();
+
+  const renderDualLabel = (key: NavKey) => {
+    const enLabel = enMessages.nav[key];
+    return <span className={styles.navLabel}>{enLabel}</span>;
+  };
 
   const isHome = pathname === '/today' || pathname === '/';
-  const isRead =
-    pathname.startsWith('/read') && !pathname.includes('understand');
-  const isUnderstand = pathname.includes('understand');
-  const isDiscover = pathname.startsWith('/explore');
+  const isRead = pathname.startsWith('/read');
+  const isExplore = pathname.startsWith('/explore');
   const isVamsavali = pathname.startsWith('/vamsavali');
   const isGeography = pathname.startsWith('/geography');
+  const isDiscoverSection = DISCOVER_PREFIXES.some((prefix) =>
+    pathname.startsWith(prefix),
+  );
   const isPlans = pathname.startsWith('/plans');
+  const isHistory = pathname.startsWith('/history');
   const isSettings = pathname.startsWith('/settings');
+
+  const [discoverOpen, setDiscoverOpen] = useState<boolean>(isDiscoverSection);
+
+  useEffect(() => {
+    if (isDiscoverSection) {
+      setDiscoverOpen(true);
+    }
+  }, [isDiscoverSection]);
 
   return (
     <nav
@@ -96,7 +131,7 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               <polyline points="9 22 9 12 15 12 15 22" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('home')}</span>
+          {renderDualLabel('home')}
         </Link>
 
         {/* Read Bible */}
@@ -119,15 +154,80 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('read')}</span>
+          {renderDualLabel('read')}
         </Link>
 
-        {/* Understand */}
+        {/* Discover — Navigates to Explore & toggles clean Vamsavali/Geography submenu */}
+        <div>
+          <button
+            type="button"
+            className={`${styles.navItem} ${styles.navButton} ${isDiscoverSection ? styles.navItemActive : ''}`}
+            onClick={() => {
+              if (!isExplore) {
+                setDiscoverOpen(true);
+                router.push('/explore', { locale });
+              } else {
+                setDiscoverOpen((prev) => !prev);
+              }
+            }}
+            aria-expanded={discoverOpen}
+            aria-controls="desktop-discover-submenu"
+          >
+            <span className={styles.navIcon} aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </span>
+            {renderDualLabel('discover')}
+            <span
+              className={`${styles.dropdownArrow} ${discoverOpen ? styles.dropdownArrowOpen : ''}`}
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </button>
+
+          {discoverOpen && (
+            <div id="desktop-discover-submenu" className={styles.subList}>
+              <Link
+                href="/explore"
+                locale={locale}
+                className={`${styles.subItem} ${isExplore ? styles.subItemActive : ''}`}
+              >
+                {renderDualLabel('explore')}
+              </Link>
+              <Link
+                href="/vamsavali"
+                locale={locale}
+                className={`${styles.subItem} ${isVamsavali ? styles.subItemActive : ''}`}
+              >
+                {renderDualLabel('vamsavali')}
+              </Link>
+              <Link
+                href="/geography"
+                locale={locale}
+                className={`${styles.subItem} ${isGeography ? styles.subItemActive : ''}`}
+              >
+                {renderDualLabel('geography')}
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {/* Reading History (Local Device & Mobile Storage) */}
         <Link
-          href="/read/understand"
+          href="/history"
           locale={locale}
-          className={`${styles.navItem} ${isUnderstand ? styles.navItemActive : ''}`}
-          aria-current={isUnderstand ? 'page' : undefined}
+          className={`${styles.navItem} ${isHistory ? styles.navItemActive : ''}`}
+          aria-current={isHistory ? 'page' : undefined}
         >
           <span className={styles.navIcon} aria-hidden="true">
             <svg
@@ -138,86 +238,12 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               stroke="currentColor"
               strokeWidth="2"
             >
-              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-              <path d="M9 18h6" />
-              <path d="M10 22h4" />
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('understand')}</span>
-        </Link>
-
-        {/* Discover */}
-        <Link
-          href="/explore"
-          locale={locale}
-          className={`${styles.navItem} ${isDiscover ? styles.navItemActive : ''}`}
-          aria-current={isDiscover ? 'page' : undefined}
-        >
-          <span className={styles.navIcon} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-            </svg>
-          </span>
-          <span className={styles.navLabel}>{tNav('discover')}</span>
-          <span className={styles.dropdownArrow} aria-hidden="true">
-            ▾
-          </span>
-        </Link>
-
-        {/* Vamsavali (Genealogy) — Dedicated Top-Level Section */}
-        <Link
-          href="/vamsavali"
-          locale={locale}
-          className={`${styles.navItem} ${isVamsavali ? styles.navItemActive : ''}`}
-          aria-current={isVamsavali ? 'page' : undefined}
-        >
-          <span className={styles.navIcon} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="5" r="3" />
-              <circle cx="6" cy="19" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
-            </svg>
-          </span>
-          <span className={styles.navLabel}>{tNav('vamsavali')}</span>
-        </Link>
-
-        {/* Geography — Dedicated Top-Level Section */}
-        <Link
-          href="/geography"
-          locale={locale}
-          className={`${styles.navItem} ${isGeography ? styles.navItemActive : ''}`}
-          aria-current={isGeography ? 'page' : undefined}
-        >
-          <span className={styles.navIcon} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-          </span>
-          <span className={styles.navLabel}>{tNav('geography')}</span>
+          {renderDualLabel('history')}
         </Link>
 
         {/* Reading Plans */}
@@ -242,7 +268,7 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('plans')}</span>
+          {renderDualLabel('plans')}
         </Link>
 
         {/* Bookmarks */}
@@ -259,7 +285,7 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('bookmarks')}</span>
+          {renderDualLabel('bookmarks')}
         </Link>
 
         {/* Settings */}
@@ -282,7 +308,7 @@ export function DesktopNav({ locale }: { locale: Locale }) {
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </span>
-          <span className={styles.navLabel}>{tNav('settings')}</span>
+          {renderDualLabel('settings')}
         </Link>
       </div>
 

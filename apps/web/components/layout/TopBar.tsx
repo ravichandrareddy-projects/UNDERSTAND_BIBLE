@@ -1,11 +1,44 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '../../i18n/navigation';
 import { locales, localeNames } from '../../i18n/config';
 import type { Locale } from '../../i18n/config';
+import { applyThemeWithTransition } from '../../lib/theme/themeTransition';
 import styles from './TopBar.module.css';
+
+const INTL_LOCALE_MAP: Record<Locale, string> = {
+  en: 'en-US',
+  te: 'te-IN',
+  hi: 'hi-IN',
+  ta: 'ta-IN',
+  kn: 'kn-IN',
+  ml: 'ml-IN',
+  mr: 'mr-IN',
+  bn: 'bn-IN',
+  ur: 'ur-PK',
+  ar: 'ar-EG',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  ru: 'ru-RU',
+  zh: 'zh-CN',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+  id: 'id-ID',
+  sw: 'sw-KE',
+};
+
+function computeTimeGreeting(
+  hour: number,
+  tHeader: ReturnType<typeof useTranslations>,
+): string {
+  if (hour < 12) return tHeader('morningGreeting');
+  if (hour < 17) return tHeader('afternoonGreeting');
+  return tHeader('eveningGreeting');
+}
 
 export function TopBar({ locale }: { locale: Locale }) {
   const tHeader = useTranslations('header');
@@ -13,6 +46,58 @@ export function TopBar({ locale }: { locale: Locale }) {
   const [langOpen, setLangOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
+  const [clientNow, setClientNow] = useState<Date | null>(null);
+  const [isGlassActive, setIsGlassActive] = useState<boolean>(false);
+
+  useEffect(() => {
+    setClientNow(new Date());
+
+    const syncThemeAttr = () => {
+      try {
+        const attr =
+          document.documentElement.getAttribute('data-theme') === 'glass'
+            ? 'glass'
+            : localStorage.getItem('understand_bible_ui_theme') ||
+              document.documentElement.getAttribute('data-theme');
+        setIsGlassActive(attr === 'glass');
+      } catch {
+        setIsGlassActive(
+          document.documentElement.getAttribute('data-theme') === 'glass',
+        );
+      }
+    };
+    syncThemeAttr();
+
+    window.addEventListener('ub-theme-change', syncThemeAttr);
+    return () => window.removeEventListener('ub-theme-change', syncThemeAttr);
+  }, []);
+
+  const handleToggleGlassTheme = () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'glass' ? 'light' : 'glass';
+    setIsGlassActive(next === 'glass');
+    applyThemeWithTransition(next);
+  };
+
+  const greetingText = useMemo(() => {
+    if (!clientNow) return tHeader('greeting');
+    return computeTimeGreeting(clientNow.getHours(), tHeader);
+  }, [clientNow, tHeader]);
+
+  const dateText = useMemo(() => {
+    if (!clientNow) return '';
+    try {
+      const intlLocale = INTL_LOCALE_MAP[locale] || 'en-US';
+      return new Intl.DateTimeFormat(intlLocale, {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(clientNow);
+    } catch {
+      return clientNow.toDateString();
+    }
+  }, [clientNow, locale]);
 
   return (
     <header className={styles.topBar}>
@@ -56,18 +141,40 @@ export function TopBar({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h1 className={styles.greetingTitle}>{tHeader('greeting')}</h1>
-          <p className={styles.greetingDate}>{tHeader('date')}</p>
+          <h1 className={styles.greetingTitle}>{greetingText}</h1>
+          <p className={styles.greetingDate}>{dateText || '\u00A0'}</p>
         </div>
       </div>
 
       <div className={styles.rightSection}>
+        {/* Quick Liquid Glass Theme Toggle */}
+        <button
+          type="button"
+          className={`${styles.themeToggleButton} ${isGlassActive ? styles.themeToggleGlassActive : ''}`}
+          onClick={handleToggleGlassTheme}
+          aria-pressed={isGlassActive}
+          aria-label="Toggle Liquid Glass theme"
+          title={
+            isGlassActive
+              ? 'Switch back to Default Sacred theme'
+              : 'Switch to Liquid Glass theme'
+          }
+        >
+          <span aria-hidden="true">{isGlassActive ? '✦' : '◐'}</span>
+          <span>
+            {isGlassActive ? tHeader('glassTheme') : tHeader('normalTheme')}
+          </span>
+        </button>
+
         {/* Language selector dropdown */}
         <div style={{ position: 'relative' }}>
           <button
             type="button"
             className={styles.langButton}
-            onClick={() => setLangOpen(!langOpen)}
+            onClick={() => {
+              setLangOpen(!langOpen);
+              setNotifOpen(false);
+            }}
             aria-expanded={langOpen}
             aria-label="Select language"
           >
@@ -76,7 +183,7 @@ export function TopBar({ locale }: { locale: Locale }) {
               width="16"
               height="16"
               fill="none"
-              stroke="#5A5D58"
+              stroke="currentColor"
               strokeWidth="2"
               aria-hidden="true"
             >
@@ -131,7 +238,7 @@ export function TopBar({ locale }: { locale: Locale }) {
               width="18"
               height="18"
               fill="none"
-              stroke="#292B28"
+              stroke="currentColor"
               strokeWidth="2"
             >
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
@@ -143,60 +250,52 @@ export function TopBar({ locale }: { locale: Locale }) {
           {notifOpen && (
             <div className={styles.notifDropdown}>
               <div className={styles.notifHeader}>
-                <span className={styles.notifTitle}>Notifications</span>
+                <span className={styles.notifTitle}>
+                  {tHeader('notifications')}
+                </span>
                 {hasUnread && (
                   <button
                     type="button"
                     className={styles.notifClearBtn}
                     onClick={() => setHasUnread(false)}
                   >
-                    Mark all as read
+                    {tHeader('markAllRead')}
                   </button>
                 )}
               </div>
 
               <div className={styles.notifItem}>
                 <div className={styles.notifItemTitle}>
-                  <span style={{ color: '#183D32' }}>●</span> Today&apos;s
-                  Reading Ready
+                  <span style={{ color: '#C5A15A' }}>✦</span>{' '}
+                  {tHeader('wordUpdatedTitle')}
                 </div>
                 <div className={styles.notifItemDesc}>
-                  John 3 – 4 is scheduled for today. (~15 minutes)
+                  {tHeader('wordUpdatedDesc')}
                 </div>
                 <Link
-                  href="/read"
+                  href="/read?book=GEN&chapter=1&verse=1"
                   locale={locale}
                   className={styles.notifActionLink}
                   onClick={() => setNotifOpen(false)}
                 >
-                  Start Reading →
+                  {tHeader('openReader')}
                 </Link>
               </div>
 
               <div className={styles.notifItem}>
                 <div className={styles.notifItemTitle}>
-                  <span style={{ color: '#C5A15A' }}>★</span> Weekly Reading
-                  Habit
+                  <span style={{ color: '#8B7038' }}>✓</span>{' '}
+                  {tHeader('sampleEditionsTitle')}
                 </div>
                 <div className={styles.notifItemDesc}>
-                  You have logged reading for 4 days this week. Keep going!
-                </div>
-              </div>
-
-              <div className={styles.notifItem}>
-                <div className={styles.notifItemTitle}>
-                  <span style={{ color: '#8B7038' }}>✓</span> Offline Editions
-                  Ready
-                </div>
-                <div className={styles.notifItemDesc}>
-                  World English Bible and King James Version are saved offline.
+                  {tHeader('sampleEditionsDesc')}
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Profile Avatar */}
+        {/* Profile / Settings Avatar */}
         <Link
           href="/settings"
           locale={locale}

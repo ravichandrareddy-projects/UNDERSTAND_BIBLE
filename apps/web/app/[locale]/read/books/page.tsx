@@ -1,13 +1,20 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../../../i18n/navigation';
 import type { Locale } from '../../../../i18n/config';
 import { PageHeader } from '../../../../components/layout/PageHeader';
 import { PageContent } from '../../../../components/layout/PageContent';
-import { BIBLE_BOOKS } from '../../../../data/bible/books';
+import { getBooksForTradition } from '../../../../data/bible/books';
+import {
+  loadCompletedChapters,
+  computeBibleProgress,
+  getPreferredTradition,
+  PROGRESS_CHANGE_EVENT,
+  type CompletedChaptersMap,
+} from '../../../../lib/progress/bibleProgress';
 import styles from '../../../../components/pages/pages.module.css';
 
 export default function BookPickerPage() {
@@ -17,9 +24,33 @@ export default function BookPickerPage() {
 
   const [query, setQuery] = useState('');
   const [testament, setTestament] = useState<'all' | 'OT' | 'NT'>('all');
+  const [completedMap, setCompletedMap] = useState<CompletedChaptersMap>({});
+  const [tradition, setTradition] = useState<
+    'protestant' | 'catholic' | 'orthodox'
+  >('protestant');
+
+  useEffect(() => {
+    const sync = () => {
+      setCompletedMap(loadCompletedChapters());
+      setTradition(getPreferredTradition());
+    };
+    sync();
+    window.addEventListener(PROGRESS_CHANGE_EVENT, sync);
+    return () => window.removeEventListener(PROGRESS_CHANGE_EVENT, sync);
+  }, []);
+
+  const traditionBooks = useMemo(
+    () => getBooksForTradition(tradition),
+    [tradition],
+  );
+
+  const bibleProgress = useMemo(
+    () => computeBibleProgress(completedMap, tradition),
+    [completedMap, tradition],
+  );
 
   const filteredBooks = useMemo(() => {
-    let list = BIBLE_BOOKS;
+    let list = traditionBooks;
     if (testament !== 'all') {
       list = list.filter((b) => b.testament === testament);
     }
@@ -34,12 +65,74 @@ export default function BookPickerPage() {
         return true;
       return false;
     });
-  }, [testament, query, locale]);
+  }, [traditionBooks, testament, query, locale]);
 
   return (
     <>
       <PageHeader title={t('title')} />
       <PageContent>
+        {/* Bible Completion Summary Card */}
+        <section
+          className={styles.featurePanel}
+          style={{ marginBottom: '20px' }}
+          aria-label="Overall Bible completion progress"
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px',
+              flexWrap: 'wrap',
+              marginBottom: '8px',
+            }}
+          >
+            <div>
+              <h2 className={styles.featurePanelTitle} style={{ margin: 0 }}>
+                Bible Reading Progress · {bibleProgress.percentLabel}
+              </h2>
+              <p
+                className={styles.featurePanelDesc}
+                style={{ marginBlockStart: '4px', marginBlockEnd: 0 }}
+              >
+                {bibleProgress.completedChapters} /{' '}
+                {bibleProgress.totalChapters} chapters ·{' '}
+                {bibleProgress.completedBooks} / {bibleProgress.totalBooks}{' '}
+                books finished
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <span className={styles.featureBadge}>
+                OT: {bibleProgress.otCompleted}/{bibleProgress.otTotal} (
+                {bibleProgress.otPercent}%)
+              </span>
+              <span className={styles.featureBadge}>
+                NT: {bibleProgress.ntCompleted}/{bibleProgress.ntTotal} (
+                {bibleProgress.ntPercent}%)
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              height: '8px',
+              borderRadius: '9999px',
+              backgroundColor: 'var(--color-border-subtle)',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                height: '100%',
+                width: `${bibleProgress.percent}%`,
+                backgroundColor: 'var(--color-primary)',
+                borderRadius: '9999px',
+                transition: 'width 0.35s ease',
+              }}
+            />
+          </div>
+        </section>
+
         {/* Search & Filters */}
         <div
           style={{
@@ -80,10 +173,10 @@ export default function BookPickerPage() {
               onClick={() => setTestament('all')}
             >
               {locale === 'te'
-                ? 'అన్నీ (66)'
+                ? `అన్నీ (${traditionBooks.length})`
                 : locale === 'ar'
-                  ? 'الكل (66)'
-                  : 'All Books (66)'}
+                  ? `الكل (${traditionBooks.length})`
+                  : `All Books (${traditionBooks.length})`}
             </button>
             <button
               type="button"
@@ -110,64 +203,67 @@ export default function BookPickerPage() {
             gap: '12px',
           }}
         >
-          {filteredBooks.map((book) => (
-            <Link
-              key={book.id}
-              href="/read"
-              locale={locale}
-              style={{
-                textDecoration: 'none',
-                backgroundColor: '#FAF8F3',
-                border: '1px solid #EBE4D5',
-                borderRadius: '12px',
-                padding: '14px 16px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '4px',
-                color: '#292B28',
-                transition: 'all 0.15s',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
+          {filteredBooks.map((book) => {
+            const bookStats = bibleProgress.perBook[book.id] ?? {
+              completed: 0,
+              total: book.chaptersCount,
+              percent: 0,
+            };
+            return (
+              <Link
+                key={book.id}
+                href={`/read?book=${book.id}&chapter=1&verse=1`}
+                locale={locale}
+                className={styles.bookCardLink}
               >
-                <span
+                <div
                   style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: '16px',
-                    fontWeight: 700,
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
                   }}
                 >
-                  {book.names[locale] || book.names.en}
-                </span>
-                <span
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '16px',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {book.names[locale] || book.names.en}
+                  </span>
+                  <span className={styles.bookCardBadge}>{book.testament}</span>
+                </div>
+                <div className={styles.bookCardMeta}>
+                  {bookStats.completed} / {book.chaptersCount}{' '}
+                  {locale === 'te'
+                    ? 'అధ్యాయములు'
+                    : locale === 'ar'
+                      ? 'أصحاح'
+                      : 'chapters'}{' '}
+                  · {bookStats.percent}%
+                </div>
+                <div
                   style={{
-                    fontSize: '11px',
-                    backgroundColor: '#EFE8D6',
-                    color: '#8B7038',
-                    padding: '2px 6px',
-                    borderRadius: '4px',
-                    fontWeight: 600,
+                    height: '4px',
+                    borderRadius: '9999px',
+                    backgroundColor: 'var(--color-border-subtle)',
+                    overflow: 'hidden',
+                    marginTop: '6px',
                   }}
                 >
-                  {book.testament}
-                </span>
-              </div>
-              <div style={{ fontSize: '12px', color: '#71716A' }}>
-                {book.chaptersCount}{' '}
-                {locale === 'te'
-                  ? 'అధ్యాయములు'
-                  : locale === 'ar'
-                    ? 'أصحاح'
-                    : 'Chapters'}{' '}
-                · {book.names.en}
-              </div>
-            </Link>
-          ))}
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${bookStats.percent}%`,
+                      backgroundColor: 'var(--color-accent)',
+                      borderRadius: '9999px',
+                    }}
+                  />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </PageContent>
     </>

@@ -1,0 +1,286 @@
+.toolbarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.controlsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dateFilterSelect {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dateFilterSelect:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.toggleAllBtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggleAllBtn:hover {
+  border-color: var(--color-accent);
+}
+
+.groupsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Date Dropdown Accordion */
+.dateGroup {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:global([data-theme='glass']) .dateGroup {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.dateHeaderBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: start;
+}
+
+.dateHeaderBtn:hover {
+  background: rgba(197, 161, 90, 0.08);
+}
+
+.dateHeaderLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chevron {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dayBadge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dateTitle {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.dateHeaderRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countPill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Crisp Fixed Column Table Grid */
+.tableWrap {
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+}
+
+:global([data-theme='glass']) .tableWrap {
+  background: rgba(8, 18, 14, 0.36);
+}
+
+.columnHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 92px minmax(170px, 2fr) 96px 145px 136px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+}
+
+.columnHeader {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: rgba(197, 161, 90, 0.06);
+}
+
+.tableRow {
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 0.88rem;
+  transition: background-color 0.15s ease;
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableRow:hover {
+  background: rgba(197, 161, 90, 0.08);
+}
+
+.cellTime {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.cellPassage {
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellEdition {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.editionPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(197, 161, 90, 0.16);
+  border: 1px solid rgba(197, 161, 90, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.cellStatus {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.statusBtn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.statusBtnDone {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.cellAction {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.readActionLink {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:global([data-theme='glass']) .readActionLink {
+  color: #f4d898;
+}
+
+.readActionLink:hover {
+  text-decoration: underline;
+}
+
+.removeIconBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.removeIconBtn:hover {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+@media (max-width: 780px) {
+  .columnHeader {
+    display: none;
+  }
+  .tableRow {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .cellTime {
+    grid-column: 1 / -1;
+  }
+}

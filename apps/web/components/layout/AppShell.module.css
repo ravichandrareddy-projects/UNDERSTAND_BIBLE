@@ -1,16 +1,176 @@
+@keyframes globalSmokeDriftA {
+  0% {
+    transform: translate3d(-8%, -4%, 0) scale(1) rotate(0deg);
+    opacity: 0.42;
+  }
+  33% {
+    transform: translate3d(12%, -10%, 0) scale(1.18) rotate(12deg);
+    opacity: 0.65;
+  }
+  66% {
+    transform: translate3d(-4%, 10%, 0) scale(0.95) rotate(-8deg);
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(-8%, -4%, 0) scale(1) rotate(0deg);
+    opacity: 0.42;
+  }
+}
+
+@keyframes globalSmokeDriftB {
+  0% {
+    transform: translate3d(6%, 8%, 0) scale(1.05) rotate(0deg);
+    opacity: 0.36;
+  }
+  40% {
+    transform: translate3d(-14%, -6%, 0) scale(1.24) rotate(-14deg);
+    opacity: 0.58;
+  }
+  75% {
+    transform: translate3d(8%, -12%, 0) scale(0.92) rotate(10deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.05) rotate(0deg);
+    opacity: 0.36;
+  }
+}
+
+@keyframes globalSmokeSweep {
+  0% {
+    transform: translate3d(-25%, 10%, 0) rotate(-14deg) scaleY(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(20%, -12%, 0) rotate(6deg) scaleY(1.25);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(-25%, 10%, 0) rotate(-14deg) scaleY(1);
+    opacity: 0.28;
+  }
+}
+
 .shell {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--color-bg);
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme);
 }
 
 .main {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding-block-end: var(--bottom-nav-height);
+  padding-block-end: calc(var(--bottom-nav-height) + var(--space-6));
   min-width: 0;
+  overflow-x: clip;
+}
+
+.glassSmokeBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 15%,
+    #112e24 0%,
+    #081410 42%,
+    #040706 78%,
+    #020403 100%
+  );
+  opacity: 0;
+  transition: opacity 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+:global([data-theme='glass']) .shell {
+  background-color: #020403;
+}
+
+:global([data-theme='glass']) .glassSmokeBackdrop {
+  opacity: 1;
+}
+
+.smokePlumeWhite {
+  position: absolute;
+  top: 12%;
+  left: 10%;
+  width: 78vw;
+  height: 62vh;
+  min-width: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(220, 238, 231, 0.14) 36%,
+    rgba(197, 161, 90, 0.08) 62%,
+    transparent 76%
+  );
+  filter: blur(58px);
+  animation: globalSmokeDriftA 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.smokePlumeGold {
+  position: absolute;
+  top: -6%;
+  right: -4%;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(236, 200, 128, 0.26) 0%,
+    rgba(197, 161, 90, 0.14) 44%,
+    transparent 72%
+  );
+  filter: blur(62px);
+  animation: globalSmokeDriftB 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.smokePlumeEmerald {
+  position: absolute;
+  bottom: -8%;
+  left: -6%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(50, 152, 118, 0.36) 0%,
+    rgba(24, 72, 57, 0.24) 48%,
+    transparent 74%
+  );
+  filter: blur(60px);
+  animation: globalSmokeDriftA 19s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+.smokeRibbonMist {
+  position: absolute;
+  top: 38%;
+  left: -18%;
+  width: 136%;
+  height: 300px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(229, 245, 238, 0.22) 50%,
+    rgba(235, 200, 128, 0.15) 74%,
+    transparent 100%
+  );
+  filter: blur(44px);
+  animation: globalSmokeSweep 12s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 @media (min-width: 900px) {

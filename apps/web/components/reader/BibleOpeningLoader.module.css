@@ -573,3 +573,42 @@
     transform: none !important;
   }
 }
+
+/* Liquid Glass & Dark Theme Modal Harmony */
+.glassMorphVariant {
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(212, 175, 96, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+:global([data-theme='dark']) .glassModal,
+:global([data-theme='glass']) .glassModal {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 30, 23, 0.88) 0%,
+    rgba(24, 52, 40, 0.72) 100%
+  );
+  border-color: rgba(244, 212, 140, 0.52);
+  box-shadow:
+    0 24px 72px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(212, 175, 96, 0.2),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.35);
+}
+
+:global([data-theme='dark']) .bookName,
+:global([data-theme='glass']) .bookName {
+  color: #ffffff;
+}
+
+:global([data-theme='dark']) .chapterVerseDetails,
+:global([data-theme='glass']) .chapterVerseDetails {
+  color: rgba(247, 244, 234, 0.82);
+}
+
+:global([data-theme='dark']) .editionTag,
+:global([data-theme='glass']) .editionTag,
+:global([data-theme='dark']) .directionNotice,
+:global([data-theme='glass']) .directionNotice {
+  color: #f4d898;
+}

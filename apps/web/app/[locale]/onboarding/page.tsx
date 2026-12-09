@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { ONBOARDING_LANGUAGES } from '../../../i18n/config';
 import type { Locale } from '../../../i18n/config';
@@ -11,7 +11,6 @@ import {
   DEFAULT_PARALLEL_EDITION,
 } from '../../../data/bible/editions';
 import type { BibleTradition } from '../../../data/bible/types';
-import { Button } from '../../../components/ui/Button';
 import styles from './onboarding.module.css';
 
 interface OnboardingState {
@@ -19,15 +18,28 @@ interface OnboardingState {
   tradition: BibleTradition;
   primaryEditionId: string;
   secondaryEditionId: string | null;
+  completedAt?: string;
 }
 
 const STORAGE_KEY_ONBOARDING = 'understand_bible_user_onboarding';
 const STORAGE_KEY_PREFS = 'understand_bible_reader_prefs';
 
+const STEP_LABELS = [
+  'Language',
+  'Tradition',
+  'Primary',
+  'Comparison',
+  'Confirm',
+];
+
 export default function OnboardingPage() {
   const router = useRouter();
   const params = useParams();
   const currentLocale = (params?.locale as Locale) ?? 'en';
+
+  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [introExiting, setIntroExiting] = useState<boolean>(false);
+  const [hasExistingProfile, setHasExistingProfile] = useState<boolean>(false);
 
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [selectedLanguage, setSelectedLanguage] =
@@ -42,19 +54,68 @@ export default function OnboardingPage() {
   );
   const [comparisonEnabled, setComparisonEnabled] = useState<boolean>(true);
 
-  // Filter approved editions matching selected tradition
+  useEffect(() => {
+    try {
+      const existing = localStorage.getItem(STORAGE_KEY_ONBOARDING);
+      if (existing) {
+        const parsed = JSON.parse(existing) as Partial<OnboardingState>;
+        if (parsed.primaryEditionId) {
+          setHasExistingProfile(true);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   const approvedPrimaryEditions = useMemo(() => {
     const list = getApprovedEditions(selectedTradition);
     if (list.length > 0) return list;
-    return getApprovedEditions(); // Fallback if no specific tradition matches
+    return getApprovedEditions();
   }, [selectedTradition]);
 
-  // Secondary comparative editions (approved, excluding primary)
   const approvedSecondaryEditions = useMemo(() => {
     return getApprovedEditions().filter((e) => e.id !== primaryEditionId);
   }, [primaryEditionId]);
 
-  // Handle Step Advancement
+  const handleLanguageSelect = useCallback(
+    (langCode: string) => {
+      setSelectedLanguage(langCode);
+      if (selectedTradition === 'protestant') {
+        if (langCode === 'te') {
+          setPrimaryEditionId('tel-irv');
+          setSecondaryEditionId('eng-web');
+        } else if (langCode === 'hi') {
+          setPrimaryEditionId('hin-irv');
+          setSecondaryEditionId('eng-web');
+        } else if (langCode === 'ar') {
+          setPrimaryEditionId('ara-svd');
+          setSecondaryEditionId('eng-web');
+        } else {
+          setPrimaryEditionId('eng-web');
+        }
+      }
+    },
+    [selectedTradition],
+  );
+
+  const handleTraditionSelect = useCallback((tradition: BibleTradition) => {
+    setSelectedTradition(tradition);
+    if (tradition === 'catholic') {
+      setPrimaryEditionId('eng-dra');
+    } else {
+      setPrimaryEditionId('eng-web');
+    }
+  }, []);
+
+  const handleBeginSetup = useCallback(() => {
+    setIntroExiting(true);
+    setTimeout(() => {
+      setShowIntro(false);
+      setIntroExiting(false);
+    }, 420);
+  }, []);
+
   const handleNext = useCallback(() => {
     if (currentStep < 5) {
       setCurrentStep((prev) => prev + 1);
@@ -69,13 +130,13 @@ export default function OnboardingPage() {
     }
   }, [currentStep]);
 
-  // Complete Onboarding and Persist Preferences
   const handleFinish = useCallback(() => {
     const finalPreferences: OnboardingState = {
       interfaceLanguage: selectedLanguage,
       tradition: selectedTradition,
       primaryEditionId,
       secondaryEditionId: comparisonEnabled ? secondaryEditionId : null,
+      completedAt: new Date().toISOString(),
     };
 
     try {
@@ -84,7 +145,6 @@ export default function OnboardingPage() {
         JSON.stringify(finalPreferences),
       );
 
-      // Also sync to reader preferences
       const existingPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
       const parsed = existingPrefs ? JSON.parse(existingPrefs) : {};
       localStorage.setItem(
@@ -101,7 +161,6 @@ export default function OnboardingPage() {
       // Ignore localStorage errors
     }
 
-    // Determine target route locale
     const targetLocale =
       selectedLanguage === 'te' || selectedLanguage === 'ar'
         ? selectedLanguage
@@ -119,462 +178,614 @@ export default function OnboardingPage() {
   ]);
 
   return (
-    <div className={styles.onboardingContainer}>
-      {/* 5-Step Progress Bar */}
-      <div
-        className={styles.stepProgress}
-        role="progressbar"
-        aria-valuenow={currentStep}
-        aria-valuemin={1}
-        aria-valuemax={5}
-      >
-        {[1, 2, 3, 4, 5].map((step) => {
-          const isCompleted = step < currentStep;
-          const isActive = step === currentStep;
-          return (
-            <div key={step} className={styles.stepDotItem}>
-              <div
-                className={`${styles.stepDot} ${isActive ? styles.stepDotActive : ''} ${isCompleted ? styles.stepDotCompleted : ''}`}
-              >
-                {isCompleted ? '✓' : step}
-              </div>
-              <span
-                className={`${styles.stepLabel} ${isActive ? styles.stepLabelActive : ''}`}
-              >
-                {step === 1 && 'Language'}
-                {step === 2 && 'Tradition'}
-                {step === 3 && 'Primary'}
-                {step === 4 && 'Comparison'}
-                {step === 5 && 'Confirm'}
-              </span>
-              {step < 5 && (
-                <div
-                  className={`${styles.stepDivider} ${step < currentStep ? styles.stepDividerActive : ''}`}
-                />
-              )}
-            </div>
-          );
-        })}
+    <div className={styles.pageShell}>
+      {/* Animated volumetric smoke layers + luminous fog behind liquid glass */}
+      <div className={styles.smokeBackdrop} aria-hidden="true">
+        <div className={styles.smokePlumeEmerald} />
+        <div className={styles.smokePlumeGold} />
+        <div className={styles.smokePlumeWhite} />
+        <div className={styles.smokeRibbonMist} />
+        {showIntro && <div className={styles.smokeCenterHalo} />}
+        <div className={styles.smokeMotes}>
+          <span
+            className={styles.smokeMote}
+            style={{ left: '18%', top: '76%', animationDelay: '0s' }}
+          />
+          <span
+            className={styles.smokeMote}
+            style={{ left: '36%', top: '82%', animationDelay: '2.1s' }}
+          />
+          <span
+            className={styles.smokeMote}
+            style={{ left: '54%', top: '72%', animationDelay: '4.3s' }}
+          />
+          <span
+            className={styles.smokeMote}
+            style={{ left: '72%', top: '80%', animationDelay: '1.4s' }}
+          />
+          <span
+            className={styles.smokeMote}
+            style={{ left: '84%', top: '68%', animationDelay: '5.5s' }}
+          />
+        </div>
       </div>
 
       {/* =========================================================
-          STEP 1: INTERFACE LANGUAGE (14 Proposed Languages)
+          ANIMATED LIQUID GLASS INTRO SCREEN
           ========================================================= */}
-      {currentStep === 1 && (
-        <section aria-labelledby="step1-title">
-          <div className={styles.stepHeader}>
-            <h1 id="step1-title" className={styles.stepTitle}>
-              Select Your Interface Language
-            </h1>
-            <p className={styles.stepSubtitle}>
-              Choose the language you prefer for navigation, headings, and
-              menus. You can switch between translations and interface languages
-              at any time.
-            </p>
-          </div>
-
-          <div className={`${styles.optionGrid} ${styles.optionGrid4}`}>
-            {ONBOARDING_LANGUAGES.map((lang) => {
-              const isSelected = selectedLanguage === lang.code;
-              return (
-                <div
-                  key={lang.code}
-                  className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
-                  onClick={() => setSelectedLanguage(lang.code)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedLanguage(lang.code);
-                    }
-                  }}
-                  aria-pressed={isSelected}
+      {showIntro ? (
+        <div
+          className={`${styles.introViewport} ${introExiting ? styles.introExiting : ''}`}
+        >
+          <div className={styles.introCard}>
+            <div className={styles.introOrbitStage} aria-hidden="true">
+              <div className={styles.introOrbitOuter} />
+              <div className={styles.introOrbitInner} />
+              <div className={styles.introMedallion}>
+                <svg
+                  width="46"
+                  height="38"
+                  viewBox="0 0 48 38"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <div className={styles.optionCardHeader}>
-                    <span className={styles.optionName}>{lang.nativeName}</span>
-                    {isSelected && (
-                      <span className={styles.checkIndicator}>✓</span>
-                    )}
-                  </div>
-                  <span className={styles.optionSubname}>{lang.name}</span>
-                  <p className={styles.optionDesc}>
-                    Script: {lang.script} · {lang.sampleGreeting}
-                  </p>
-                  <span className={styles.badgePill}>
-                    {lang.routingSupported ? 'Full System' : 'Text Enabled'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* =========================================================
-          STEP 2: BIBLE TRADITION & CANON SELECTION
-          ========================================================= */}
-      {currentStep === 2 && (
-        <section aria-labelledby="step2-title">
-          <div className={styles.stepHeader}>
-            <h1 id="step2-title" className={styles.stepTitle}>
-              Choose Bible Tradition & Canon
-            </h1>
-            <p className={styles.stepSubtitle}>
-              Understand Bible respects distinct canonical traditions. Different
-              historical traditions include varying book collections and
-              arrangements.
-            </p>
-          </div>
-
-          <div className={styles.calloutNote}>
-            <strong>Canonical Transparency Notice:</strong> Book availability
-            varies by tradition and edition. For example, Catholic editions
-            include 73 books (with Tobit, Judith, Wisdom, Sirach, Baruch, 1 & 2
-            Maccabees), whereas Protestant editions contain 66 books. You can
-            change this at any time in Settings.
-          </div>
-
-          <div className={`${styles.optionGrid} ${styles.optionGrid3}`}>
-            {/* Protestant */}
-            <div
-              className={`${styles.optionCard} ${selectedTradition === 'protestant' ? styles.optionCardActive : ''}`}
-              onClick={() => {
-                setSelectedTradition('protestant');
-                setPrimaryEditionId('eng-web');
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ')
-                  setSelectedTradition('protestant');
-              }}
-              aria-pressed={selectedTradition === 'protestant'}
-            >
-              <div className={styles.optionCardHeader}>
-                <span className={styles.optionName}>Protestant Tradition</span>
-                {selectedTradition === 'protestant' && (
-                  <span className={styles.checkIndicator}>✓</span>
-                )}
+                  <path
+                    d="M24 7C19 3 9 3 3 5V32C9 30 19 30 24 34C29 30 39 30 45 32V5C39 3 29 3 24 7Z"
+                    stroke="#F4D898"
+                    strokeWidth="2.2"
+                    fill="rgba(255,255,255,0.08)"
+                  />
+                  <path d="M24 7V34" stroke="#F4D898" strokeWidth="2.2" />
+                  <path
+                    d="M14 11V21M10 14H18"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </div>
-              <span className={styles.optionSubname}>66 Canonical Books</span>
-              <p className={styles.optionDesc}>
-                39 Old Testament books based on the Masoretic Hebrew text and 27
-                New Testament books. Includes World English Bible, Berean
-                Standard Bible, and IRV editions.
-              </p>
-              <span className={styles.badgePill}>66 Books</span>
             </div>
 
-            {/* Catholic */}
-            <div
-              className={`${styles.optionCard} ${selectedTradition === 'catholic' ? styles.optionCardActive : ''}`}
-              onClick={() => {
-                setSelectedTradition('catholic');
-                setPrimaryEditionId('eng-dra');
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ')
-                  setSelectedTradition('catholic');
-              }}
-              aria-pressed={selectedTradition === 'catholic'}
-            >
-              <div className={styles.optionCardHeader}>
-                <span className={styles.optionName}>Catholic Tradition</span>
-                {selectedTradition === 'catholic' && (
-                  <span className={styles.checkIndicator}>✓</span>
-                )}
-              </div>
-              <span className={styles.optionSubname}>73 Canonical Books</span>
-              <p className={styles.optionDesc}>
-                Includes 7 Deuterocanonical books (Tobit, Judith, Wisdom,
-                Sirach, Baruch, 1 & 2 Maccabees). Backed by verified public
-                domain Douay-Rheims American 1899 edition.
+            <h1 className={styles.introTitle}>Understand Bible</h1>
+            <p className={styles.introSubtitle}>
+              Your Journey Into Scripture Begins Here
+            </p>
+
+            <div className={styles.introVersePill}>
+              <p className={styles.introVerseQuote}>
+                “The light shines in the darkness, and the darkness hasn’t
+                overcome it.”
               </p>
-              <span className={styles.badgePill}>73 Books (Deuterocanon)</span>
+              <div className={styles.introVerseRef}>
+                John 1:5 · World English Bible
+              </div>
             </div>
 
-            {/* Orthodox */}
-            <div
-              className={`${styles.optionCard} ${selectedTradition === 'orthodox' ? styles.optionCardActive : ''}`}
-              onClick={() => {
-                setSelectedTradition('orthodox');
-                setPrimaryEditionId('eng-web');
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ')
-                  setSelectedTradition('orthodox');
-              }}
-              aria-pressed={selectedTradition === 'orthodox'}
+            <button
+              type="button"
+              className={styles.introBeginBtn}
+              onClick={handleBeginSetup}
             >
-              <div className={styles.optionCardHeader}>
-                <span className={styles.optionName}>Eastern Orthodox</span>
-                {selectedTradition === 'orthodox' && (
-                  <span className={styles.checkIndicator}>✓</span>
-                )}
-              </div>
-              <span className={styles.optionSubname}>
-                Septuagint Canon Profile
-              </span>
-              <p className={styles.optionDesc}>
-                Historical Eastern Christian biblical canon incorporating
-                additional Septuagint texts (such as 3 Maccabees, Psalm 151, and
-                Prayer of Manasseh).
-              </p>
-              <span className={styles.badgePill}>Septuagint Canon</span>
+              <span>Begin Setup</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* =========================================================
+           STEP-BASED LIQUID GLASS SETUP
+           ========================================================= */
+        <div className={styles.onboardingContainer}>
+          <div className={styles.brandTopBar}>
+            <div className={styles.brandBadge}>
+              <svg
+                width="20"
+                height="16"
+                viewBox="0 0 48 38"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24 7C19 3 9 3 3 5V32C9 30 19 30 24 34C29 30 39 30 45 32V5C39 3 29 3 24 7Z"
+                  stroke="#E5C178"
+                  strokeWidth="3"
+                />
+                <path d="M24 7V34" stroke="#E5C178" strokeWidth="3" />
+              </svg>
+              <span>UNDERSTAND BIBLE</span>
             </div>
-          </div>
-        </section>
-      )}
 
-      {/* =========================================================
-          STEP 3: PRIMARY BIBLE EDITION SELECTION
-          ========================================================= */}
-      {currentStep === 3 && (
-        <section aria-labelledby="step3-title">
-          <div className={styles.stepHeader}>
-            <h1 id="step3-title" className={styles.stepTitle}>
-              Select Primary Bible Edition
-            </h1>
-            <p className={styles.stepSubtitle}>
-              This edition will serve as your default Scripture text throughout
-              the reader, daily reading plans, and verse study. Showing only
-              verified approved editions.
-            </p>
+            {hasExistingProfile && (
+              <button
+                type="button"
+                className={styles.returnHomeBtn}
+                onClick={() => router.push(`/${currentLocale}/today`)}
+              >
+                Back to Home →
+              </button>
+            )}
           </div>
 
-          <div className={styles.calloutNote}>
-            <strong>Licensing & Rights Policy (G-LIC-1):</strong> Scripture
-            texts are imported strictly verbatim from official approved sources.
-            King James Version (KJV) is undergoing rights confirmation with
-            publisher Crown copyright controls and is not displayed as available
-            for initial selection.
-          </div>
-
-          <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
-            {approvedPrimaryEditions.map((edition) => {
-              const isSelected = primaryEditionId === edition.id;
-              return (
-                <div
-                  key={edition.id}
-                  className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
-                  onClick={() => setPrimaryEditionId(edition.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ')
-                      setPrimaryEditionId(edition.id);
-                  }}
-                  aria-pressed={isSelected}
-                >
-                  <div className={styles.optionCardHeader}>
-                    <span className={styles.optionName}>{edition.name}</span>
-                    {isSelected && (
-                      <span className={styles.checkIndicator}>✓</span>
-                    )}
-                  </div>
-                  <span className={styles.optionSubname}>
-                    {edition.code} · {edition.languageName}
-                  </span>
-                  <p className={styles.optionDesc}>{edition.copyright}</p>
-                  <span className={styles.badgePill}>
-                    {edition.licenseLabel} · {edition.booksCount} Books
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* =========================================================
-          STEP 4: OPTIONAL COMPARISON EDITION SELECTION
-          ========================================================= */}
-      {currentStep === 4 && (
-        <section aria-labelledby="step4-title">
-          <div className={styles.stepHeader}>
-            <h1 id="step4-title" className={styles.stepTitle}>
-              Choose Comparative Reading Edition
-            </h1>
-            <p className={styles.stepSubtitle}>
-              Understand Bible supports side-by-side reading on desktop and
-              stacked comparative comparison on mobile. Select an optional
-              secondary edition (e.g. English + Telugu).
-            </p>
-          </div>
-
-          {/* Toggle comparison on/off */}
+          {/* 5-Step Progress Bar */}
           <div
-            style={{
-              marginBottom: 'var(--space-6)',
-              display: 'flex',
-              gap: 'var(--space-3)',
-            }}
+            className={styles.stepProgress}
+            role="progressbar"
+            aria-valuenow={currentStep}
+            aria-valuemin={1}
+            aria-valuemax={5}
           >
-            <Button
-              variant={comparisonEnabled ? 'primary' : 'ghost'}
-              onClick={() => setComparisonEnabled(true)}
-            >
-              Enable Parallel Comparison
-            </Button>
-            <Button
-              variant={!comparisonEnabled ? 'primary' : 'ghost'}
-              onClick={() => setComparisonEnabled(false)}
-            >
-              Single Translation Only
-            </Button>
+            {[1, 2, 3, 4, 5].map((step) => {
+              const isCompleted = step < currentStep;
+              const isActive = step === currentStep;
+              return (
+                <div key={step} className={styles.stepDotItem}>
+                  <button
+                    type="button"
+                    className={styles.stepDotBtn}
+                    disabled={step > currentStep}
+                    onClick={() => {
+                      if (step <= currentStep) setCurrentStep(step);
+                    }}
+                    aria-label={`Step ${step}: ${STEP_LABELS[step - 1]}`}
+                  >
+                    <span
+                      className={`${styles.stepDot} ${isActive ? styles.stepDotActive : ''} ${isCompleted ? styles.stepDotCompleted : ''}`}
+                    >
+                      {isCompleted ? '✓' : step}
+                    </span>
+                    <span
+                      className={`${styles.stepLabel} ${isActive ? styles.stepLabelActive : ''}`}
+                    >
+                      {STEP_LABELS[step - 1]}
+                    </span>
+                  </button>
+                  {step < 5 && (
+                    <div
+                      className={`${styles.stepDivider} ${step < currentStep ? styles.stepDividerActive : ''}`}
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          {comparisonEnabled && (
-            <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
-              {approvedSecondaryEditions.map((edition) => {
-                const isSelected = secondaryEditionId === edition.id;
-                return (
+          <div key={currentStep} className={styles.stepStage}>
+            {/* STEP 1: INTERFACE LANGUAGE (14 Proposed Languages) */}
+            {currentStep === 1 && (
+              <section aria-labelledby="step1-title">
+                <div className={styles.stepHeader}>
+                  <h1 id="step1-title" className={styles.stepTitle}>
+                    Select Your Interface Language
+                  </h1>
+                  <p className={styles.stepSubtitle}>
+                    Choose the language you prefer for navigation, headings, and
+                    menus. You can switch between translations and interface
+                    languages at any time.
+                  </p>
+                </div>
+
+                <div className={`${styles.optionGrid} ${styles.optionGrid4}`}>
+                  {ONBOARDING_LANGUAGES.map((lang) => {
+                    const isSelected = selectedLanguage === lang.code;
+                    return (
+                      <div
+                        key={lang.code}
+                        className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
+                        onClick={() => handleLanguageSelect(lang.code)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleLanguageSelect(lang.code);
+                          }
+                        }}
+                        aria-pressed={isSelected}
+                      >
+                        <div className={styles.optionCardHeader}>
+                          <span className={styles.optionName}>
+                            {lang.nativeName}
+                          </span>
+                          {isSelected && (
+                            <span className={styles.checkIndicator}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.optionSubname}>
+                          {lang.name}
+                        </span>
+                        <p className={styles.optionDesc}>
+                          Script: {lang.script} · {lang.sampleGreeting}
+                        </p>
+                        <span className={styles.badgePill}>
+                          {lang.routingSupported
+                            ? 'Full System'
+                            : 'Text Enabled'}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* STEP 2: BIBLE TRADITION & CANON SELECTION */}
+            {currentStep === 2 && (
+              <section aria-labelledby="step2-title">
+                <div className={styles.stepHeader}>
+                  <h1 id="step2-title" className={styles.stepTitle}>
+                    Choose Bible Tradition & Canon
+                  </h1>
+                  <p className={styles.stepSubtitle}>
+                    Understand Bible respects distinct canonical traditions.
+                    Different historical traditions include varying book
+                    collections and arrangements.
+                  </p>
+                </div>
+
+                <div className={styles.calloutNote}>
+                  <strong>Canonical Transparency Notice:</strong> Book
+                  availability varies by tradition and edition. For example,
+                  Catholic editions include 73 books (with Tobit, Judith,
+                  Wisdom, Sirach, Baruch, 1 & 2 Maccabees), whereas Protestant
+                  editions contain 66 books. You can change this at any time in
+                  Settings.
+                </div>
+
+                <div className={`${styles.optionGrid} ${styles.optionGrid3}`}>
                   <div
-                    key={edition.id}
-                    className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
-                    onClick={() => setSecondaryEditionId(edition.id)}
+                    className={`${styles.optionCard} ${selectedTradition === 'protestant' ? styles.optionCardActive : ''}`}
+                    onClick={() => handleTraditionSelect('protestant')}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ')
-                        setSecondaryEditionId(edition.id);
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleTraditionSelect('protestant');
+                      }
                     }}
-                    aria-pressed={isSelected}
+                    aria-pressed={selectedTradition === 'protestant'}
                   >
                     <div className={styles.optionCardHeader}>
-                      <span className={styles.optionName}>{edition.name}</span>
-                      {isSelected && (
+                      <span className={styles.optionName}>
+                        Protestant Tradition
+                      </span>
+                      {selectedTradition === 'protestant' && (
                         <span className={styles.checkIndicator}>✓</span>
                       )}
                     </div>
                     <span className={styles.optionSubname}>
-                      {edition.code} · {edition.languageName}
+                      66 Canonical Books
                     </span>
-                    <p className={styles.optionDesc}>{edition.copyright}</p>
+                    <p className={styles.optionDesc}>
+                      39 Old Testament books based on the Masoretic Hebrew text
+                      and 27 New Testament books. Includes World English Bible,
+                      Berean Standard Bible, and IRV editions.
+                    </p>
+                    <span className={styles.badgePill}>66 Books</span>
+                  </div>
+
+                  <div
+                    className={`${styles.optionCard} ${selectedTradition === 'catholic' ? styles.optionCardActive : ''}`}
+                    onClick={() => handleTraditionSelect('catholic')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleTraditionSelect('catholic');
+                      }
+                    }}
+                    aria-pressed={selectedTradition === 'catholic'}
+                  >
+                    <div className={styles.optionCardHeader}>
+                      <span className={styles.optionName}>
+                        Catholic Tradition
+                      </span>
+                      {selectedTradition === 'catholic' && (
+                        <span className={styles.checkIndicator}>✓</span>
+                      )}
+                    </div>
+                    <span className={styles.optionSubname}>
+                      73 Canonical Books
+                    </span>
+                    <p className={styles.optionDesc}>
+                      Includes 7 Deuterocanonical books (Tobit, Judith, Wisdom,
+                      Sirach, Baruch, 1 & 2 Maccabees). Backed by verified
+                      public domain Douay-Rheims American 1899 edition.
+                    </p>
                     <span className={styles.badgePill}>
-                      {edition.licenseLabel} · Comparative Mode
+                      73 Books (Deuterocanon)
                     </span>
                   </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      )}
 
-      {/* =========================================================
-          STEP 5: CONFIRM PREFERENCES
-          ========================================================= */}
-      {currentStep === 5 && (
-        <section aria-labelledby="step5-title">
-          <div className={styles.stepHeader}>
-            <h1 id="step5-title" className={styles.stepTitle}>
-              Confirm Your Preferences
-            </h1>
-            <p className={styles.stepSubtitle}>
-              Review your customized reading setup. You can adjust your
-              translations, canon tradition, and interface language at any time
-              in the reader.
-            </p>
+                  <div
+                    className={`${styles.optionCard} ${selectedTradition === 'orthodox' ? styles.optionCardActive : ''}`}
+                    onClick={() => handleTraditionSelect('orthodox')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleTraditionSelect('orthodox');
+                      }
+                    }}
+                    aria-pressed={selectedTradition === 'orthodox'}
+                  >
+                    <div className={styles.optionCardHeader}>
+                      <span className={styles.optionName}>
+                        Eastern Orthodox
+                      </span>
+                      {selectedTradition === 'orthodox' && (
+                        <span className={styles.checkIndicator}>✓</span>
+                      )}
+                    </div>
+                    <span className={styles.optionSubname}>
+                      Septuagint Canon Profile
+                    </span>
+                    <p className={styles.optionDesc}>
+                      Historical Eastern Christian biblical canon incorporating
+                      additional Septuagint texts (such as 3 Maccabees, Psalm
+                      151, and Prayer of Manasseh).
+                    </p>
+                    <span className={styles.badgePill}>Septuagint Canon</span>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* STEP 3: PRIMARY BIBLE EDITION SELECTION */}
+            {currentStep === 3 && (
+              <section aria-labelledby="step3-title">
+                <div className={styles.stepHeader}>
+                  <h1 id="step3-title" className={styles.stepTitle}>
+                    Select Primary Bible Edition
+                  </h1>
+                  <p className={styles.stepSubtitle}>
+                    This edition will serve as your default Scripture text
+                    throughout the reader, daily words, and verse study. Showing
+                    only verified approved editions.
+                  </p>
+                </div>
+
+                <div className={styles.calloutNote}>
+                  <strong>Licensing & Rights Policy (G-LIC-1):</strong>{' '}
+                  Scripture texts are imported strictly verbatim from official
+                  approved sources. King James Version (KJV) is undergoing
+                  rights confirmation with publisher Crown copyright controls
+                  and is not displayed as available for initial selection.
+                </div>
+
+                <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
+                  {approvedPrimaryEditions.map((edition) => {
+                    const isSelected = primaryEditionId === edition.id;
+                    return (
+                      <div
+                        key={edition.id}
+                        className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
+                        onClick={() => setPrimaryEditionId(edition.id)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setPrimaryEditionId(edition.id);
+                          }
+                        }}
+                        aria-pressed={isSelected}
+                      >
+                        <div className={styles.optionCardHeader}>
+                          <span className={styles.optionName}>
+                            {edition.name}
+                          </span>
+                          {isSelected && (
+                            <span className={styles.checkIndicator}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.optionSubname}>
+                          {edition.code} · {edition.languageName}
+                        </span>
+                        <p className={styles.optionDesc}>{edition.copyright}</p>
+                        <span className={styles.badgePill}>
+                          {edition.licenseLabel} · {edition.booksCount} Books
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {/* STEP 4: Optional Secondary Comparison EDITION SELECTION */}
+            {currentStep === 4 && (
+              <section aria-labelledby="step4-title">
+                <div className={styles.stepHeader}>
+                  <h1 id="step4-title" className={styles.stepTitle}>
+                    Choose Comparative Reading Edition
+                  </h1>
+                  <p className={styles.stepSubtitle}>
+                    Understand Bible supports side-by-side reading on desktop
+                    and stacked comparative comparison on mobile. Select an
+                    optional secondary edition (e.g. English + Telugu).
+                  </p>
+                </div>
+
+                <div className={styles.toggleGroup}>
+                  <button
+                    type="button"
+                    className={`${styles.glassToggleBtn} ${comparisonEnabled ? styles.glassToggleActive : ''}`}
+                    onClick={() => setComparisonEnabled(true)}
+                  >
+                    Enable Parallel Comparison
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.glassToggleBtn} ${!comparisonEnabled ? styles.glassToggleActive : ''}`}
+                    onClick={() => setComparisonEnabled(false)}
+                  >
+                    Single Translation Only
+                  </button>
+                </div>
+
+                {comparisonEnabled && (
+                  <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
+                    {approvedSecondaryEditions.map((edition) => {
+                      const isSelected = secondaryEditionId === edition.id;
+                      return (
+                        <div
+                          key={edition.id}
+                          className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
+                          onClick={() => setSecondaryEditionId(edition.id)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSecondaryEditionId(edition.id);
+                            }
+                          }}
+                          aria-pressed={isSelected}
+                        >
+                          <div className={styles.optionCardHeader}>
+                            <span className={styles.optionName}>
+                              {edition.name}
+                            </span>
+                            {isSelected && (
+                              <span className={styles.checkIndicator}>✓</span>
+                            )}
+                          </div>
+                          <span className={styles.optionSubname}>
+                            {edition.code} · {edition.languageName}
+                          </span>
+                          <p className={styles.optionDesc}>
+                            {edition.copyright}
+                          </p>
+                          <span className={styles.badgePill}>
+                            {edition.licenseLabel} · Comparative Mode
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* STEP 5: CONFIRM PREFERENCES */}
+            {currentStep === 5 && (
+              <section aria-labelledby="step5-title">
+                <div className={styles.stepHeader}>
+                  <h1 id="step5-title" className={styles.stepTitle}>
+                    Confirm Your Preferences
+                  </h1>
+                  <p className={styles.stepSubtitle}>
+                    Review your customized reading setup. You can adjust your
+                    translations, canon tradition, and interface language at any
+                    time in Settings or the reader.
+                  </p>
+                </div>
+
+                <div className={styles.summaryBox}>
+                  <h3 className={styles.summaryTitle}>
+                    Your Reading Configuration
+                  </h3>
+                  <p className={styles.summaryDesc}>
+                    Preferences are stored locally for immediate
+                    distraction-free reading — zero predefined progress or
+                    constraints added.
+                  </p>
+
+                  <div className={styles.summaryGrid}>
+                    <div className={styles.summaryItem}>
+                      <div className={styles.summaryItemLabel}>
+                        Interface Language
+                      </div>
+                      <div className={styles.summaryItemValue}>
+                        {ONBOARDING_LANGUAGES.find(
+                          (l) => l.code === selectedLanguage,
+                        )?.name ?? selectedLanguage}
+                      </div>
+                    </div>
+
+                    <div className={styles.summaryItem}>
+                      <div className={styles.summaryItemLabel}>
+                        Bible Tradition
+                      </div>
+                      <div
+                        className={styles.summaryItemValue}
+                        style={{ textTransform: 'capitalize' }}
+                      >
+                        {selectedTradition} (
+                        {selectedTradition === 'catholic'
+                          ? '73 Books'
+                          : '66 Books'}
+                        )
+                      </div>
+                    </div>
+
+                    <div className={styles.summaryItem}>
+                      <div className={styles.summaryItemLabel}>
+                        Primary Translation
+                      </div>
+                      <div className={styles.summaryItemValue}>
+                        {BIBLE_EDITIONS.find((e) => e.id === primaryEditionId)
+                          ?.name ?? primaryEditionId}
+                      </div>
+                    </div>
+
+                    <div className={styles.summaryItem}>
+                      <div className={styles.summaryItemLabel}>
+                        Comparative Translation
+                      </div>
+                      <div className={styles.summaryItemValue}>
+                        {comparisonEnabled && secondaryEditionId
+                          ? (BIBLE_EDITIONS.find(
+                              (e) => e.id === secondaryEditionId,
+                            )?.name ?? secondaryEditionId)
+                          : 'Single Translation Mode'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
 
-          <div className={styles.summaryBox}>
-            <h3
-              style={{
-                fontFamily: 'var(--font-serif)',
-                color: 'var(--color-primary)',
-                marginBottom: '8px',
-              }}
-            >
-              Your Reading Configuration
-            </h3>
-            <p
-              style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                marginBottom: '16px',
-              }}
-            >
-              Preferences are stored locally for immediate distraction-free
-              reading and will synchronize seamlessly across your devices once
-              cloud accounts are enabled.
-            </p>
-
-            <div className={styles.summaryGrid}>
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryItemLabel}>
-                  Interface Language
-                </div>
-                <div className={styles.summaryItemValue}>
-                  {ONBOARDING_LANGUAGES.find((l) => l.code === selectedLanguage)
-                    ?.name ?? selectedLanguage}
-                </div>
-              </div>
-
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryItemLabel}>Bible Tradition</div>
-                <div
-                  className={styles.summaryItemValue}
-                  style={{ textTransform: 'capitalize' }}
+          {/* Navigation Row */}
+          <div className={styles.navRow}>
+            <div>
+              {currentStep > 1 && (
+                <button
+                  type="button"
+                  className={styles.glassBtnGhost}
+                  onClick={handleBack}
                 >
-                  {selectedTradition} (
-                  {selectedTradition === 'catholic' ? '73 Books' : '66 Books'})
-                </div>
-              </div>
+                  ← Back
+                </button>
+              )}
+            </div>
 
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryItemLabel}>
-                  Primary Translation
-                </div>
-                <div className={styles.summaryItemValue}>
-                  {BIBLE_EDITIONS.find((e) => e.id === primaryEditionId)
-                    ?.name ?? primaryEditionId}
-                </div>
-              </div>
-
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryItemLabel}>
-                  Comparative Translation
-                </div>
-                <div className={styles.summaryItemValue}>
-                  {comparisonEnabled && secondaryEditionId
-                    ? (BIBLE_EDITIONS.find((e) => e.id === secondaryEditionId)
-                        ?.name ?? secondaryEditionId)
-                    : 'Single Translation Mode'}
-                </div>
-              </div>
+            <div style={{ display: 'flex', gap: '0.75rem' }}>
+              {currentStep < 5 ? (
+                <button
+                  type="button"
+                  className={styles.glassBtnPrimary}
+                  onClick={handleNext}
+                >
+                  Continue →
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.glassBtnPrimary}
+                  onClick={handleFinish}
+                >
+                  Enter Understand Bible 📖
+                </button>
+              )}
             </div>
           </div>
-        </section>
+        </div>
       )}
-
-      {/* Navigation Buttons Row */}
-      <div className={styles.navRow}>
-        <div>
-          {currentStep > 1 && (
-            <Button variant="ghost" onClick={handleBack}>
-              ← Back
-            </Button>
-          )}
-        </div>
-
-        <div style={{ display: 'flex', gap: 'var(--space-3)' }}>
-          {currentStep < 5 ? (
-            <Button variant="primary" onClick={handleNext}>
-              Continue →
-            </Button>
-          ) : (
-            <Button variant="primary" onClick={handleFinish}>
-              Enter Understand Bible 📖
-            </Button>
-          )}
-        </div>
-      </div>
     </div>
   );
 }

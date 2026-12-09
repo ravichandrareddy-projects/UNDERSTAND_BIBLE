@@ -2,7 +2,9 @@
 **/dist
 **/.next
 **/.turbo
+**/out
 **/coverage
+apps/desktop
 **/*.tsbuildinfo
 **/next-env.d.ts
 .local

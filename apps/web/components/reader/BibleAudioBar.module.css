@@ -1,0 +1,178 @@
+.audioBar {
+  position: sticky;
+  top: 114px;
+  z-index: 25;
+  margin: 10px auto 0;
+  width: min(860px, calc(100% - 24px));
+  background: var(--color-bg-elevated, #ffffff);
+  border: 1px solid var(--color-border, #d4cfc2);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.audioBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(24, 61, 50, 0.1);
+  border: 1px solid rgba(197, 161, 90, 0.45);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nowPlaying {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.playBtn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.playBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.iconBtn,
+.closeBtn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.optionsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.selectLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.selectInput {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.rightsHoldBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(197, 161, 90, 0.14);
+  border: 1px solid rgba(197, 161, 90, 0.45);
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.switchBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Liquid Glass & Dark Theme Support */
+:global([data-theme='glass']) .audioBar {
+  background: rgba(10, 22, 17, 0.96);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+:global([data-theme='glass']) .audioBadge {
+  background: rgba(212, 175, 96, 0.22);
+  border-color: rgba(244, 212, 140, 0.7);
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .nowPlaying,
+:global([data-theme='glass']) .selectLabel {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+:global([data-theme='glass']) .selectInput,
+:global([data-theme='glass']) .iconBtn,
+:global([data-theme='glass']) .closeBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .selectInput option {
+  background: #0d1d17;
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .playBtn,
+:global([data-theme='glass']) .switchBtn {
+  background: rgba(229, 193, 120, 0.28);
+  border-color: rgba(244, 212, 140, 0.85);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .audioBar {
+    top: 148px;
+  }
+}

@@ -88,6 +88,7 @@
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
   --transition-slow: 350ms ease;
+  --transition-theme: 1400ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
 
   /* —— Z-index —— */
   --z-nav: 100;
@@ -154,6 +155,46 @@
 
   --color-border: #d4c6b0;
   --color-border-subtle: #e8dcc5;
+}
+
+/* ============================================================
+   2ND SIGNATURE THEME: Liquid Glass (Dark Sanctuary + Frosted White Glass)
+   ============================================================ */
+
+:root[data-theme='glass'],
+[data-theme='glass'] {
+  --color-primary: #2d8664;
+  --color-primary-hover: #369b75;
+  --color-primary-active: #236c50;
+  --color-accent: #e5c178;
+  --color-accent-hover: #f4d898;
+  --color-accent-active: #c5a15a;
+
+  --color-bg: #040706;
+  --color-bg-secondary: rgba(255, 255, 255, 0.06);
+  --color-bg-elevated: rgba(255, 255, 255, 0.11);
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-surface-hover: rgba(255, 255, 255, 0.16);
+
+  --color-text: #ffffff;
+  --color-text-secondary: rgba(247, 244, 234, 0.78);
+  --color-text-muted: rgba(247, 244, 234, 0.56);
+  --color-text-on-primary: #ffffff;
+  --color-text-on-accent: #091510;
+
+  --color-border: rgba(255, 255, 255, 0.24);
+  --color-border-subtle: rgba(255, 255, 255, 0.14);
+
+  --color-error: #f07676;
+  --color-success: #5dd388;
+  --color-warning: #f4d898;
+
+  --shadow-sm:
+    0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --shadow-md:
+    0 12px 34px rgba(0, 0, 0, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+  --shadow-lg:
+    0 20px 52px rgba(0, 0, 0, 0.54), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
 }
 
 /* ============================================================

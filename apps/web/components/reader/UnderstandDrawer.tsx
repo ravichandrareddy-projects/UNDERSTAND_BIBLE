@@ -1,6 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  getCommentariesForChapter,
+  getInterpretationsForChapter,
+  getTeachingOutlineForChapter,
+  SCRIPTURE_INTERPRETATIONS,
+} from '../../data/study/commentariesAndPerspectives';
+import { getVideosForChapter } from '../../data/study/cultureHistoryQaVideos';
+import { Link } from '../../i18n/navigation';
+import type { Locale } from '../../i18n/config';
 import styles from './UnderstandDrawer.module.css';
 
 export interface UnderstandDrawerProps {
@@ -13,23 +23,93 @@ export interface UnderstandDrawerProps {
   locale?: string | undefined;
 }
 
+type DrawerTab =
+  | 'quick'
+  | 'detailed'
+  | 'commentaries'
+  | 'interpretations'
+  | 'teaching'
+  | 'videos';
+
 export function UnderstandDrawer(props: UnderstandDrawerProps) {
   const {
     isOpen,
     onClose,
-    bookId,
+    bookId = 'JHN',
     bookName,
     chapterNumber,
     editionCode = 'WEB',
   } = props;
-  const [activeTab, setActiveTab] = useState<'quick' | 'detailed'>('quick');
+  const locale = (props.locale as Locale) || 'en';
+  const [activeTab, setActiveTab] = useState<DrawerTab>('quick');
+  const [copiedHandout, setCopiedHandout] = useState(false);
 
-  if (!isOpen) return null;
+  const commentaries = useMemo(
+    () => getCommentariesForChapter(bookId, chapterNumber),
+    [bookId, chapterNumber],
+  );
+  const interpretations = useMemo(() => {
+    const exact = getInterpretationsForChapter(bookId, chapterNumber);
+    return exact.length > 0 ? exact : SCRIPTURE_INTERPRETATIONS.slice(0, 2);
+  }, [bookId, chapterNumber]);
+  const teaching = useMemo(
+    () => getTeachingOutlineForChapter(bookId, chapterNumber, bookName),
+    [bookId, chapterNumber, bookName],
+  );
+  const videos = useMemo(() => getVideosForChapter(bookId), [bookId]);
 
-  return (
+  const handleCopyTeachingMarkdown = async () => {
+    const lines = [
+      `# ${teaching.title} (${bookName} ${chapterNumber})`,
+      '',
+      `**Big Idea:** ${teaching.bigIdea}`,
+      '',
+      '## Teaching Movements',
+      ...teaching.movements.map(
+        (m) => `- **${m.heading}** (${m.verseRef}): ${m.teachingNote}`,
+      ),
+      '',
+      `**Historical & Textual Caution:** ${teaching.historicalCaution}`,
+      '',
+      '## Group Discussion Questions',
+      ...teaching.discussionQuestions.map((q, idx) => `${idx + 1}. ${q}`),
+      '',
+      `**Prayer Focus:** ${teaching.prayerFocus}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopiedHandout(true);
+      setTimeout(() => setCopiedHandout(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen || !mounted) return null;
+
+  return createPortal(
     <div
       className={styles.drawerBackdrop}
-      onClick={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={`Understand ${bookName} Chapter ${chapterNumber}`}
@@ -40,7 +120,6 @@ export function UnderstandDrawer(props: UnderstandDrawerProps) {
         onClick={(e) => e.stopPropagation()}
         data-book-id={bookId}
       >
-        {/* Header */}
         <div className={styles.drawerHeader}>
           <div className={styles.headerTitleArea}>
             <span className={styles.headerSupertag}>
@@ -53,175 +132,326 @@ export function UnderstandDrawer(props: UnderstandDrawerProps) {
           <button
             type="button"
             className={styles.closeButton}
-            onClick={onClose}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close assistant"
           >
             ✕
           </button>
         </div>
 
-        {/* Reflective Re-Reading Prompt */}
         <div className={styles.rereadCallout}>
           <strong>Reflective Reading Principle:</strong> If a passage feels
           difficult, take a quiet moment to slowly re-read the chapter once more
           in its broader context before turning to analysis.
         </div>
 
-        {/* Two-Tier Tabs */}
+        {/* Multi-Perspective Study Tabs */}
         <div className={styles.tabsRow} role="tablist">
-          <button
-            type="button"
-            className={`${styles.tabBtn} ${activeTab === 'quick' ? styles.tabBtnActive : ''}`}
-            onClick={() => setActiveTab('quick')}
-            role="tab"
-            aria-selected={activeTab === 'quick'}
-          >
-            Quick Summary
-          </button>
-          <button
-            type="button"
-            className={`${styles.tabBtn} ${activeTab === 'detailed' ? styles.tabBtnActive : ''}`}
-            onClick={() => setActiveTab('detailed')}
-            role="tab"
-            aria-selected={activeTab === 'detailed'}
-          >
-            Detailed Breakdown
-          </button>
+          {(
+            [
+              { id: 'quick', label: 'Quick Summary' },
+              { id: 'detailed', label: 'Detailed' },
+              { id: 'commentaries', label: 'Commentaries' },
+              { id: 'interpretations', label: 'Interpretations' },
+              { id: 'teaching', label: 'Teaching Points' },
+              { id: 'videos', label: 'Videos' },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`${styles.tabBtn} ${activeTab === t.id ? styles.tabBtnActive : ''}`}
+              onClick={() => setActiveTab(t.id)}
+              role="tab"
+              aria-selected={activeTab === t.id}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
 
-        {/* Content */}
         <div className={styles.drawerContent}>
-          <div className={styles.devBadge}>
-            Verified Theological Summary Fixture · Awaiting Codex Model
-            Integration
-          </div>
-
-          {activeTab === 'quick' ? (
-            /* Quick Executive Summary */
-            <div className={styles.sectionCard}>
-              <div className={styles.sectionHeader}>
-                <span className={styles.sectionIcon} aria-hidden="true">
-                  💡
-                </span>
-                <h3 className={styles.sectionHeading}>Key Chapter Takeaways</h3>
-              </div>
-              <ul className={styles.bulletList}>
-                <li>
-                  Nicodemus, a ruler of the Jews, acknowledges Jesus’ divine
-                  signs by night.
-                  <span className={styles.citationAnchor}>vv. 1–2</span>
-                </li>
-                <li>
-                  Jesus reveals the foundation of the Kingdom: one must be born
-                  from above of water and Spirit.
-                  <span className={styles.citationAnchor}>vv. 3–8</span>
-                </li>
-                <li>
-                  The bronze serpent in the wilderness foreshadows the Son of
-                  Man being lifted up on the cross.
-                  <span className={styles.citationAnchor}>vv. 14–15</span>
-                </li>
-                <li>
-                  God’s supreme redemptive motive: eternal life through faith in
-                  His one and only Son.
-                  <span className={styles.citationAnchor}>vv. 16–17</span>
-                </li>
-                <li>
-                  John the Baptist’s enduring humility:{' '}
-                  <em>“He must increase, but I must decrease.”</em>
-                  <span className={styles.citationAnchor}>v. 30</span>
-                </li>
-              </ul>
-            </div>
-          ) : (
-            /* Detailed Structural Breakdown */
+          {activeTab === 'quick' && (
             <>
-              {/* Who, What, Where, Why */}
+              <div className={styles.devBadge}>
+                Verified Theological &amp; Teaching Study Fixtures
+              </div>
+              <div className={styles.sectionCard}>
+                <div className={styles.sectionHeader}>
+                  <span className={styles.sectionIcon} aria-hidden="true">
+                    💡
+                  </span>
+                  <h3 className={styles.sectionHeading}>
+                    Key Chapter Takeaways
+                  </h3>
+                </div>
+                <ul className={styles.bulletList}>
+                  {teaching.movements.map((m) => (
+                    <li key={m.heading}>
+                      <strong>{m.heading}:</strong> {m.teachingNote}
+                      <span className={styles.citationAnchor}>
+                        {m.verseRef}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'detailed' && (
+            <>
               <div className={styles.sectionCard}>
                 <div className={styles.sectionHeader}>
                   <span className={styles.sectionIcon} aria-hidden="true">
                     📜
                   </span>
-                  <h3 className={styles.sectionHeading}>
-                    Contextual Framework
-                  </h3>
+                  <h3 className={styles.sectionHeading}>Chapter Big Idea</h3>
                 </div>
-                <div
-                  style={{
-                    fontSize: 'var(--text-xs)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
-                  }}
-                >
-                  <div>
-                    <strong style={{ color: '#8B7038' }}>WHO:</strong> Jesus,
-                    Nicodemus (Sanhedrin scholar), John the Baptist, and Judean
-                    disciples.
-                  </div>
-                  <div>
-                    <strong style={{ color: '#8B7038' }}>WHAT:</strong>{' '}
-                    Discourse on spiritual regeneration versus natural birth;
-                    the paradox of the cross and light versus darkness.
-                  </div>
-                  <div>
-                    <strong style={{ color: '#8B7038' }}>WHERE:</strong>{' '}
-                    Jerusalem city (evening discourse) transitioning to Judean
-                    countryside near Aenon by Salim.
-                  </div>
-                  <div>
-                    <strong style={{ color: '#8B7038' }}>WHY:</strong> To
-                    demonstrate that religious pedigree cannot substitute for
-                    spiritual renewal by God’s Holy Spirit.
-                  </div>
-                </div>
+                <p style={{ fontSize: 'var(--text-xs)', lineHeight: 1.6 }}>
+                  {teaching.bigIdea}
+                </p>
               </div>
-
-              {/* Historical Context */}
               <div className={styles.sectionCard}>
                 <div className={styles.sectionHeader}>
                   <span className={styles.sectionIcon} aria-hidden="true">
                     🏛
                   </span>
                   <h3 className={styles.sectionHeading}>
-                    Historical & Theological Setting
+                    Interpretation Guardrail
                   </h3>
                 </div>
-                <p
-                  style={{
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--color-text)',
-                    lineHeight: 1.6,
-                  }}
-                >
-                  Occurs during Jesus’ first recorded Passover in Jerusalem (c.
-                  28 AD). Nicodemus represents the highest rabbinic scholarship
-                  of the Second Temple period. Jesus challenges rabbinic
-                  assumptions regarding lineage by invoking Ezekiel 36 (water
-                  and Spirit).
+                <p style={{ fontSize: 'var(--text-xs)', lineHeight: 1.6 }}>
+                  {teaching.historicalCaution}
                 </p>
               </div>
+            </>
+          )}
 
-              {/* Scripture Citations */}
-              <div className={styles.sectionCard}>
-                <div className={styles.sectionHeader}>
-                  <span className={styles.sectionIcon} aria-hidden="true">
-                    📖
-                  </span>
-                  <h3 className={styles.sectionHeading}>Scripture Anchors</h3>
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  <span className={styles.citationAnchor}>Numbers 21:9</span>
-                  <span className={styles.citationAnchor}>Ezekiel 36:26</span>
-                  <span className={styles.citationAnchor}>John 1:12–13</span>
-                  <span className={styles.citationAnchor}>Romans 8:14</span>
-                  <span className={styles.citationAnchor}>Titus 3:5</span>
-                </div>
+          {activeTab === 'commentaries' && (
+            <>
+              <div className={styles.devBadge}>
+                Historic Public-Domain Commentaries (Strictly Attributed)
               </div>
+              {commentaries.map((c) => (
+                <div key={c.id} className={styles.sectionCard}>
+                  <div className={styles.sectionHeader}>
+                    <span className={styles.sectionIcon} aria-hidden="true">
+                      📚
+                    </span>
+                    <h3 className={styles.sectionHeading}>{c.author}</h3>
+                  </div>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      color: 'var(--color-accent)',
+                      fontWeight: 700,
+                      marginBottom: '6px',
+                    }}
+                  >
+                    {c.workTitle} · {c.tradition} · {c.verseRange}
+                  </div>
+                  <p style={{ fontSize: 'var(--text-xs)', lineHeight: 1.6 }}>
+                    “{c.excerpt}”
+                  </p>
+                  <div
+                    style={{
+                      marginTop: '8px',
+                      fontSize: '11.5px',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Takeaway: {c.takeaway}
+                  </div>
+                </div>
+              ))}
+              <Link
+                href="/commentaries"
+                locale={locale}
+                className={styles.citationAnchor}
+              >
+                Browse Full Commentary Library ↗
+              </Link>
+            </>
+          )}
+
+          {activeTab === 'interpretations' && (
+            <>
+              <div className={styles.devBadge}>
+                Views Differ — Multi-Tradition Comparison of 1 Scripture
+              </div>
+              {interpretations.map((item) => (
+                <div key={item.id} className={styles.sectionCard}>
+                  <div className={styles.sectionHeader}>
+                    <span className={styles.sectionIcon} aria-hidden="true">
+                      ⚖️
+                    </span>
+                    <h3 className={styles.sectionHeading}>{item.passageRef}</h3>
+                  </div>
+                  <p
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      marginBottom: '6px',
+                    }}
+                  >
+                    {item.question}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: '11.5px',
+                      opacity: 0.9,
+                      marginBottom: '10px',
+                    }}
+                  >
+                    <strong>Shared Agreement:</strong>{' '}
+                    {item.sharedCoreAgreement}
+                  </p>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '8px',
+                    }}
+                  >
+                    {item.views.map((v) => (
+                      <div
+                        key={v.tradition}
+                        style={{
+                          borderLeft: '3px solid var(--color-accent)',
+                          paddingLeft: '8px',
+                          fontSize: '11.5px',
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        <strong>{v.tradition}:</strong> {v.summary}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <Link
+                href="/perspectives"
+                locale={locale}
+                className={styles.citationAnchor}
+              >
+                Open Full Multi-Interpretations Explorer ↗
+              </Link>
+            </>
+          )}
+
+          {activeTab === 'teaching' && (
+            <>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={styles.actionPill}
+                  onClick={handleCopyTeachingMarkdown}
+                >
+                  {copiedHandout
+                    ? '✓ Copied Study Handout'
+                    : '📋 Copy Teacher Outline'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.actionPill}
+                  onClick={() => window.print()}
+                >
+                  🖨 Print Study Sheet
+                </button>
+              </div>
+              <div className={styles.sectionCard}>
+                <h3 className={styles.sectionHeading}>{teaching.title}</h3>
+                <p
+                  style={{
+                    fontSize: '12px',
+                    marginTop: '6px',
+                    lineHeight: 1.55,
+                  }}
+                >
+                  <strong>Core Thesis:</strong> {teaching.bigIdea}
+                </p>
+              </div>
+              <div className={styles.sectionCard}>
+                <h3 className={styles.sectionHeading}>Small-Group Questions</h3>
+                <ul className={styles.bulletList} style={{ marginTop: '6px' }}>
+                  {teaching.discussionQuestions.map((q) => (
+                    <li key={q}>{q}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className={styles.sectionCard}>
+                <h3 className={styles.sectionHeading}>Prayer Focus</h3>
+                <p style={{ fontSize: '12px', marginTop: '4px' }}>
+                  {teaching.prayerFocus}
+                </p>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'videos' && (
+            <>
+              <div className={styles.devBadge}>
+                Curated Bible Study Videos (Editorial Directory)
+              </div>
+              {videos.map((vid) => (
+                <div key={vid.id} className={styles.sectionCard}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <strong style={{ fontSize: '12.5px' }}>{vid.title}</strong>
+                    <span className={styles.citationAnchor}>
+                      {vid.languageLabel}
+                    </span>
+                  </div>
+                  <div
+                    style={{ fontSize: '11px', opacity: 0.8, marginTop: '4px' }}
+                  >
+                    {vid.channelName} · {vid.style} · {vid.durationLabel}
+                  </div>
+                  <p
+                    style={{
+                      fontSize: '11.5px',
+                      marginTop: '6px',
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {vid.summary}
+                  </p>
+                  <div style={{ marginTop: '8px' }}>
+                    <a
+                      href={vid.externalSearchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.actionPill}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      ▶ Watch Bible Study Video ↗
+                    </a>
+                  </div>
+                </div>
+              ))}
+              <Link
+                href="/videos"
+                locale={locale}
+                className={styles.citationAnchor}
+              >
+                Open Full Curated Video Directory ↗
+              </Link>
             </>
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

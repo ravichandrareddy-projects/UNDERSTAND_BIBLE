@@ -45,8 +45,43 @@
   height: 22px;
 }
 
+.bottomLabel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 3px;
+  max-width: 68px;
+  line-height: 1.15;
+  font-size: 0.64rem;
+  text-align: center;
+}
+
+.bottomNative {
+  font-size: 0.9em;
+  opacity: 0.88;
+}
+
 @media (min-width: 900px) {
   .bottomNav {
     display: none;
   }
+}
+
+:global([data-theme='glass']) .bottomNav {
+  background-color: rgba(8, 19, 14, 0.92);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 -8px 28px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:global([data-theme='glass']) .navItem {
+  color: rgba(247, 244, 234, 0.68);
+}
+
+:global([data-theme='glass']) .active {
+  color: #f4d898;
 }

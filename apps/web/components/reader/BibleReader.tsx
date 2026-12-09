@@ -17,14 +17,23 @@ import { useSwipeGesture } from '../../lib/reader/useSwipeGesture';
 import { useAdaptiveFocus } from '../../lib/reader/useAdaptiveFocus';
 import { AdaptiveFocusSuggestionModal } from './AdaptiveFocusSuggestionModal';
 import { UnderstandDrawer } from './UnderstandDrawer';
+import { BibleAudioBar } from './BibleAudioBar';
+import { CrossReferenceSheet } from './CrossReferenceSheet';
+import { WordStudySheet } from './WordStudySheet';
+import { getCrossRefsForChapter } from '../../data/study/concordanceAndRefs';
+import { useRouter } from '../../i18n/navigation';
+import { useTranslations } from 'next-intl';
 import type { HighlightColor, VerseContent } from '../../data/bible/types';
+import type { Locale } from '../../i18n/config';
 import styles from './BibleReader.module.css';
 
 interface BibleReaderProps {
-  locale?: 'en' | 'te' | 'ar';
+  locale?: Locale;
 }
 
 export function BibleReader({ locale = 'en' }: BibleReaderProps) {
+  const router = useRouter();
+  const tNav = useTranslations('nav');
   const {
     bookId,
     chapterNumber,
@@ -54,6 +63,9 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     selectedVerseNumber,
     setSelectedVerseNumber,
     readingProgress,
+    isCurrentChapterCompleted,
+    toggleCurrentChapterCompleted,
+    completeCurrentChapterAndAdvance,
     navigateTo,
     nextChapter,
     prevChapter,
@@ -65,7 +77,7 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     setIsSettingsOpen,
     isVoiceNavOpen,
     setIsVoiceNavOpen,
-  } = useReader();
+  } = useReader('JHN', 3, 1, locale);
 
   const [pickingParallelEdition, setPickingParallelEdition] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -74,6 +86,14 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   // Phase 2 State: Study Drawer, Understand AI Drawer, 3D Bible Animation
   const [isStudyPanelOpen, setIsStudyPanelOpen] = useState(false);
   const [isUnderstandOpen, setIsUnderstandOpen] = useState(false);
+  const [isAudioOpen, setIsAudioOpen] = useState(false);
+  const [isRefsOpen, setIsRefsOpen] = useState(false);
+  const [refsFocusVerse, setRefsFocusVerse] = useState<number | null>(null);
+  const [isWordStudyOpen, setIsWordStudyOpen] = useState(false);
+  const [isAutoScrolling, setIsAutoScrolling] = useState(false);
+  const [pendingScrollVerse, setPendingScrollVerse] = useState<number | null>(
+    null,
+  );
   const [isOpeningAnimationActive, setIsOpeningAnimationActive] =
     useState(false);
   const [animationPlan, setAnimationPlan] = useState<AnimationPlan>(() =>
@@ -95,9 +115,19 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   });
 
   // Mobile Swipe Gesture: Left-to-right swipe opens Contextual Study Panel
+  const openBookVamsavali = useCallback(() => {
+    router.push(`/vamsavali?book=${bookId}&chapter=${chapterNumber}`);
+  }, [router, bookId, chapterNumber]);
+
   const swipeHandlers = useSwipeGesture({
     onSwipeRight: () => setIsStudyPanelOpen(true),
-    onSwipeLeft: () => setIsStudyPanelOpen(false),
+    onSwipeLeft: () => {
+      if (isStudyPanelOpen) {
+        setIsStudyPanelOpen(false);
+      } else {
+        openBookVamsavali();
+      }
+    },
     minSwipeDistance: 50,
     maxPerpendicularDistance: 70,
   });
@@ -114,7 +144,7 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     closeSuggestionModal,
   } = useAdaptiveFocus({
     totalVerses: primaryChapterContent.totalVerses,
-    verseBatchSize: preferences.batchSize || 5,
+    verseBatchSize: preferences.batchSize || 3,
   });
 
   // Check URL params for animation triggering on mount
@@ -157,6 +187,42 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [primaryChapterContent.totalVerses, recordScrollProgress]);
+
+  // Teleprompter Auto-Scroll Engine (pauses cleanly on manual wheel or touch)
+  useEffect(() => {
+    if (!isAutoScrolling) return;
+
+    const wpm = preferences.autoScrollWpm || 160;
+    const pxPerSec = Math.max(16, Math.round(wpm * 0.22));
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+      window.scrollBy(0, pxPerSec * dt);
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setIsAutoScrolling(false);
+        return;
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const stopOnManualInput = () => setIsAutoScrolling(false);
+    window.addEventListener('wheel', stopOnManualInput, { passive: true });
+    window.addEventListener('touchstart', stopOnManualInput, { passive: true });
+    rafId = window.requestAnimationFrame(step);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', stopOnManualInput);
+      window.removeEventListener('touchstart', stopOnManualInput);
+    };
+  }, [isAutoScrolling, preferences.autoScrollWpm]);
 
   // Animated Navigation Helper with Dynamic Canonical Pacing
   const navigateWithAnimation = useCallback(
@@ -279,14 +345,36 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     return h?.color;
   }, [highlights, bookId, chapterNumber, selectedVerseNumber]);
 
-  // Visible verses based on 4-verse batching
+  // Cross-references for current chapter
+  const chapterCrossRefs = useMemo(
+    () => getCrossRefsForChapter(bookId, chapterNumber),
+    [bookId, chapterNumber],
+  );
+
+  // Visible verses based on 4-verse batching or Whole-Chapter override
+  const effectiveLoadedCount =
+    preferences.batchSize === 999 || preferences.showWholeChapter
+      ? primaryChapterContent.verses.length
+      : loadedVersesCount;
+
   const visiblePrimaryVerses = useMemo(() => {
-    return primaryChapterContent.verses.slice(0, loadedVersesCount);
-  }, [primaryChapterContent.verses, loadedVersesCount]);
+    return primaryChapterContent.verses.slice(0, effectiveLoadedCount);
+  }, [primaryChapterContent.verses, effectiveLoadedCount]);
 
   const visibleParallelVerses = useMemo(() => {
-    return parallelChapterContent.verses.slice(0, loadedVersesCount);
-  }, [parallelChapterContent.verses, loadedVersesCount]);
+    return parallelChapterContent.verses.slice(0, effectiveLoadedCount);
+  }, [parallelChapterContent.verses, effectiveLoadedCount]);
+
+  useEffect(() => {
+    if (pendingScrollVerse === null) return;
+    const targetEl = document.getElementById(`verse-${pendingScrollVerse}`);
+    if (!targetEl) return;
+    const rafId = window.requestAnimationFrame(() => {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setPendingScrollVerse(null);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pendingScrollVerse, visiblePrimaryVerses.length]);
 
   // Typography styles from preferences
   const dynamicTextStyle = useMemo(() => {
@@ -408,26 +496,183 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         </div>
 
         <div className={styles.toolbarRight}>
+          {/* Chapter Completion Toggle (Counts toward Overall Bible Progress) */}
+          <button
+            type="button"
+            className={`${styles.toolButton} ${isCurrentChapterCompleted ? styles.toolButtonActive : ''}`}
+            onClick={() => {
+              const nowDone = toggleCurrentChapterCompleted();
+              const label = `${currentBook.names[locale] || currentBook.names.en} ${chapterNumber}`;
+              setToastMessage(
+                nowDone
+                  ? `Marked ${label} completed`
+                  : `Removed ${label} completion`,
+              );
+            }}
+            aria-pressed={isCurrentChapterCompleted}
+            aria-label="Mark current chapter as completed"
+            title="Track chapter completion in overall Bible Progress"
+          >
+            <span>
+              {isCurrentChapterCompleted ? '✓ Completed' : '○ Complete'}
+            </span>
+          </button>
+
+          {/* Audio Bible Player Button */}
+          <button
+            type="button"
+            className={`${styles.toolButton} ${isAudioOpen ? styles.toolButtonActive : ''}`}
+            onClick={() => setIsAudioOpen((v) => !v)}
+            aria-pressed={isAudioOpen}
+            aria-label="Open Audio Bible player"
+            title="Listen to Scripture with multi-voice narration"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+            <span>Audio</span>
+          </button>
+
+          {/* Cross-References Button */}
+          <button
+            type="button"
+            className={`${styles.toolButton} ${isRefsOpen ? styles.toolButtonActive : ''}`}
+            onClick={() => {
+              setRefsFocusVerse(selectedVerseNumber);
+              setIsRefsOpen(true);
+            }}
+            aria-label="Open Cross-References"
+            title="View linked Bible cross-references"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>
+              Refs
+              {chapterCrossRefs.length ? ` (${chapterCrossRefs.length})` : ''}
+            </span>
+          </button>
+
+          {/* Concordance & Word Study Button */}
+          <button
+            type="button"
+            className={`${styles.toolButton} ${isWordStudyOpen ? styles.toolButtonActive : ''}`}
+            onClick={() => setIsWordStudyOpen(true)}
+            aria-label="Open Bible Concordance Word Study"
+            title="Inspect original Hebrew/Greek roots & word occurrences"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span>Word Study</span>
+          </button>
+
+          {/* Auto-Scroll Teleprompter Toggle */}
+          <button
+            type="button"
+            className={`${styles.toolButton} ${isAutoScrolling ? styles.toolButtonActive : ''}`}
+            onClick={() => setIsAutoScrolling((v) => !v)}
+            aria-pressed={isAutoScrolling}
+            aria-label="Toggle hands-free auto-scroll"
+            title="Smooth hands-free teleprompter scroll"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              {isAutoScrolling ? (
+                <>
+                  <rect x="6" y="4" width="4" height="16" />
+                  <rect x="14" y="4" width="4" height="16" />
+                </>
+              ) : (
+                <>
+                  <path d="m7 6 5 5 5-5" />
+                  <path d="m7 13 5 5 5-5" />
+                </>
+              )}
+            </svg>
+            <span>{isAutoScrolling ? 'Scrolling' : 'Scroll'}</span>
+          </button>
+
           {/* Contextual Study Panel Button */}
           <button
             type="button"
             className={`${styles.toolButton} ${isStudyPanelOpen ? styles.toolButtonActive : ''}`}
             onClick={() => setIsStudyPanelOpen(true)}
             aria-label="Open Contextual Study Panel (9 Dimensions)"
-            title="Open Contextual Study Panel (Speaker, Context, Geography, Vamsavali) — or swipe right on mobile"
+            title="Open Contextual Study Panel (Speaker, Context, Geography, Culture, Vamsavali)"
           >
             <svg
               viewBox="0 0 24 24"
-              width="16"
-              height="16"
+              width="15"
+              height="15"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
+              aria-hidden="true"
             >
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
             <span>Context</span>
+          </button>
+
+          {/* Book-Contextual Vamsavali Flowchart Button (mirrors Swipe Left) */}
+          <button
+            type="button"
+            data-testid="reader-vamsavali-btn"
+            className={styles.toolButton}
+            onClick={openBookVamsavali}
+            aria-label={tNav('vamsavali')}
+            title={`${tNav('vamsavali')} (Swipe ◂)`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M12 22v-8" />
+              <path d="M12 14c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6Z" />
+              <path d="M9 19h6" />
+            </svg>
+            <span>{tNav('vamsavali')}</span>
           </button>
 
           {/* Adaptive Focus Status Pill */}
@@ -445,7 +690,17 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             }
             aria-label="Toggle Adaptive Reading Focus"
           >
-            <span>⚡</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
             <span>
               {focusState.enabled ? `${focusState.estimatedWpm} WPM` : 'Focus'}
             </span>
@@ -505,6 +760,25 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         </div>
       </div>
 
+      {/* Docked Multi-Voice Audio Bible Player */}
+      <BibleAudioBar
+        isOpen={isAudioOpen}
+        onClose={() => setIsAudioOpen(false)}
+        editionId={primaryEdition.id}
+        editionName={primaryEdition.name}
+        editionCode={primaryEdition.code}
+        editionLanguage={primaryEdition.language}
+        bookName={currentBook.names[locale] || currentBook.names.en}
+        chapterNumber={chapterNumber}
+        verses={primaryChapterContent.verses}
+        activeVerseNumber={activeVerseNumber}
+        onActiveVerseChange={(vNum) => {
+          setActiveVerseNumber(vNum);
+          setSelectedVerseNumber(vNum);
+        }}
+        onSwitchToAudioReadyEdition={() => setPrimaryEditionId('eng-bsb')}
+      />
+
       {/* ============================================================
           2. READING SURFACE
           ============================================================ */}
@@ -521,7 +795,70 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             {primaryEdition.name} ({primaryEdition.code}) ·{' '}
             {primaryChapterContent.totalVerses} Verses
           </div>
+          {primaryChapterContent.verses.length > 0 && (
+            <div className={styles.verseJumpRow}>
+              <label
+                htmlFor="verse-scrubber"
+                style={{ fontSize: '12px', fontWeight: 600 }}
+              >
+                Jump to Verse:
+              </label>
+              <select
+                id="verse-scrubber"
+                className={styles.verseJumpSelect}
+                value={activeVerseNumber}
+                onChange={(e) => {
+                  const targetV = Number(e.target.value);
+                  setActiveVerseNumber(targetV);
+                  setSelectedVerseNumber(targetV);
+                  if (targetV > effectiveLoadedCount) {
+                    updatePreferences({ showWholeChapter: true });
+                  }
+                  setPendingScrollVerse(targetV);
+                }}
+              >
+                {primaryChapterContent.verses.map((v) => (
+                  <option key={v.verseNumber} value={v.verseNumber}>
+                    Verse {v.verseNumber}
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                className={styles.toolButton}
+                style={{ padding: '4px 10px', fontSize: '11.5px' }}
+                onClick={() =>
+                  updatePreferences({
+                    showWholeChapter: !preferences.showWholeChapter,
+                  })
+                }
+              >
+                {preferences.showWholeChapter || preferences.batchSize === 999
+                  ? '✓ Whole Chapter Loaded'
+                  : 'Show All Verses'}
+              </button>
+            </div>
+          )}
         </header>
+
+        {primaryChapterContent.unavailableReason && (
+          <div className={styles.unavailableCard}>
+            <div style={{ fontWeight: 700, fontSize: '15px' }}>
+              Canon Coverage Notice ({primaryEdition.code})
+            </div>
+            <p style={{ maxWidth: '420px', fontSize: '13px', opacity: 0.9 }}>
+              {primaryChapterContent.unavailableReason}
+            </p>
+            <button
+              type="button"
+              className={styles.nextChapterBtn}
+              onClick={() => setPrimaryEditionId('eng-dra')}
+            >
+              Read Native Book in Douay-Rheims (DRA) →
+            </button>
+          </div>
+        )}
 
         {/* ------------------------------------------------------------
             SINGLE TRANSLATION VIEW
@@ -544,6 +881,9 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
                   h.bookId === bookId &&
                   h.chapterNumber === chapterNumber &&
                   h.verseNumber === verse.verseNumber,
+              );
+              const verseRefs = chapterCrossRefs.find(
+                (r) => r.fromVerse === verse.verseNumber,
               );
 
               return (
@@ -586,6 +926,21 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
                     >
                       {verse.text}
                     </span>
+
+                    {verseRefs && verseRefs.links.length > 0 && (
+                      <button
+                        type="button"
+                        className={styles.refPillBtn}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setRefsFocusVerse(verse.verseNumber);
+                          setIsRefsOpen(true);
+                        }}
+                        title="Open connected cross-references"
+                      >
+                        🔗 {verseRefs.links.length}
+                      </button>
+                    )}
 
                     {isBookmarked && (
                       <span
@@ -686,65 +1041,73 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         {/* ============================================================
             3. 4-VERSE BATCHING CONTROLS & SENTINEL
             ============================================================ */}
-        {hasMoreVerses && (
-          <div className={styles.batchContainer}>
-            <div className={styles.batchStatus}>
-              Showing verses 1–{loadedVersesCount} of{' '}
-              {primaryChapterContent.totalVerses}
-            </div>
-            <button
-              type="button"
-              className={styles.loadMoreBtn}
-              onClick={loadMoreVerses}
-              aria-label={`Load next ${preferences.batchSize || 3} verses`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+        {hasMoreVerses &&
+          !(preferences.showWholeChapter || preferences.batchSize === 999) && (
+            <div className={styles.batchContainer}>
+              <div className={styles.batchStatus}>
+                Showing verses 1–{loadedVersesCount} of{' '}
+                {primaryChapterContent.totalVerses}
+              </div>
+              <button
+                type="button"
+                className={styles.loadMoreBtn}
+                onClick={loadMoreVerses}
+                aria-label={`Load next ${preferences.batchSize || 3} verses`}
               >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-              <span>
-                Load Next Verses ({loadedVersesCount + 1}–
-                {Math.min(
-                  loadedVersesCount + (preferences.batchSize || 3),
-                  primaryChapterContent.totalVerses,
-                )}
-                )
-              </span>
-            </button>
-            {/* Smooth IntersectionObserver sentinel */}
-            <div ref={sentinelRef} style={{ height: '1px' }} />
-          </div>
-        )}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+                <span>
+                  Load Next Verses ({loadedVersesCount + 1}–
+                  {Math.min(
+                    loadedVersesCount + (preferences.batchSize || 3),
+                    primaryChapterContent.totalVerses,
+                  )}
+                  )
+                </span>
+              </button>
+              {/* Smooth IntersectionObserver sentinel */}
+              <div ref={sentinelRef} style={{ height: '1px' }} />
+            </div>
+          )}
 
         {/* End of Chapter Continuation Card */}
-        {!hasMoreVerses && (
-          <div className={styles.nextChapterCard}>
-            <div
-              style={{ fontSize: '13px', color: '#8B7038', fontWeight: 600 }}
-            >
-              End of Chapter {chapterNumber}
+        {(!hasMoreVerses ||
+          preferences.showWholeChapter ||
+          preferences.batchSize === 999) &&
+          primaryChapterContent.verses.length > 0 && (
+            <div className={styles.nextChapterCard}>
+              <div
+                style={{ fontSize: '13px', color: '#8B7038', fontWeight: 600 }}
+              >
+                End of Chapter {chapterNumber}
+              </div>
+              <div className={styles.nextChapterTitle}>
+                Continue reading{' '}
+                {currentBook.names[locale] || currentBook.names.en}{' '}
+                {chapterNumber + 1}?
+              </div>
+              <button
+                type="button"
+                className={styles.nextChapterBtn}
+                onClick={completeCurrentChapterAndAdvance}
+                aria-label="Mark completed and advance to next chapter"
+              >
+                <span>
+                  {isCurrentChapterCompleted
+                    ? 'Next Chapter →'
+                    : 'Complete & Next Chapter →'}
+                </span>
+              </button>
             </div>
-            <div className={styles.nextChapterTitle}>
-              Continue reading{' '}
-              {currentBook.names[locale] || currentBook.names.en}{' '}
-              {chapterNumber + 1}?
-            </div>
-            <button
-              type="button"
-              className={styles.nextChapterBtn}
-              onClick={nextChapter}
-              aria-label="Advance to next chapter"
-            >
-              <span>Next Chapter →</span>
-            </button>
-          </div>
-        )}
+          )}
 
         {/* Edition Attribution & Licensing Credit */}
         <footer className={styles.creditLine}>
@@ -762,43 +1125,64 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
       </article>
 
       {/* ============================================================
-          4. BOTTOM CHAPTER NAVIGATION PILL BAR
+          4. BOTTOM CHAPTER NAVIGATION & UNDERSTAND DOCK
           ============================================================ */}
-      <div
-        className={styles.bottomNavBar}
-        role="navigation"
-        aria-label="Chapter navigation"
-      >
-        <button
-          type="button"
-          className={styles.navArrowBtn}
-          onClick={prevChapter}
-          aria-label="Go to previous chapter"
+      <div className={styles.floatingDock}>
+        <div
+          className={styles.bottomNavBar}
+          role="navigation"
+          aria-label="Chapter navigation"
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+          <button
+            type="button"
+            className={styles.navArrowBtn}
+            onClick={prevChapter}
+            aria-label="Go to previous chapter"
           >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          <span>Prev</span>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Prev</span>
+          </button>
 
-        <div className={styles.navCenterLabel}>
-          {currentBook.names[locale] || currentBook.names.en} {chapterNumber}
+          <div className={styles.navCenterLabel}>
+            {currentBook.names[locale] || currentBook.names.en} {chapterNumber}
+          </div>
+
+          <button
+            type="button"
+            className={styles.navArrowBtn}
+            onClick={nextChapter}
+            aria-label="Go to next chapter"
+          >
+            <span>Next</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
 
         <button
           type="button"
-          className={styles.navArrowBtn}
-          onClick={nextChapter}
-          aria-label="Go to next chapter"
+          className={styles.floatingUnderstandBtn}
+          onClick={() => setIsUnderstandOpen(true)}
+          aria-label="Open Understand AI Chapter Assistant"
+          title="Understand: Chapter context, themes & people"
         >
-          <span>Next</span>
           <svg
             viewBox="0 0 24 24"
             width="16"
@@ -806,9 +1190,13 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
+            aria-hidden="true"
           >
-            <polyline points="9 18 15 12 9 6" />
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
           </svg>
+          <span>UNDERSTAND</span>
         </button>
       </div>
 
@@ -895,10 +1283,30 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
       <UnderstandDrawer
         isOpen={isUnderstandOpen}
         onClose={() => setIsUnderstandOpen(false)}
+        bookId={bookId}
         bookName={currentBook.names[locale] || currentBook.names.en}
         chapterNumber={chapterNumber}
         editionCode={primaryEdition.code}
         locale={locale}
+      />
+
+      <CrossReferenceSheet
+        isOpen={isRefsOpen}
+        onClose={() => setIsRefsOpen(false)}
+        bookId={bookId}
+        bookName={currentBook.names[locale] || currentBook.names.en}
+        chapterNumber={chapterNumber}
+        selectedVerseNumber={refsFocusVerse}
+        editionId={primaryEditionId}
+        onNavigateToRef={(bId, ch, v) => navigateWithAnimation(bId, ch, v)}
+      />
+
+      <WordStudySheet
+        isOpen={isWordStudyOpen}
+        onClose={() => setIsWordStudyOpen(false)}
+        verseText={selectedVerseObj?.text}
+        editionId={primaryEditionId}
+        onNavigateToVerse={(bId, ch, v) => navigateWithAnimation(bId, ch, v)}
       />
 
       {/* Phase 2: Adaptive Focus Ethical Consent Suggestion Modal (7th Day or Opt-in) */}
@@ -925,20 +1333,33 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         revealDelayMs={animationPlan.revealDelayMs}
         leafCount={animationPlan.leafCount}
         labelDirection={animationPlan.labelDirection}
+        animationStyle={preferences.pageAnimationStyle || '3d-turn'}
         onComplete={() => setIsOpeningAnimationActive(false)}
       />
 
-      {/* Phase 2: Floating UNDERSTAND AI Assistant Button (Bottom-Right) */}
-      <button
-        type="button"
-        className={styles.floatingUnderstandBtn}
-        onClick={() => setIsUnderstandOpen(true)}
-        aria-label="Open Understand AI Chapter Assistant"
-        title="Understand: Chapter context, themes & people"
-      >
-        <span style={{ fontSize: '18px', lineHeight: 1 }}>💡</span>
-        <span>UNDERSTAND</span>
-      </button>
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            bottom: '84px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 90,
+            backgroundColor: '#183d32',
+            color: '#f7f4ea',
+            border: '1px solid #c5a15a',
+            padding: '8px 16px',
+            borderRadius: '9999px',
+            fontSize: '13px',
+            fontWeight: 600,
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+          }}
+        >
+          {toastMessage}
+        </div>
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import type { BibleAnimationDirection } from '../../lib/animation/animationDirection';
+import type { PageAnimationStyle } from '../../data/bible/types';
 import styles from './BibleOpeningLoader.module.css';
 
 export interface BibleOpeningLoaderProps {
@@ -24,6 +25,7 @@ export interface BibleOpeningLoaderProps {
   leafCount?: number | undefined;
   labelDirection?: string | undefined;
   reducedMotion?: boolean | undefined;
+  animationStyle?: PageAnimationStyle | undefined;
   onComplete?: (() => void) | undefined;
 }
 
@@ -40,6 +42,7 @@ export function BibleOpeningLoader({
   leafCount = 3,
   labelDirection,
   reducedMotion = false,
+  animationStyle = '3d-turn',
   onComplete,
 }: BibleOpeningLoaderProps) {
   const effEditionName =
@@ -85,16 +88,27 @@ export function BibleOpeningLoader({
       return;
     }
 
-    // Reduced motion duration is shorter (1.2s)
+    if (animationStyle === 'instant') {
+      const done = setTimeout(() => {
+        if (onCompleteRef.current) onCompleteRef.current();
+      }, 20);
+      return () => clearTimeout(done);
+    }
+
+    // Reduced motion / calm / liquid-glass timing tuning
     const effectiveDuration = prefersReducedMotion
       ? Math.min(1200, durationMs)
-      : durationMs;
+      : animationStyle === 'calm'
+        ? Math.min(850, durationMs)
+        : animationStyle === 'liquid-glass'
+          ? Math.min(1300, durationMs)
+          : durationMs;
 
     const exitTimer = setTimeout(
       () => {
         setIsExiting(true);
       },
-      Math.max(800, effectiveDuration - 500),
+      Math.max(420, effectiveDuration - 450),
     );
 
     const completeTimer = setTimeout(() => {
@@ -107,9 +121,9 @@ export function BibleOpeningLoader({
       clearTimeout(exitTimer);
       clearTimeout(completeTimer);
     };
-  }, [isOpen, durationMs, prefersReducedMotion]);
+  }, [isOpen, durationMs, prefersReducedMotion, animationStyle]);
 
-  if (!isOpen) return null;
+  if (!isOpen || animationStyle === 'instant') return null;
 
   const isBackward = direction === 'backward';
   const isChapterFlip =
@@ -131,10 +145,14 @@ export function BibleOpeningLoader({
       </span>
 
       {/* Floating Centered Glassmorphic Modal Card */}
-      <div className={styles.glassModal}>
+      <div
+        className={`${styles.glassModal} ${
+          animationStyle === 'liquid-glass' ? styles.glassMorphVariant : ''
+        }`}
+      >
         <div className={styles.glassReflection} aria-hidden="true" />
 
-        {prefersReducedMotion ? (
+        {prefersReducedMotion || animationStyle === 'calm' ? (
           /* Reduced Motion Accessible Display */
           <div
             className={styles.reducedMotionContainer}

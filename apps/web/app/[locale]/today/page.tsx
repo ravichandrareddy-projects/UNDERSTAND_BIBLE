@@ -7,7 +7,18 @@ import Image from 'next/image';
 import { Link } from '../../../i18n/navigation';
 import type { Locale } from '../../../i18n/config';
 import { getBook } from '../../../data/bible/books';
+import { getDailyWord } from '../../../data/bible/dailyWords';
 import type { BibleBook, ReadingPosition } from '../../../data/bible/types';
+import {
+  loadCompletedChapters,
+  loadReadingHistory,
+  computeBibleProgress,
+  getPreferredTradition,
+  PROGRESS_CHANGE_EVENT,
+  HISTORY_CHANGE_EVENT,
+  type CompletedChaptersMap,
+  type ReadingHistoryEntry,
+} from '../../../lib/progress/bibleProgress';
 import styles from './today.module.css';
 
 interface WeekDayState {
@@ -15,79 +26,102 @@ interface WeekDayState {
   checked: boolean;
 }
 
-const DEFAULT_WEEK_DAYS: WeekDayState[] = [
-  { key: 'mon', checked: true },
-  { key: 'tue', checked: true },
-  { key: 'wed', checked: true },
-  { key: 'thu', checked: true },
+const CLEAN_WEEK_DAYS: WeekDayState[] = [
+  { key: 'mon', checked: false },
+  { key: 'tue', checked: false },
+  { key: 'wed', checked: false },
+  { key: 'thu', checked: false },
   { key: 'fri', checked: false },
   { key: 'sat', checked: false },
   { key: 'sun', checked: false },
 ];
 
-const SWATCHES = [
-  {
-    nameKey: 'warmIvory',
-    hex: '#F7F4EA',
-    border: '1px solid #DED8CA',
-    roleKey: 'warmIvoryRole',
-  },
-  {
-    nameKey: 'forestGreen',
-    hex: '#183D32',
-    border: 'none',
-    roleKey: 'forestGreenRole',
-  },
-  {
-    nameKey: 'mutedGold',
-    hex: '#C5A15A',
-    border: 'none',
-    roleKey: 'mutedGoldRole',
-  },
-  {
-    nameKey: 'ink',
-    hex: '#292B28',
-    border: 'none',
-    roleKey: 'inkRole',
-  },
-  {
-    nameKey: 'sand',
-    hex: '#E5E0D3',
-    border: '1px solid #DED8CA',
-    roleKey: 'sandRole',
-  },
+const JS_DAY_TO_KEY: Array<WeekDayState['key']> = [
+  'sun',
+  'mon',
+  'tue',
+  'wed',
+  'thu',
+  'fri',
+  'sat',
 ];
+
+function formatLocalYmd(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 export default function TodayPage() {
   const params = useParams();
   const locale = (params?.locale as Locale) ?? 'en';
 
-  const tHero = useTranslations('hero');
+  const tToday = useTranslations('today');
   const tContinue = useTranslations('continueReading');
   const tTodayReading = useTranslations('todaysReading');
   const tProgress = useTranslations('readingProgress');
   const tDiscover = useTranslations('discover');
-  const tPalette = useTranslations('paletteBar');
+  const tNav = useTranslations('nav');
+  const tStudyPages = useTranslations('studyPages');
 
-  // 1. Persistent Real Reading Position
+  // 1. Dynamic Daily Word & Date (updated cleanly on client to avoid hydration drift)
+  const [todayDate, setTodayDate] = useState<Date>(
+    () => new Date('2026-11-27T12:00:00Z'),
+  );
+  const [preferredEditionId, setPreferredEditionId] = useState<
+    string | undefined
+  >(undefined);
+
+  // 2. Persistent Real Reading Position
   const [lastPosition, setLastPosition] = useState<ReadingPosition | null>(
     null,
   );
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // 2. Interactive Weekly Progress
-  const [weekDays, setWeekDays] = useState<WeekDayState[]>(DEFAULT_WEEK_DAYS);
+  // 3. Clean Interactive Weekly Progress (Zero pre-checked dummy days)
+  const [weekDays, setWeekDays] = useState<WeekDayState[]>(CLEAN_WEEK_DAYS);
 
-  // 3. Today's Reading Completion
+  // 4. Today's Reflection Completion (calendar-day scoped)
   const [todayCompleted, setTodayCompleted] = useState<boolean>(false);
 
-  // 4. Palette Collapse State & Copy Feedback
-  const [paletteOpen, setPaletteOpen] = useState(true);
-  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  // 5. Real Passive R&D Adaptive Focus Day Count (no premature prompt)
+  const [rhythmDaysCount, setRhythmDaysCount] = useState<number>(0);
 
-  // Load real state from localStorage on mount
+  // 6. Real Overall Bible Completion Progress & Local Reading History
+  const [completedChapters, setCompletedChapters] =
+    useState<CompletedChaptersMap>({});
+  const [recentHistory, setRecentHistory] = useState<ReadingHistoryEntry[]>([]);
+  const [tradition, setTradition] = useState<
+    'protestant' | 'catholic' | 'orthodox'
+  >('protestant');
+
+  // Load real client date, edition preferences, and reading activity on mount
   useEffect(() => {
+    const now = new Date();
+    setTodayDate(now);
+    const todayStr = formatLocalYmd(now);
+
     try {
+      // Onboarding / Reader primary edition
+      const storedPrefs = localStorage.getItem('understand_bible_reader_prefs');
+      if (storedPrefs) {
+        const parsedPrefs = JSON.parse(storedPrefs);
+        if (parsedPrefs?.primaryEditionId) {
+          setPreferredEditionId(parsedPrefs.primaryEditionId);
+        }
+      } else {
+        const storedOnb = localStorage.getItem(
+          'understand_bible_user_onboarding',
+        );
+        if (storedOnb) {
+          const parsedOnb = JSON.parse(storedOnb);
+          if (parsedOnb?.primaryEditionId) {
+            setPreferredEditionId(parsedOnb.primaryEditionId);
+          }
+        }
+      }
+
       // Last reading position
       const storedPos = localStorage.getItem(
         'understand_bible_last_reading_pos',
@@ -99,25 +133,97 @@ export default function TodayPage() {
         }
       }
 
-      // Weekly days log
+      // Weekly days log (starts completely clean at 0/7 if not saved yet)
       const storedDays = localStorage.getItem('understand_bible_week_days');
       if (storedDays) {
-        setWeekDays(JSON.parse(storedDays));
+        const parsedDays = JSON.parse(storedDays) as WeekDayState[];
+        if (Array.isArray(parsedDays) && parsedDays.length === 7) {
+          setWeekDays(parsedDays);
+        }
       }
 
-      // Today completed status
-      const storedCompleted = localStorage.getItem(
-        'understand_bible_today_completed',
+      // Today completed status (scoped to actual calendar date)
+      const storedCompletedDate = localStorage.getItem(
+        'understand_bible_today_completed_date',
       );
-      if (storedCompleted) {
-        setTodayCompleted(JSON.parse(storedCompleted));
+      if (storedCompletedDate === todayStr) {
+        setTodayCompleted(true);
       }
+
+      // Passive 7-day R&D telemetry day count
+      const storedRhythm = localStorage.getItem(
+        'understand_bible_adaptive_focus_rhythm',
+      );
+      if (storedRhythm) {
+        const parsedRhythm = JSON.parse(storedRhythm);
+        if (Array.isArray(parsedRhythm?.daysLogged)) {
+          setRhythmDaysCount(parsedRhythm.daysLogged.length);
+        }
+      }
+
+      // Bible Completion Progress & Recent History
+      setCompletedChapters(loadCompletedChapters());
+      setRecentHistory(loadReadingHistory().slice(0, 4));
+      setTradition(getPreferredTradition());
     } catch {
       // Ignore storage errors
     } finally {
       setIsLoaded(true);
     }
+
+    const syncProgressAndHistory = () => {
+      setCompletedChapters(loadCompletedChapters());
+      setRecentHistory(loadReadingHistory().slice(0, 4));
+      setTradition(getPreferredTradition());
+    };
+    window.addEventListener(PROGRESS_CHANGE_EVENT, syncProgressAndHistory);
+    window.addEventListener(HISTORY_CHANGE_EVENT, syncProgressAndHistory);
+    return () => {
+      window.removeEventListener(PROGRESS_CHANGE_EVENT, syncProgressAndHistory);
+      window.removeEventListener(HISTORY_CHANGE_EVENT, syncProgressAndHistory);
+    };
   }, []);
+
+  // Resolve today's rotating Word & Verbatim Scripture quote
+  const dailyWord = useMemo(
+    () => getDailyWord(todayDate, locale, preferredEditionId),
+    [todayDate, locale, preferredEditionId],
+  );
+
+  // Localized readable date chip for Daily Word header
+  const formattedShortDate = useMemo(() => {
+    try {
+      const localeMap: Record<string, string> = {
+        en: 'en-US',
+        te: 'te-IN',
+        hi: 'hi-IN',
+        ta: 'ta-IN',
+        kn: 'kn-IN',
+        ml: 'ml-IN',
+        mr: 'mr-IN',
+        bn: 'bn-IN',
+        ur: 'ur-PK',
+        ar: 'ar-EG',
+        es: 'es-ES',
+        pt: 'pt-BR',
+        fr: 'fr-FR',
+        de: 'de-DE',
+        ru: 'ru-RU',
+        zh: 'zh-CN',
+        ja: 'ja-JP',
+        ko: 'ko-KR',
+        id: 'id-ID',
+        sw: 'sw-KE',
+      };
+      const intlLocale = localeMap[locale] || 'en-US';
+      return new Intl.DateTimeFormat(intlLocale, {
+        month: 'short',
+        day: 'numeric',
+      }).format(todayDate);
+    } catch {
+      return '';
+    }
+  }, [todayDate, locale]);
 
   // Real Book details
   const lastBook: BibleBook | null = useMemo(() => {
@@ -155,53 +261,58 @@ export default function TodayPage() {
     });
   }, []);
 
-  // Toggle Today's Reading Complete
+  // Toggle Today's Reading Complete (syncs with actual today weekday, never hardcoded 'mon')
   const handleToggleToday = useCallback(() => {
+    const now = new Date();
+    const todayStr = formatLocalYmd(now);
+    const todayKey = JS_DAY_TO_KEY[now.getDay()] ?? 'mon';
+
     setTodayCompleted((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem(
-          'understand_bible_today_completed',
-          JSON.stringify(next),
-        );
+        if (next) {
+          localStorage.setItem(
+            'understand_bible_today_completed_date',
+            todayStr,
+          );
+        } else {
+          localStorage.removeItem('understand_bible_today_completed_date');
+        }
       } catch {
         // Ignore storage errors
       }
-      if (next) {
-        // Automatically check Monday (today's day circle)
-        setWeekDays((days) => {
-          const updated = days.map((d) =>
-            d.key === 'mon' ? { ...d, checked: true } : d,
+
+      setWeekDays((days) => {
+        const updated = days.map((d) =>
+          d.key === todayKey ? { ...d, checked: next } : d,
+        );
+        try {
+          localStorage.setItem(
+            'understand_bible_week_days',
+            JSON.stringify(updated),
           );
-          try {
-            localStorage.setItem(
-              'understand_bible_week_days',
-              JSON.stringify(updated),
-            );
-          } catch {
-            // Ignore storage errors
-          }
-          return updated;
-        });
-      }
+        } catch {
+          // Ignore storage errors
+        }
+        return updated;
+      });
+
       return next;
     });
   }, []);
 
-  // Copy Swatch Hex Code
-  const handleCopySwatch = useCallback((hex: string) => {
-    navigator.clipboard?.writeText(hex).catch(() => {});
-    setCopiedHex(hex);
-    setTimeout(() => setCopiedHex(null), 2000);
-  }, []);
-
-  // Weekly Stats Calculations
+  // Weekly Stats Calculations + Overall Bible Completion
   const activeDaysCount = useMemo(
     () => weekDays.filter((d) => d.checked).length,
     [weekDays],
   );
-  const weekRatio = `${activeDaysCount} / 7 days`;
-  const overallPercentVal = Math.round((activeDaysCount / 7) * 100);
+  const weekRatio = `${activeDaysCount} / 7 ${tToday('daysRatioSuffix')}`;
+  const bibleProgress = useMemo(
+    () => computeBibleProgress(completedChapters, tradition),
+    [completedChapters, tradition],
+  );
+
+  const wordHeaderLabel = tToday('wordForToday');
 
   return (
     <div className={styles.dashboardContainer}>
@@ -210,9 +321,9 @@ export default function TodayPage() {
             LEFT MAIN COLUMN
             ============================================================ */}
         <div className={styles.leftColumn}>
-          {/* 1. HERO BANNER CARD */}
+          {/* 1. DYNAMIC DAILY WORD HERO BANNER CARD */}
           <div className={styles.heroCard}>
-            {/* Mountain sunrise & open Bible photorealistic artwork */}
+            {/* Mountain sunrise & open Bible artwork feathered directly via CSS mask */}
             <div className={styles.heroArtwork} aria-hidden="true">
               <Image
                 src="/images/hero_landscape_pure.png"
@@ -222,27 +333,49 @@ export default function TodayPage() {
                 className={styles.heroImg}
                 priority
               />
-              <div className={styles.heroArtOverlay} />
             </div>
 
-            {/* Hero Text Content */}
+            {/* Dynamic Daily Word + Verbatim Scripture Content */}
             <div className={styles.heroContent}>
-              <div className={styles.quoteMark} aria-hidden="true">
-                “
+              <div className={styles.dailyWordBar}>
+                <span className={styles.dailyWordBadge}>
+                  {wordHeaderLabel} · {dailyWord.word}
+                </span>
+                {formattedShortDate && (
+                  <span className={styles.dailyDateChip}>
+                    {formattedShortDate}
+                  </span>
+                )}
               </div>
+
               <blockquote className={styles.quoteText}>
-                {tHero('quote')}
+                {dailyWord.verseText}
               </blockquote>
+
+              <p className={styles.dailyReflection}>
+                {dailyWord.reflectionFocus}
+              </p>
+
               <div className={styles.quoteRefRow}>
                 <span className={styles.quoteDash} aria-hidden="true" />
-                <cite className={styles.quoteRef}>{tHero('reference')}</cite>
+                <cite className={styles.quoteRef}>
+                  {dailyWord.reference} · {dailyWord.editionCode}
+                </cite>
               </div>
-              <div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                }}
+              >
                 <Link
-                  href="/read?book=PSA&chapter=119&verse=105"
+                  href={`/read?book=${dailyWord.bookId}&chapter=${dailyWord.chapterNumber}&verse=${dailyWord.verseNumber}&edition=${dailyWord.editionId}`}
                   locale={locale}
                   className={styles.heroButton}
-                  title="Open Psalm 119:105 in Reader"
+                  title={`${tToday('openWordPrefix')} ${dailyWord.reference}`}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -256,7 +389,9 @@ export default function TodayPage() {
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                   </svg>
-                  <span>{tHero('readPassage')}</span>
+                  <span>
+                    {tToday('readPrefix')} {dailyWord.reference}
+                  </span>
                   <svg
                     viewBox="0 0 24 24"
                     width="16"
@@ -269,6 +404,15 @@ export default function TodayPage() {
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
+                </Link>
+                <Link
+                  href="/wallpapers"
+                  locale={locale}
+                  className={styles.dailyWordBadge}
+                  style={{ textDecoration: 'none', padding: '8px 14px' }}
+                  title={tToday('makeWallpaper')}
+                >
+                  🖼 {tToday('makeWallpaper')}
                 </Link>
               </div>
             </div>
@@ -296,9 +440,9 @@ export default function TodayPage() {
                 href="/read/books"
                 locale={locale}
                 className={styles.viewAllLink}
-                title="Browse all 66 canonical books"
+                title={tToday('browseBooks')}
               >
-                <span>Browse All Books</span>
+                <span>{tToday('browseBooks')}</span>
                 <svg
                   viewBox="0 0 24 24"
                   width="14"
@@ -314,10 +458,8 @@ export default function TodayPage() {
               </Link>
             </div>
 
-            {/* REAL POSITION OR CLEAN EMPTY STATE */}
             {isLoaded && lastPosition && lastBook ? (
               <div className={styles.continueCard}>
-                {/* Visual Thumbnail */}
                 <div className={styles.continueThumb}>
                   <Image
                     src="/images/boat_galilee.png"
@@ -328,14 +470,14 @@ export default function TodayPage() {
                   />
                 </div>
 
-                {/* Info & Progress */}
                 <div className={styles.continueInfo}>
                   <div className={styles.continueBook}>
                     {lastBook.names[locale] || lastBook.names.en}
                   </div>
                   <div className={styles.continueChapter}>
-                    Chapter {lastPosition.chapterNumber} of{' '}
-                    {lastBook.chaptersCount} · Verse {lastPosition.verseNumber}
+                    {tToday('chapterLabel')} {lastPosition.chapterNumber}{' '}
+                    {tToday('ofWord')} {lastBook.chaptersCount} ·{' '}
+                    {tToday('verseWord')} {lastPosition.verseNumber}
                   </div>
                   <div className={styles.progressRow}>
                     <div className={styles.progressBarTrack}>
@@ -350,7 +492,6 @@ export default function TodayPage() {
                   </div>
                 </div>
 
-                {/* Continue CTA */}
                 <Link
                   href={`/read?book=${lastPosition.bookId}&chapter=${lastPosition.chapterNumber}&verse=${lastPosition.verseNumber}`}
                   locale={locale}
@@ -372,7 +513,6 @@ export default function TodayPage() {
                 </Link>
               </div>
             ) : (
-              /* CLEAN EMPTY STATE: If no data exists */
               <div className={styles.emptyContinueCard}>
                 <div className={styles.emptyContinueContent}>
                   <div className={styles.emptyContinueIcon}>
@@ -391,20 +531,19 @@ export default function TodayPage() {
                   </div>
                   <div>
                     <div className={styles.emptyContinueTitle}>
-                      No reading in progress
+                      {tToday('noReadingTitle')}
                     </div>
                     <div className={styles.emptyContinueDesc}>
-                      Start reading any book of the Bible. Your progress will be
-                      saved automatically.
+                      {tToday('noReadingDesc')}
                     </div>
                   </div>
                 </div>
                 <Link
-                  href="/read?book=GEN&chapter=1&verse=1"
+                  href={`/read?book=GEN&chapter=1&verse=1&edition=${dailyWord.editionId}`}
                   locale={locale}
                   className={styles.continueButton}
                 >
-                  <span>Begin with Genesis 1</span>
+                  <span>{tToday('beginGen1')}</span>
                   <svg
                     viewBox="0 0 24 24"
                     width="15"
@@ -417,6 +556,46 @@ export default function TodayPage() {
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
+                </Link>
+              </div>
+            )}
+
+            {/* Quick Local History Chips */}
+            {recentHistory.length > 0 && (
+              <div
+                style={{
+                  marginTop: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span className={styles.dailyDateChip}>
+                  {tToday('recentHistory')}
+                </span>
+                {recentHistory.map((item) => {
+                  const b = getBook(item.bookId, tradition);
+                  return (
+                    <Link
+                      key={item.id}
+                      href={`/read?book=${item.bookId}&chapter=${item.chapterNumber}&verse=${item.verseNumber}`}
+                      locale={locale}
+                      className={styles.dailyWordBadge}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      {b.names[locale] || b.names.en} {item.chapterNumber}:
+                      {item.verseNumber}
+                      {item.completed ? ' ✓' : ''}
+                    </Link>
+                  );
+                })}
+                <Link
+                  href="/history"
+                  locale={locale}
+                  className={styles.viewAllLink}
+                >
+                  {tToday('fullHistory')}
                 </Link>
               </div>
             )}
@@ -462,7 +641,6 @@ export default function TodayPage() {
             </div>
 
             <div className={styles.discoverGrid}>
-              {/* Card 1: People of the Bible */}
               <Link
                 href="/vamsavali"
                 locale={locale}
@@ -501,7 +679,6 @@ export default function TodayPage() {
                 </div>
               </Link>
 
-              {/* Card 2: Places & Geography */}
               <Link
                 href="/geography"
                 locale={locale}
@@ -540,9 +717,8 @@ export default function TodayPage() {
                 </div>
               </Link>
 
-              {/* Card 3: Themes & Topics */}
               <Link
-                href="/explore"
+                href="/timeline"
                 locale={locale}
                 className={styles.discoverCard}
               >
@@ -558,7 +734,7 @@ export default function TodayPage() {
                 <div className={styles.discoverBody}>
                   <div className={styles.discoverTitleRow}>
                     <h3 className={styles.discoverCardTitle}>
-                      {tDiscover('themesTitle')}
+                      {tToday('timelinesCultureTitle')}
                     </h3>
                     <svg
                       viewBox="0 0 24 24"
@@ -574,21 +750,88 @@ export default function TodayPage() {
                     </svg>
                   </div>
                   <p className={styles.discoverCardDesc}>
-                    {tDiscover('themesDesc')}
+                    {tToday('timelinesCultureDesc')}
                   </p>
                 </div>
+              </Link>
+            </div>
+
+            {/* Quick Customizable Study & App Widgets Strip */}
+            <div
+              style={{
+                marginTop: '14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '8px',
+                alignItems: 'center',
+              }}
+            >
+              <Link
+                href="/concordance"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                🔎 {tNav('concordance')}
+              </Link>
+              <Link
+                href="/commentaries"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                📚 {tNav('commentaries')}
+              </Link>
+              <Link
+                href="/perspectives"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                ⚖️ {tNav('perspectives')}
+              </Link>
+              <Link
+                href="/library"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                🏛 {tNav('library')} (1,590)
+              </Link>
+              <Link
+                href="/qa"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                ❓ {tNav('qa')}
+              </Link>
+              <Link
+                href="/videos"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                🎬 {tNav('videos')}
+              </Link>
+              <Link
+                href="/widget"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                🧩 {tStudyPages('widgetTitle')}
               </Link>
             </div>
           </div>
         </div>
 
         {/* ============================================================
-            RIGHT COLUMN (SIDEBAR CARDS)
+            RIGHT COLUMN (CLEAN, REAL-STATE CARDS — NO DUMMY DATA)
             ============================================================ */}
         <div className={styles.rightColumn}>
-          {/* CARD 1: TODAY'S READING */}
+          {/* CARD 1: TODAY'S FOCUS & OPEN READING (Zero preset Day 12 constraints) */}
           <div className={styles.readingCard}>
-            {/* Mountain Sketch Header Artwork */}
             <div className={styles.readingCardHeaderImg} aria-hidden="true">
               <Image
                 src="/images/reading_mountain_clean.png"
@@ -630,27 +873,31 @@ export default function TodayPage() {
                 }}
               >
                 <span className={styles.readingBadge}>
-                  {todayCompleted ? 'Completed ✓' : tTodayReading('dayBadge')}
+                  {todayCompleted
+                    ? tToday('readTodayDone')
+                    : tToday('unforcedWord')}
                 </span>
                 <button
                   type="button"
                   className={`${styles.markCompleteBtn} ${todayCompleted ? styles.markCompleteBtnActive : ''}`}
                   onClick={handleToggleToday}
-                  aria-label="Toggle mark today's reading completed"
+                  aria-label={tToday('markDoneBtn')}
                 >
-                  {todayCompleted ? 'Done ✓' : 'Mark as Done'}
+                  {todayCompleted ? tToday('doneBtn') : tToday('markDoneBtn')}
                 </button>
               </div>
 
-              <h3 className={styles.planTitle}>{tTodayReading('planTitle')}</h3>
+              <h3 className={styles.planTitle}>
+                {dailyWord.word} · {dailyWord.reference}
+              </h3>
 
               <div className={styles.readingDetailsList}>
                 <div className={styles.readingDetailItem}>
                   <Link
-                    href="/read?book=JHN&chapter=3&verse=1"
+                    href={`/read?book=${dailyWord.bookId}&chapter=${dailyWord.chapterNumber}&verse=${dailyWord.verseNumber}&edition=${dailyWord.editionId}`}
                     locale={locale}
                     className={styles.readingDetailPassageLink}
-                    title="Open John 3 in Reader"
+                    title={`${tToday('openWordPrefix')} ${dailyWord.reference}`}
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -664,7 +911,10 @@ export default function TodayPage() {
                       <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                       <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                     </svg>
-                    <span>{tTodayReading('passage')}</span>
+                    <span>
+                      {dailyWord.bookName} {dailyWord.chapterNumber}:
+                      {dailyWord.verseNumber} ({dailyWord.editionCode})
+                    </span>
                     <span
                       style={{
                         fontSize: '11px',
@@ -676,23 +926,7 @@ export default function TodayPage() {
                     </span>
                   </Link>
                 </div>
-                <div className={styles.readingDetailItem}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="16"
-                    height="16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                  </svg>
-                  <span>{tTodayReading('keyTheme')}</span>
-                </div>
+
                 <div className={styles.readingDetailItem}>
                   <svg
                     viewBox="0 0 24 24"
@@ -706,19 +940,49 @@ export default function TodayPage() {
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
                   </svg>
-                  <span>{tTodayReading('duration')}</span>
+                  <span>
+                    {rhythmDaysCount >= 6
+                      ? tToday('rhythmReady')
+                      : rhythmDaysCount > 0
+                        ? `${tToday('rhythmLearningPrefix')} ${rhythmDaysCount} / 6)`
+                        : tToday('readNaturalPace')}
+                  </span>
+                </div>
+
+                <div className={styles.readingDetailItem}>
+                  <Link
+                    href="/plans"
+                    locale={locale}
+                    className={styles.readingDetailPassageLink}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                    <span>{tToday('optionalPlans')}</span>
+                  </Link>
                 </div>
               </div>
 
               <Link
-                href="/read?book=JHN&chapter=3&verse=1"
+                href={`/read?book=${dailyWord.bookId}&chapter=${dailyWord.chapterNumber}&verse=${dailyWord.verseNumber}&edition=${dailyWord.editionId}`}
                 locale={locale}
                 className={styles.startReadingBtn}
               >
                 <span>
                   {todayCompleted
-                    ? 'Re-read Today’s Passage'
-                    : tTodayReading('startButton')}
+                    ? tToday('rereadWord')
+                    : `${tToday('openWordPrefix')} ${dailyWord.reference}`}
                 </span>
                 <svg
                   viewBox="0 0 24 24"
@@ -736,7 +1000,7 @@ export default function TodayPage() {
             </div>
           </div>
 
-          {/* CARD 2: READING PROGRESS */}
+          {/* CARD 2: REAL READING PROGRESS (Clean 0 / 7 baseline) */}
           <div className={styles.progressCard}>
             <div className={styles.progressHeaderRow}>
               <svg
@@ -755,7 +1019,9 @@ export default function TodayPage() {
               <h3 className={styles.progressCardTitle}>{tProgress('title')}</h3>
             </div>
             <p className={styles.progressSubtitle}>
-              {activeDaysCount} days this week
+              {activeDaysCount === 0
+                ? tToday('noDaysLogged')
+                : `${activeDaysCount} ${activeDaysCount === 1 ? tToday('daySingular') : tToday('daysPlural')}`}
             </p>
 
             {/* Days Circle Strip — Interactive */}
@@ -792,7 +1058,7 @@ export default function TodayPage() {
               ))}
             </div>
 
-            {/* Stats */}
+            {/* Real Stats */}
             <div className={styles.progressStatRow}>
               <div className={styles.statLeft}>
                 <svg
@@ -826,110 +1092,47 @@ export default function TodayPage() {
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
                 </svg>
-                <span>{tProgress('overall')}</span>
+                <span>{tToday('bibleCompleted')}</span>
               </div>
-              <div className={styles.statRight}>{overallPercentVal}%</div>
+              <div className={styles.statRight}>
+                {bibleProgress.percentLabel} ({bibleProgress.completedChapters}{' '}
+                / {bibleProgress.totalChapters})
+              </div>
             </div>
 
             <div
               className={styles.progressBarTrack}
-              style={{ marginTop: 'var(--space-3)' }}
+              style={{ marginTop: 'var(--space-2)' }}
             >
               <div
                 className={styles.progressBarFill}
-                style={{ width: `${overallPercentVal}%` }}
+                style={{ width: `${bibleProgress.percent}%` }}
               />
+            </div>
+
+            <div
+              className={styles.progressStatRow}
+              style={{ marginTop: 'var(--space-3)', marginBottom: 0 }}
+            >
+              <Link
+                href="/history"
+                locale={locale}
+                className={styles.viewAllLink}
+              >
+                {tToday('readingHistoryLink')}
+              </Link>
+              <Link
+                href="/read/books"
+                locale={locale}
+                className={styles.viewAllLink}
+              >
+                {bibleProgress.completedBooks} / {bibleProgress.totalBooks}{' '}
+                {tToday('booksUnit')}
+              </Link>
             </div>
           </div>
         </div>
       </div>
-
-      {/* ============================================================
-          APPROVED DESIGN COLOUR PALETTE FOOTER BAR (Collapsible & Interactive)
-          ============================================================ */}
-      <footer className={styles.paletteBar} aria-label="Design colour palette">
-        <div className={styles.paletteHeaderRow}>
-          <div className={styles.paletteTitle}>
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill="none"
-              stroke="#C5A15A"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="13.5" cy="6.5" r=".5" fill="#C5A15A" />
-              <circle cx="17.5" cy="10.5" r=".5" fill="#C5A15A" />
-              <circle cx="8.5" cy="7.5" r=".5" fill="#C5A15A" />
-              <circle cx="6.5" cy="12.5" r=".5" fill="#C5A15A" />
-              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-            </svg>
-            <span>{tPalette('title')}</span>
-          </div>
-
-          <button
-            type="button"
-            className={styles.paletteToggleBtn}
-            onClick={() => setPaletteOpen(!paletteOpen)}
-            aria-expanded={paletteOpen}
-            aria-label={
-              paletteOpen ? 'Hide colour palette' : 'Show colour palette'
-            }
-          >
-            {paletteOpen ? 'Hide Palette ▴' : 'Show Palette ▾'}
-          </button>
-        </div>
-
-        {paletteOpen && (
-          <div className={styles.swatchGroup}>
-            {SWATCHES.map((swatch) => (
-              <button
-                key={swatch.hex}
-                type="button"
-                className={styles.swatchButton}
-                onClick={() => handleCopySwatch(swatch.hex)}
-                title={`Click to copy ${swatch.hex}`}
-              >
-                <div className={styles.swatchItem}>
-                  <div
-                    className={styles.swatchColor}
-                    style={{
-                      backgroundColor: swatch.hex,
-                      border: swatch.border,
-                    }}
-                  />
-                  <div className={styles.swatchText}>
-                    <span className={styles.swatchName}>
-                      {tPalette(
-                        swatch.nameKey as
-                          | 'warmIvory'
-                          | 'forestGreen'
-                          | 'mutedGold'
-                          | 'ink'
-                          | 'sand',
-                      )}
-                    </span>
-                    <span className={styles.swatchHex}>
-                      {copiedHex === swatch.hex ? 'Copied!' : swatch.hex}
-                    </span>
-                    <span className={styles.swatchRole}>
-                      {tPalette(
-                        swatch.roleKey as
-                          | 'warmIvoryRole'
-                          | 'forestGreenRole'
-                          | 'mutedGoldRole'
-                          | 'inkRole'
-                          | 'sandRole',
-                      )}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-      </footer>
     </div>
   );
 }

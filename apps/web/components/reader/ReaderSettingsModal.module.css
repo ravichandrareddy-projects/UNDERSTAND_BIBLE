@@ -192,3 +192,53 @@
     transform: scale(1) translateY(0);
   }
 }
+
+/* Dark & Liquid Glass Harmony */
+:global([data-theme='dark']) .modal,
+:global([data-theme='dark']) .header {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+:global([data-theme='dark']) .title,
+:global([data-theme='dark']) .labelRow,
+:global([data-theme='dark']) .toggleLabel {
+  color: var(--color-text);
+}
+
+:global([data-theme='glass']) .modal {
+  background: rgba(11, 24, 19, 0.86);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .header {
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+:global([data-theme='glass']) .title,
+:global([data-theme='glass']) .labelRow,
+:global([data-theme='glass']) .toggleLabel {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .toggleDesc {
+  color: rgba(247, 244, 234, 0.7);
+}
+
+:global([data-theme='glass']) .closeButton,
+:global([data-theme='glass']) .sliderBtn,
+:global([data-theme='glass']) .optionBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .optionBtnActive {
+  background: rgba(212, 175, 96, 0.28);
+  border-color: rgba(244, 212, 140, 0.85);
+}

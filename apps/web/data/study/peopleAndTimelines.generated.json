@@ -1,0 +1,4971 @@
+{
+  "attribution": "STEPBible TIPNR (Tyndale House, Cambridge, CC BY 4.0) & Theographic Bible Metadata (CC BY-SA 4.0). Chronological years marked as 'theographic-jones' reflect one published hypothesis and are preserved separately from disputed scholarly alternatives.",
+  "totalSourcePeople": 3068,
+  "totalSourceEvents": 501,
+  "people": [
+    {
+      "id": "reccZB8SVU5bEMcgo",
+      "name": "God",
+      "gender": "Male",
+      "verseCount": 8587,
+      "minYear": -4003,
+      "maxYear": 96,
+      "summary": "(A.S. and Dutch God; Dan. Gud; Ger. Gott), the name of the Divine Being. It is the rendering (1) of the Hebrew ’El, from a word meaning to be strong; (2) of ’Eloah_, plural _’Elohim. The singular form, Eloah, is used only in poetry. The plural form is more...",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "recyYgUiSETdWFgEP", "name": "Adam" },
+        { "id": "recXhV7rg0zIf4OIB", "name": "Eve" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recgkFqZovgbr3pAi",
+      "name": "Jesus Christ",
+      "gender": "Male",
+      "verseCount": 1831,
+      "minYear": -1688,
+      "maxYear": 96,
+      "summary": "Anointed, the Greek translation of the Hebrew word rendered “Messiah” (q.v.), the official title of our Lord, occurring five hundred and fourteen times in the New Testament. It denotes that he was anointed or consecrated to his great redemptive work as...",
+      "parents": [
+        { "id": "recz2xTRGz9XZD6dT", "name": "Joseph (Mary's Husband)" },
+        { "id": "recnheSkryxih4g9J", "name": "Mary (Mother of Jesus)" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recRuqBdtrgeag4gT", "name": "James (Brother of Jesus)" },
+        { "id": "rectKmSGswWg5Hx4b", "name": "Joses" },
+        { "id": "recX3d5AI72h6qGF9", "name": "Jude" },
+        { "id": "rec8R7Os9hEDyuTkI", "name": "Simon" }
+      ]
+    },
+    {
+      "id": "recsU2ZSdzBvDqzgI",
+      "name": "Jacob (Israel)",
+      "gender": "Male",
+      "verseCount": 1009,
+      "minYear": -1852,
+      "maxYear": 96,
+      "summary": "One who follows on another’s heels; supplanter, ([Gen. 25:26](/gen#Gen.25.26); [27:36](/gen#Gen.27.36); [Hos. 12:2-4](/hos#Hos.12.2)), the second born of the twin sons of Isaac by Rebekah. He was born probably at Lahai-roi, when his father was fifty-nine and...",
+      "parents": [
+        { "id": "recqIoG1fkaNWJ1y0", "name": "Isaac" },
+        { "id": "recZb9e7YIG9qh2qX", "name": "Rebekah" }
+      ],
+      "partners": [
+        { "id": "recdaqUcGEFXwM0Ml", "name": "Bilhah" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" },
+        { "id": "recT2Tm2K5XORGnbx", "name": "Rachel" },
+        { "id": "recFLDH19XTo80Gpr", "name": "Zilpah" }
+      ],
+      "children": [
+        { "id": "recDggWlQNbxJLalN", "name": "Gad" },
+        { "id": "recwqzXQjpmdyyW9y", "name": "Dan" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recBOUtTncbBlfEn9", "name": "Benjamin (patriarch)" },
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rectGDQCkKqZ6LgGB", "name": "Asher" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "rechuDYJoK32gmrME", "name": "Joseph (son of Jacob)" }
+      ],
+      "siblings": [{ "id": "recUQWSZuOecG4z1Q", "name": "Esau (Edom)" }]
+    },
+    {
+      "id": "rec1ZMFtfbEvoGC73",
+      "name": "David",
+      "gender": "Male",
+      "verseCount": 896,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Beloved, the eighth and youngest son of Jesse, a citizen of Bethlehem. His father seems to have been a man in humble life. His mother’s name is not recorded. Some think she was the Nahash of [2 Sam. 17:25](/2sam#2Sam.17.25). As to his personal appearance, we...",
+      "parents": [{ "id": "rec9lplwEhGgkXdOn", "name": "Jesse" }],
+      "partners": [
+        { "id": "reckcSleXhZyNw9hI", "name": "Abigail" },
+        { "id": "rec3H2R8d8mj0acNJ", "name": "Abital" },
+        { "id": "recPgXVBc0O4aqevN", "name": "Ahinoam" },
+        { "id": "rec48avi3AS18d5V6", "name": "Bathsheba" },
+        { "id": "reciEZA6wFMbOuAcS", "name": "Eglah" },
+        { "id": "rec9SBAe047BwzwYS", "name": "Haggith" },
+        { "id": "recA4tXUHqbDfzT8o", "name": "Maacah" },
+        { "id": "recjqxIrJX2UB8DdR", "name": "Michal" }
+      ],
+      "children": [
+        { "id": "recgqGkjB3fwZwVF2", "name": "Eliphalet" },
+        { "id": "rec6sZKU3puN0lMBt", "name": "Elpalet" },
+        { "id": "reciGkULiubW0Bzb5", "name": "Elishua" },
+        { "id": "recMDq6NZSuXZNdRd", "name": "Ithream" },
+        { "id": "recn2SX3r73jFJWhF", "name": "Nathan" },
+        { "id": "recWfXI5GaLhZTDeT", "name": "Tamar" },
+        { "id": "recvwM6UwmaVMdquV", "name": "Shobab" },
+        { "id": "recLMJPw4B6G5tgZj", "name": "Eliada" },
+        { "id": "recEdhjnlbofKC5rc", "name": "Absalom" },
+        { "id": "rec0BAacWSGBXZ0zI", "name": "Solomon" },
+        { "id": "recRGhBwbTW3xjCiu", "name": "Shephatiah" },
+        { "id": "recMIpVUk92YKxyNs", "name": "Adonijah" }
+      ],
+      "siblings": [
+        { "id": "recrMw6oWCF0eXTjI", "name": "Abinadab" },
+        { "id": "recMrPw4PinNqXItV", "name": "Eliab" },
+        { "id": "recfxpBrF0rbWfMWu", "name": "Elihu" },
+        { "id": "recMCxddYTUo53Z9K", "name": "Nethaneel" },
+        { "id": "rec7Ya7LHpMLEROdy", "name": "Ozem" },
+        { "id": "recIpqB48hmjABksj", "name": "Raddai" },
+        { "id": "rec3MO3I7NnWikHuv", "name": "Shammah" }
+      ]
+    },
+    {
+      "id": "recjNRR60PAuFtjha",
+      "name": "Moses",
+      "gender": "Male",
+      "verseCount": 774,
+      "minYear": -1699,
+      "maxYear": 96,
+      "summary": "Drawn (or Egypt. mesu, “son;” hence Rameses, royal son). On the invitation of Pharaoh ([Gen. 45:17-25](/gen#Gen.45.17)), Jacob and his sons went down into Egypt. This immigration took place probably about 350 years before the birth of Moses. Some centuries...",
+      "parents": [
+        { "id": "recPXtuWYdjyghv7R", "name": "Amram" },
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" }
+      ],
+      "partners": [{ "id": "recsI3r5rXZZGdGal", "name": "Zipporah" }],
+      "children": [
+        { "id": "recUmtvv9Um4TlN2d", "name": "Gershom" },
+        { "id": "recDyf7d3iDiOGDgS", "name": "Eliezer" }
+      ],
+      "siblings": [
+        { "id": "recv0dAY2ULzJ687g", "name": "Aaron" },
+        { "id": "recvZksoA0NmFrYZ7", "name": "Miriam" }
+      ]
+    },
+    {
+      "id": "recv0dAY2ULzJ687g",
+      "name": "Aaron",
+      "gender": "Male",
+      "verseCount": 331,
+      "minYear": -1699,
+      "maxYear": 64,
+      "summary": "The eldest son of Amram and Jochebed, a daughter of Levi ([Ex. 6:20](/exod#Exod.6.20)). Some explain the name as meaning mountaineer, others mountain of strength, illuminator. He was born in Egypt three years before his brother Moses, and a number of years...",
+      "parents": [
+        { "id": "recPXtuWYdjyghv7R", "name": "Amram" },
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" }
+      ],
+      "partners": [{ "id": "rec7jlnTi8vIXmZyO", "name": "Elisheba" }],
+      "children": [
+        { "id": "rec2LyU5fsvL5DWDi", "name": "Abihu" },
+        { "id": "recyDlo13a3T5DDGh", "name": "Eleazar" },
+        { "id": "recCSN4kRre7qWV1P", "name": "Nadab" },
+        { "id": "recOXtCZgcG7YobCm", "name": "Ithamar" }
+      ],
+      "siblings": [
+        { "id": "recvZksoA0NmFrYZ7", "name": "Miriam" },
+        { "id": "recjNRR60PAuFtjha", "name": "Moses" }
+      ]
+    },
+    {
+      "id": "reccdFYIq50NyxNej",
+      "name": "Abraham",
+      "gender": "Male",
+      "verseCount": 277,
+      "minYear": -2055,
+      "maxYear": 64,
+      "summary": "Father of a multitude, son of Terah, named ([Gen. 11:27](/gen#Gen.11.27)) before his older brothers Nahor and Haran, because he was the heir of the promises. Till the age of seventy, Abram sojourned among his kindred in his native country of Chaldea. He then,...",
+      "parents": [{ "id": "recXBYSWubfkpqNQm", "name": "Terah" }],
+      "partners": [
+        { "id": "recL1zd3NT68owBAG", "name": "Hagar" },
+        { "id": "recr0xWgepJBPsiGH", "name": "Keturah" },
+        { "id": "rechda7WMDuW1jBTq", "name": "Sarah" }
+      ],
+      "children": [
+        { "id": "recvV3hxT3VINGuwx", "name": "Ishmael (Son of Hagar)" },
+        { "id": "recYnS78qsArMZfh5", "name": "Medan" },
+        { "id": "recuAalSpGhVahIhx", "name": "Midian" },
+        { "id": "recv6Ey5CaBdmfKa2", "name": "Zimran" },
+        { "id": "recqSyeC1xpLiN4R3", "name": "Shuah" },
+        { "id": "recmpdfUzrmaZA843", "name": "Jokshan" },
+        { "id": "recYca3Z27jXAn2tE", "name": "Ishbak" },
+        { "id": "recqIoG1fkaNWJ1y0", "name": "Isaac" }
+      ],
+      "siblings": [
+        { "id": "recAZ1svRqs8DDACR", "name": "Haran (brother of Abraham)" },
+        { "id": "reco9eltuMG5wxarS", "name": "Nahor (brother of Abraham)" }
+      ]
+    },
+    {
+      "id": "rec0BAacWSGBXZ0zI",
+      "name": "Solomon",
+      "gender": "Male",
+      "verseCount": 273,
+      "minYear": -1052,
+      "maxYear": 33,
+      "summary": "Peaceful, (Heb. Shelomoh), David’s second son by Bathsheba, i.e., the first after their legal marriage ([2 Sam. 12](/2sam#2Sam.12)). He was probably born about B.C. 1035 ([1 Chr. 22:5](/1chr#1Chr.22.5); [29:1](/1chr#1Chr.29.1)). He succeeded his father on the...",
+      "parents": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "rec48avi3AS18d5V6", "name": "Bathsheba" }
+      ],
+      "partners": [{ "id": "recIAAd2MVLAfQtAW", "name": "Naamah" }],
+      "children": [
+        { "id": "recxS649R2xTlFH2o", "name": "Basmath" },
+        { "id": "recqQthL4TAHb0KeC", "name": "Rehoboam" },
+        { "id": "recsfBxzVjwrj8Eeb", "name": "Taphath" }
+      ],
+      "siblings": [
+        { "id": "recE0hKis0rQUSZsv", "name": "Japhia" },
+        { "id": "recjmUPCSbEXarzei", "name": "Jerimoth" },
+        { "id": "recLMJPw4B6G5tgZj", "name": "Eliada" },
+        { "id": "recgqGkjB3fwZwVF2", "name": "Eliphalet" },
+        { "id": "rec6sZKU3puN0lMBt", "name": "Elpalet" },
+        { "id": "rec7KAlibhuTuRmLZ", "name": "Elishama" },
+        { "id": "reciGkULiubW0Bzb5", "name": "Elishua" },
+        { "id": "rec0QYQffoyQAB6HI", "name": "Ibhar" }
+      ]
+    },
+    {
+      "id": "recjMT68aIzFLh6cQ",
+      "name": "Saul",
+      "gender": "Male",
+      "verseCount": 265,
+      "minYear": -1094,
+      "maxYear": -1039,
+      "summary": "The son of Kish (probably his only son, and a child of prayer, “asked for”), of the tribe of Benjamin, the first king of the Jewish nation. The singular providential circumstances connected with his election as king are recorded in [1 Sam....",
+      "parents": [{ "id": "recz3nyrwezX2XB6C", "name": "Kish" }],
+      "partners": [
+        { "id": "recL7IVebXOWxVHir", "name": "Ahinoam" },
+        { "id": "recAcL9IDPD8pf7WV", "name": "Rizpah" }
+      ],
+      "children": [
+        { "id": "recnA6NgOhcuuTZkO", "name": "Armoni" },
+        { "id": "recHM6hYE0iNCs2jz", "name": "Merab" },
+        { "id": "recjqxIrJX2UB8DdR", "name": "Michal" },
+        { "id": "recMCFbheGAmGbvVJ", "name": "Mephibosheth" },
+        { "id": "recOssJSPIRIqtEk2", "name": "Malchi-shua" },
+        { "id": "rec3SwVidUvKEF2Zy", "name": "Abinadab" },
+        { "id": "recFPPmYLHmfePYj9", "name": "Jonathan" },
+        { "id": "recWgOKa1tH3WAtfR", "name": "Ish-bosheth" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "reco82mzy0XTzaOgv",
+      "name": "Holy Spirit",
+      "gender": "Male",
+      "verseCount": 246,
+      "minYear": -4003,
+      "maxYear": 96,
+      "summary": "The third Person of the adorable Trinity. His personality is proved (1) from the fact that the attributes of personality, as intelligence and volition, are ascribed to him ([John 14:17](/john#John.14.17), [26](/john#John.14.26); 15:26; [1 Cor....",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec0rm6yYA4YUQrkh",
+      "name": "Judah (patriarch)",
+      "gender": "Male",
+      "verseCount": 245,
+      "minYear": -1748,
+      "maxYear": -588,
+      "summary": "Praise, the fourth son of Jacob by Leah. The name originated in Leah’s words of praise to the Lord on account of his birth: “Now will I praise [Heb. odeh] Jehovah, and she called his name Yehudah” ([Gen. 29:35](/gen#Gen.29.35)). It was Judah that interposed...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "rec96VSmqAtjucdBS", "name": "Onan" },
+        { "id": "recxH9O2y9AMy6TDM", "name": "Shelah" },
+        { "id": "recMUZkUfOwBiZ3jk", "name": "Pharez" },
+        { "id": "rechBzMEecm1fl5MJ", "name": "Er" },
+        { "id": "recFivkpgt7rlJWwz", "name": "Zerah" }
+      ],
+      "siblings": [
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" }
+      ]
+    },
+    {
+      "id": "rechuDYJoK32gmrME",
+      "name": "Joseph (son of Jacob)",
+      "gender": "Male",
+      "verseCount": 199,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "The elder of the two sons of Jacob by Rachel ([Gen. 30:23](/gen#Gen.30.23), [24](/gen#Gen.30.24)), who, on the occasion of his birth, said, “God hath taken away [Heb. ‘asaph] my reproach.” “The Lord shall add [Heb. yoseph] to me another son” ([Gen....",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recT2Tm2K5XORGnbx", "name": "Rachel" }
+      ],
+      "partners": [{ "id": "recNkoJz33pFlgcn2", "name": "Asenath" }],
+      "children": [
+        { "id": "rec1YbscOE9IyJ5ey", "name": "Manasseh (son of Joseph)" },
+        { "id": "recEtv9ql7Hh4XAW4", "name": "Ephraim" }
+      ],
+      "siblings": [
+        { "id": "recBOUtTncbBlfEn9", "name": "Benjamin (patriarch)" }
+      ]
+    },
+    {
+      "id": "recLuZtSmAO6erIsc",
+      "name": "Joshua",
+      "gender": "Male",
+      "verseCount": 189,
+      "minYear": -1490,
+      "maxYear": 33,
+      "summary": "Jehovah is his help, or Jehovah the Saviour. The son of Nun, of the tribe of Ephraim, the successor of Moses as the leader of Israel. He is called Jehoshua in [Num. 13:16](/num#Num.13.16) (A.V.), and Jesus in [Acts 7:45](/acts#Acts.7.45) and [Heb....",
+      "parents": [{ "id": "rectAKOMFVWfGYUGW", "name": "Nun" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recgkzNX07a7kGFYL",
+      "name": "Paul",
+      "gender": "Male",
+      "verseCount": 179,
+      "minYear": 33,
+      "maxYear": 66,
+      "summary": "'=Saul (q.v.) was born about the same time as our Lord. His circumcision-name was Saul, and probably the name Paul was also given to him in infancy “for use in the Gentile world,” as “Saul” would be his Hebrew home-name. He was a native of Tarsus, the capital...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recX9MMADoVI2CSP1",
+      "name": "Simon Peter",
+      "gender": "Male",
+      "verseCount": 178,
+      "minYear": 5,
+      "maxYear": 66,
+      "summary": "Originally called Simon (=Simeon, i.e., “hearing”), a very common Jewish name in the New Testament. He was the son of Jona ([Matt. 16:17](/matt#Matt.16.17)). His mother is nowhere named in Scripture. He had a younger brother called Andrew, who first brought...",
+      "parents": [{ "id": "reccab93ctmXb8kHN", "name": "Jonas" }],
+      "partners": [{ "id": "rec9eSOzwWHpbCgQf", "name": "Wife of Simon" }],
+      "children": [],
+      "siblings": [{ "id": "recpvMKljbEMuiK9e", "name": "Andrew" }]
+    },
+    {
+      "id": "recEtv9ql7Hh4XAW4",
+      "name": "Ephraim",
+      "gender": "Male",
+      "verseCount": 160,
+      "minYear": -1710,
+      "maxYear": 33,
+      "summary": "Double fruitfulness (“for God had made him fruitful in the land of his affliction”). The second son of Joseph, born in Egypt ([Gen. 41:52](/gen#Gen.41.52); [46:20](/gen#Gen.46.20)). The first incident recorded regarding him is his being placed, along with his...",
+      "parents": [
+        { "id": "rechuDYJoK32gmrME", "name": "Joseph (son of Jacob)" },
+        { "id": "recNkoJz33pFlgcn2", "name": "Asenath" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recMJjTSCy0FyWR61", "name": "Ezer" },
+        { "id": "recQh26IgmpRKW3HS", "name": "Becher" },
+        { "id": "recc94FYS7owykXeB", "name": "Elead" },
+        { "id": "recA5i34DBc48kky1", "name": "Beriah" },
+        { "id": "recGllq2rdoUh8LJD", "name": "Shuthelah" },
+        { "id": "rec1WrurVFg2qHArC", "name": "Tahan" }
+      ],
+      "siblings": [
+        { "id": "rec1YbscOE9IyJ5ey", "name": "Manasseh (son of Joseph)" }
+      ]
+    },
+    {
+      "id": "recBOUtTncbBlfEn9",
+      "name": "Benjamin (patriarch)",
+      "gender": "Male",
+      "verseCount": 157,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "The younger son of Jacob by Rachel ([Gen. 35:18](/gen#Gen.35.18)). His birth took place at Ephrath, on the road between Bethel and Bethlehem, at a short distance from the latter place. His mother died in giving him birth, and with her last breath named him...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recT2Tm2K5XORGnbx", "name": "Rachel" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "rec3C5fBvv2woRAG6", "name": "Bela" },
+        { "id": "recO7nRQUb3uEFk6i", "name": "Shupham" },
+        { "id": "recvNPov4G2KhXmQE", "name": "Rapha" },
+        { "id": "rec8gMidv50fVGr80", "name": "Ehi" },
+        { "id": "recwifLoKvrUxJy3V", "name": "Becher" },
+        { "id": "reclLo36xBJ8COfhY", "name": "Gera" },
+        { "id": "recGa8D853cdYR4ym", "name": "Nohah" },
+        { "id": "rectiEWboEiukIAhX", "name": "Jediael" },
+        { "id": "recLaRXxoVqBhnr9R", "name": "Ard" },
+        { "id": "rec7cMHJL3LqeKyth", "name": "Ashbel" },
+        { "id": "recrdlNkfhnrb29zj", "name": "Ahiram" },
+        { "id": "recSbOw5CvOehBRoG", "name": "Huram" }
+      ],
+      "siblings": [
+        { "id": "rechuDYJoK32gmrME", "name": "Joseph (son of Jacob)" }
+      ]
+    },
+    {
+      "id": "recUQWSZuOecG4z1Q",
+      "name": "Esau (Edom)",
+      "gender": "Male",
+      "verseCount": 151,
+      "minYear": -1852,
+      "maxYear": 64,
+      "summary": "Hairy, Rebekah’s first-born twin son ([Gen. 25:25](/gen#Gen.25.25)). The name of Edom, “red”, was also given to him from his conduct in connection with the red lentil “pottage” for which he sold his birthright (30, 31). The circumstances connected with his...",
+      "parents": [
+        { "id": "recqIoG1fkaNWJ1y0", "name": "Isaac" },
+        { "id": "recZb9e7YIG9qh2qX", "name": "Rebekah" }
+      ],
+      "partners": [
+        { "id": "recaIkMXdattSy58r", "name": "Adah" },
+        { "id": "recpvQCt0PY7dySM7", "name": "Aholibamah" },
+        { "id": "receS32JnSfTDEwQR", "name": "Bashemath" }
+      ],
+      "children": [
+        { "id": "recX3YCieD7ibQY5r", "name": "Jaalam" },
+        { "id": "rec5NX8uW1K4csGEj", "name": "Eliphaz" },
+        { "id": "recjhebCIVeqCKJXN", "name": "Korah" },
+        { "id": "recCBlNIAf0HhjdVO", "name": "Reuel" },
+        { "id": "recxV95afGg2VYad3", "name": "Jeush" }
+      ],
+      "siblings": [{ "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" }]
+    },
+    {
+      "id": "rec3qiPi8JN2h86Mj",
+      "name": "Moab",
+      "gender": "Male",
+      "verseCount": 149,
+      "minYear": -1895,
+      "maxYear": -444,
+      "summary": "Used to denote the people of Moab ([Num. 22:3-14](/num#Num.22.3); [Judg. 3:30](/judg#Judg.3.30); [2 Sam. 8:2](/2sam#2Sam.8.2); [Jer. 48:11](/jer#Jer.48.11), [13](/jer#Jer.48.13)).",
+      "parents": [
+        { "id": "recH5aFqTzpwfDSRi", "name": "Lot" },
+        { "id": "recTIFScdQ1oAXVlB", "name": "Daughter of Lot - Older" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recOdl9oB4UWmbiqP",
+      "name": "Pharaoh (of the Exodus)",
+      "gender": "Male",
+      "verseCount": 135,
+      "minYear": -1919,
+      "maxYear": 64,
+      "summary": "The Pharaoh of the Exodus was probably Menephtah I., the fourteenth and eldest surviving son of Rameses II. He resided at Zoan, where he had the various interviews with Moses and Aaron recorded in the book of Exodus. His mummy was not among those found at...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recVuseK2cy7CXlve",
+      "name": "Jeremiah",
+      "gender": "Male",
+      "verseCount": 124,
+      "minYear": -628,
+      "maxYear": 33,
+      "summary": "One of the “greater prophets” of the Old Testament, son of Hilkiah (q.v.), a priest of Anathoth ([Jer. 1:1](/jer#Jer.1.1); [32:6](/jer#Jer.32.6)). He was called to the prophetical office when still young (1:6), in the thirteenth year of Josiah (B.C. 628). He...",
+      "parents": [{ "id": "reclPQ1lkZGlIU5f2", "name": "Hilkiah" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recqIoG1fkaNWJ1y0",
+      "name": "Isaac",
+      "gender": "Male",
+      "verseCount": 123,
+      "minYear": -1896,
+      "maxYear": 64,
+      "summary": "The only son of Abraham by Sarah. He was the longest lived of the three patriarchs ([Gen. 21:1-3](/gen#Gen.21.1)). He was circumcised when eight days old (4-7); and when he was probably two years old a great feast was held in connection with his being weaned....",
+      "parents": [
+        { "id": "reccdFYIq50NyxNej", "name": "Abraham" },
+        { "id": "rechda7WMDuW1jBTq", "name": "Sarah" }
+      ],
+      "partners": [{ "id": "recZb9e7YIG9qh2qX", "name": "Rebekah" }],
+      "children": [
+        { "id": "recUQWSZuOecG4z1Q", "name": "Esau (Edom)" },
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recZsS2Zu0zIDwqdv",
+      "name": "Samuel",
+      "gender": "Male",
+      "verseCount": 122,
+      "minYear": -1164,
+      "maxYear": 64,
+      "summary": "Heard of God. The peculiar circumstances connected with his birth are recorded in [1 Sam. 1:20](/1sam#1Sam.1.20). Hannah, one of the two wives of Elkanah, who came up to Shiloh to worship before the Lord, earnestly prayed to God that she might become the...",
+      "parents": [
+        { "id": "reckE2v5xnafaAHdo", "name": "Elkanah" },
+        { "id": "recjwefZcKPa9FN7N", "name": "Hannah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recTb6885QcBq63oY", "name": "Abiah" },
+        { "id": "recN8hrWQlHpXaQjI", "name": "Joel" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "reci5XsSfPw9RZWBA",
+      "name": "Joab",
+      "gender": "Male",
+      "verseCount": 119,
+      "minYear": -1751,
+      "maxYear": -983,
+      "summary": "One of the three sons of Zeruiah, David’s sister, and “captain of the host” during the whole of David’s reign ([2 Sam. 2:13](/2sam#2Sam.2.13); [10:7](/2sam#2Sam.10.7); [11:1](/2sam#2Sam.11.1); [1 Kings 11:15](/1kgs#1Kgs.11.15)). His father’s name is nowhere...",
+      "parents": [{ "id": "recjLXb7c8RjZDfMS", "name": "Zeruiah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recP6fsKEckt8QTDh", "name": "Abishai" },
+        { "id": "recA0rj3f1qQ4llUP", "name": "Asahel" }
+      ]
+    },
+    {
+      "id": "recNlVijtEIdQhAIm",
+      "name": "Hezekiah",
+      "gender": "Male",
+      "verseCount": 116,
+      "minYear": -1720,
+      "maxYear": 26,
+      "summary": "Son of Ahaz ([2 Kings 18:1](/2kgs#2Kgs.18.1); [2 Chr. 29:1](/2chr#2Chr.29.1)), whom he succeeded on the throne of the kingdom of Judah. He reigned twenty-nine years (B.C. 726-697). The history of this king is contained in [2 Kings 18:20](/2kgs#2Kgs.18.20),...",
+      "parents": [
+        { "id": "recQoq4AXnZxZhOFh", "name": "Ahaz" },
+        { "id": "reck2X1F3OBtxfauF", "name": "Abijah" }
+      ],
+      "partners": [{ "id": "recgjY9uUSXywgPBc", "name": "Hephzi-bah" }],
+      "children": [
+        { "id": "rec5LjGfCEP8klGHt", "name": "Manasseh (son of Hezekiah)" }
+      ],
+      "siblings": [{ "id": "recquInSqARQTyi6u", "name": "Maaseiah" }]
+    },
+    {
+      "id": "rec1YbscOE9IyJ5ey",
+      "name": "Manasseh (son of Joseph)",
+      "gender": "Male",
+      "verseCount": 109,
+      "minYear": -1714,
+      "maxYear": 96,
+      "summary": "The elder of the two sons of Joseph. He and his brother Ephraim were afterwards adopted by Jacob as his own sons (48:1). There is an account of his marriage to a Syrian ([1 Chr. 7:14](/1chr#1Chr.7.14)); and the only thing afterwards recorded of him is, that...",
+      "parents": [
+        { "id": "rechuDYJoK32gmrME", "name": "Joseph (son of Jacob)" },
+        { "id": "recNkoJz33pFlgcn2", "name": "Asenath" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recan20YU20ml6vvc", "name": "Machir" },
+        { "id": "recqcSDTUWWY3vqak", "name": "Ashriel" }
+      ],
+      "siblings": [{ "id": "recEtv9ql7Hh4XAW4", "name": "Ephraim" }]
+    },
+    {
+      "id": "recbHLkz06CSe3C4K",
+      "name": "Elijah",
+      "gender": "Male",
+      "verseCount": 92,
+      "minYear": -909,
+      "maxYear": 60,
+      "summary": "“The Tishbite,” the “Elias” of the New Testament, is suddenly introduced to our notice in [1 Kings 17:1](/1kgs#1Kgs.17.1) as delivering a message from the Lord to Ahab. There is mention made of a town called Thisbe, south of Kadesh, but it is impossible to...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recEdhjnlbofKC5rc",
+      "name": "Absalom",
+      "gender": "Male",
+      "verseCount": 91,
+      "minYear": -1052,
+      "maxYear": -954,
+      "summary": "Father of peace; i.e., “peaceful” David’s son by Maacah ([2 Sam. 3:3](/2sam#2Sam.3.3); comp. [1 Kings 1:6](/1kgs#1Kgs.1.6)). He was noted for his personal beauty and for the extra-ordinary profusion of the hair of his head ([2 Sam....",
+      "parents": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "recA4tXUHqbDfzT8o", "name": "Maacah" }
+      ],
+      "partners": [],
+      "children": [{ "id": "rechWXNTz4Lf906rK", "name": "Tamar" }],
+      "siblings": [
+        { "id": "recE0hKis0rQUSZsv", "name": "Japhia" },
+        { "id": "recjmUPCSbEXarzei", "name": "Jerimoth" },
+        { "id": "recLMJPw4B6G5tgZj", "name": "Eliada" },
+        { "id": "recgqGkjB3fwZwVF2", "name": "Eliphalet" },
+        { "id": "rec6sZKU3puN0lMBt", "name": "Elpalet" },
+        { "id": "rec7KAlibhuTuRmLZ", "name": "Elishama" },
+        { "id": "reciGkULiubW0Bzb5", "name": "Elishua" },
+        { "id": "rec0QYQffoyQAB6HI", "name": "Ibhar" }
+      ]
+    },
+    {
+      "id": "recNRRITyGzXsl4yp",
+      "name": "John the Baptist",
+      "gender": "Male",
+      "verseCount": 89,
+      "minYear": -4,
+      "maxYear": 58,
+      "summary": "The “forerunner of our Lord.” We have but fragmentary and imperfect accounts of him in the Gospels. He was of priestly descent. His father, Zacharias, was a priest of the course of Abia ([1 Chr. 24:10](/1chr#1Chr.24.10)), and his mother, Elisabeth, was of the...",
+      "parents": [
+        { "id": "recxG5Gs5geHBVxh4", "name": "Zacharias" },
+        { "id": "rec2g4pDxdGNNM4A3", "name": "Elisabeth" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recTMYikvzJ27cDlA",
+      "name": "Nebuchadnezzar",
+      "gender": "Male",
+      "verseCount": 88,
+      "minYear": -606,
+      "maxYear": -444,
+      "summary": "In the Babylonian orthography Nabu-kudur-uzur, which means “Nebo, protect the crown!” or the “frontiers.” In an inscription he styles himself “Nebo’s favourite.” He was the son and successor of Nabopolassar, who delivered Babylon from its dependence on...",
+      "parents": [],
+      "partners": [],
+      "children": [{ "id": "recunH0SANFhGPvSJ", "name": "Belshazzar" }],
+      "siblings": []
+    },
+    {
+      "id": "recGc4mBQC3rOkQ8m",
+      "name": "Canaan",
+      "gender": "Male",
+      "verseCount": 84,
+      "minYear": -2303,
+      "maxYear": 32,
+      "summary": "The fourth son of Ham ([Gen. 10:6](/gen#Gen.10.6)). His descendants were under a curse in consequence of the transgression of his father (9:22-27). His eldest son, Zidon, was the father of the Sidonians and Phoenicians. He had eleven sons, who were the...",
+      "parents": [{ "id": "recN6jpLG2OGhtemf", "name": "Ham" }],
+      "partners": [],
+      "children": [
+        { "id": "rec10srs5ydaLS7CM", "name": "Hivite" },
+        { "id": "recQGAZUpok9ohqw7", "name": "Hamathite" },
+        { "id": "recz9MN2QH7wCtGFr", "name": "Arkite" },
+        { "id": "rec4l7RDJjVHkcR4T", "name": "Girgasite" },
+        { "id": "recAJDR6QL4Q2RNfP", "name": "Amorite" },
+        { "id": "recnuE13gAffOKArZ", "name": "Sinite" },
+        { "id": "recQj11G0vIoqJYid", "name": "Heth" },
+        { "id": "recVcQCNMknBd4BZF", "name": "Zidon" },
+        { "id": "rec53NDRN1UJoufjW", "name": "Arvadite" },
+        { "id": "recO0XhAaIvujR9g7", "name": "Zemarite" },
+        { "id": "recWK5SZ6JeIFe32y", "name": "Jebusite" }
+      ],
+      "siblings": [
+        { "id": "recu8J5n677Bmu6qP", "name": "Cush (son of Ham)" },
+        { "id": "rec2cmOCjW7sHxc3x", "name": "Mizraim" },
+        { "id": "recpGmQBtXTku3y4X", "name": "Phut" }
+      ]
+    },
+    {
+      "id": "recFPPmYLHmfePYj9",
+      "name": "Jonathan",
+      "gender": "Male",
+      "verseCount": 83,
+      "minYear": -1199,
+      "maxYear": -597,
+      "summary": "The eldest son of king Saul, and the bosom friend of David. He is first mentioned when he was about thirty years of age, some time after his father’s accession to the throne ([1 Sam. 13:2](/1sam#1Sam.13.2)). Like his father, he was a man of great strength and...",
+      "parents": [
+        { "id": "recjMT68aIzFLh6cQ", "name": "Saul" },
+        { "id": "recL7IVebXOWxVHir", "name": "Ahinoam" }
+      ],
+      "partners": [],
+      "children": [{ "id": "rec6D4qakD8wceZv8", "name": "Mephibosheth" }],
+      "siblings": [
+        { "id": "recWgOKa1tH3WAtfR", "name": "Ish-bosheth" },
+        { "id": "rec3SwVidUvKEF2Zy", "name": "Abinadab" },
+        { "id": "recOssJSPIRIqtEk2", "name": "Malchi-shua" },
+        { "id": "recHM6hYE0iNCs2jz", "name": "Merab" },
+        { "id": "recjqxIrJX2UB8DdR", "name": "Michal" }
+      ]
+    },
+    {
+      "id": "recXhPherZAxvXTS4",
+      "name": "Jeroboam",
+      "gender": "Male",
+      "verseCount": 81,
+      "minYear": -983,
+      "maxYear": -720,
+      "summary": "The son of Nebat ([1 Kings 11:26-39](/1kgs#1Kgs.11.26)), “an Ephrathite,” the first king of the ten tribes, over whom he reigned twenty-two years (B.C. 976-945). He was the son of a widow of Zereda, and while still young was promoted by Solomon to be chief...",
+      "parents": [
+        { "id": "recPF80I9rSEP1EHd", "name": "Nebat" },
+        { "id": "recIV6dAubAaNKhLh", "name": "Zeruah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recpXWL6Hca8ZLAhS", "name": "Abijah" },
+        { "id": "reckwIXkgDob8lLJB", "name": "Nadab" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rec91wntVnuliHv7E",
+      "name": "Ahab",
+      "gender": "Male",
+      "verseCount": 80,
+      "minYear": -924,
+      "maxYear": -697,
+      "summary": "The son of Omri, whom he succeeded as the seventh king of Israel. His history is recorded in [1 Kings 16](/1kgs#1Kgs.16)-22. His wife was Jezebel (q.v.), who exercised a very evil influence over him. To the calf-worship introduced by Jeroboam he added the...",
+      "parents": [{ "id": "reck40BPIsL4eOuMr", "name": "Omri" }],
+      "partners": [{ "id": "recJRZ55dvZRRb0mg", "name": "Jezebel" }],
+      "children": [
+        { "id": "rec2m1a0sfHDWewky", "name": "Joash" },
+        { "id": "rechGwqMPGYsNy5xT", "name": "Ahaziah" },
+        { "id": "rec6bglEYL173T2KE", "name": "Joram" },
+        { "id": "recjyWBYEzNaB2uZC", "name": "Athaliah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recc4xDKjSwM1pH12",
+      "name": "Daniel",
+      "gender": "Male",
+      "verseCount": 72,
+      "minYear": -602,
+      "maxYear": 33,
+      "summary": "Beltis protect the king!, the Chaldee name given to Daniel by Nebuchadnezzar ([Dan. 1:7](/dan#Dan.1.7)).",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recto9z3tEOnLjVOi",
+      "name": "Reuben",
+      "gender": "Male",
+      "verseCount": 70,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Behold a son!, the eldest son of Jacob and Leah ([Gen. 29:32](/gen#Gen.29.32)). His sinful conduct, referred to in [Gen. 35:22](/gen#Gen.35.22), brought down upon him his dying father’s malediction (48:4). He showed kindness to Joseph, and was the means of...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "rec3hEUuRodQfjZYS", "name": "Pallu" },
+        { "id": "rec4MNqdM4NNH0eBC", "name": "Carmi" },
+        { "id": "recGyiKSySYMve0Cx", "name": "Hezron" },
+        { "id": "rec7AvqLWfSYNkmb1", "name": "Hanoch" }
+      ],
+      "siblings": [
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" }
+      ]
+    },
+    {
+      "id": "recyNusCmwtrDBSab",
+      "name": "Jehoshaphat",
+      "gender": "Male",
+      "verseCount": 69,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The son and successor of Asa, king of Judah. After fortifying his kingdom against Israel ([2 Chr. 17:1](/2chr#2Chr.17.1), [2](/2chr#2Chr.17.2)), he set himself to cleanse the land of idolatry ([1 Kings 22:43](/1kgs#1Kgs.22.43)). In the third year of his reign...",
+      "parents": [
+        { "id": "recaraSBvlHIwaaOB", "name": "Asa" },
+        { "id": "recKLKmdOHYlmwggw", "name": "Azubah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recnZKcSQKs6KeS2b", "name": "Azariah" },
+        { "id": "recD8WDUZtmlX6anv", "name": "Michael" },
+        { "id": "reczy1Y7fPcD5BDQh", "name": "Jehiel" },
+        { "id": "rec0pylMTvkkfmwSw", "name": "Shephatiah" },
+        { "id": "recGM8omzST49QfAW", "name": "Azariah" },
+        { "id": "recg7o6VW80KwLJz7", "name": "Zechariah" },
+        { "id": "recsyU2HqpyE9PeTo", "name": "Jehoram" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recdIZxgxO61iLEXm",
+      "name": "Levi (patriarch)",
+      "gender": "Male",
+      "verseCount": 64,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "The third son of Jacob by Leah. The origin of the name is found in Leah’s words ([Gen. 29:34](/gen#Gen.29.34)), “This time will my husband be joined [Heb. yillaveh] unto me.” He is mentioned as taking a prominent part in avenging his sister Dinah ([Gen....",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recx0o0Q5Ekmf6zFv", "name": "Gershon" },
+        { "id": "recrbd7DEzjHDamsf", "name": "Kohath" },
+        { "id": "recT72h6teUyP1SLL", "name": "Merari" },
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" }
+      ],
+      "siblings": [
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" }
+      ]
+    },
+    {
+      "id": "recwqzXQjpmdyyW9y",
+      "name": "Dan",
+      "gender": "Male",
+      "verseCount": 63,
+      "minYear": -1751,
+      "maxYear": -573,
+      "summary": "The fifth son of Jacob. His mother was Bilhah, Rachel’s maid ([Gen. 30:6](/gen#Gen.30.6), “God hath judged me”, Heb. dananni). The blessing pronounced on him by his father was, “Dan shall judge his people” (49:16), probably in allusion to the judgeship of...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recdaqUcGEFXwM0Ml", "name": "Bilhah" }
+      ],
+      "partners": [],
+      "children": [{ "id": "recM8vhtW0bf4XfFn", "name": "Hushim" }],
+      "siblings": [{ "id": "recmAUAIwW85ajksn", "name": "Naphtali" }]
+    },
+    {
+      "id": "recT5VXFTSilSlzVX",
+      "name": "Pharaoh (of Joseph)",
+      "gender": "Male",
+      "verseCount": 63,
+      "minYear": -1727,
+      "maxYear": 33,
+      "summary": "The Pharaoh of Joseph’s days ([Gen. 41](/gen#Gen.41)) was probably Apopi, or Apopis, the last of the Hyksos kings. To the old native Egyptians, who were an African race, shepherds were “an abomination;” but to the Hyksos kings these Asiatic shepherds who now...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recyDlo13a3T5DDGh",
+      "name": "Eleazar",
+      "gender": "Male",
+      "verseCount": 61,
+      "minYear": -1699,
+      "maxYear": -456,
+      "summary": "The third son of Aaron ([Ex. 6:23](/exod#Exod.6.23)). His wife, a daughter of Putiel, bore him Phinehas ([Ex. 6:25](/exod#Exod.6.25)). After the death of Nadab and Abihu ([Lev. 10:12](/lev#Lev.10.12); [Num. 3:4](/num#Num.3.4)) he was appointed to the charge...",
+      "parents": [
+        { "id": "recv0dAY2ULzJ687g", "name": "Aaron" },
+        { "id": "rec7jlnTi8vIXmZyO", "name": "Elisheba" }
+      ],
+      "partners": [],
+      "children": [{ "id": "recPDRskzPNTboSMu", "name": "Phinehas (Levite)" }],
+      "siblings": [
+        { "id": "rec2LyU5fsvL5DWDi", "name": "Abihu" },
+        { "id": "recOXtCZgcG7YobCm", "name": "Ithamar" },
+        { "id": "recCSN4kRre7qWV1P", "name": "Nadab" }
+      ]
+    },
+    {
+      "id": "rec1S6Nkd3KyN5heV",
+      "name": "Balaam",
+      "gender": "Male",
+      "verseCount": 59,
+      "minYear": -1451,
+      "maxYear": 96,
+      "summary": "Lord of the people; foreigner or glutton, as interpreted by others, the son of Beor, was a man of some rank among the Midianites ([Num. 31:8](/num#Num.31.8); comp. 16). He resided at Pethor ([Deut. 23:4](/deut#Deut.23.4)), in Mesopotamia ([Num....",
+      "parents": [{ "id": "reckWFql9mjdmyQ8e", "name": "Beor" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recDggWlQNbxJLalN",
+      "name": "Gad",
+      "gender": "Male",
+      "verseCount": 55,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Jacob’s seventh son, by Zilpah, Leah’s handmaid, and the brother of Asher ([Gen. 30:11-13](/gen#Gen.30.11); [46:16](/gen#Gen.46.16), [18](/gen#Gen.46.18)). In the Authorized Version of 30:11 the words, “A troop cometh: and she called,” etc., should rather be...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recFLDH19XTo80Gpr", "name": "Zilpah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recPywmw0Czl7uOUq", "name": "Ozni" },
+        { "id": "recV4ZJRTOSo4pTjq", "name": "Zephon" },
+        { "id": "recX87Zi04zjkPecS", "name": "Eri" },
+        { "id": "recQ9D19NlBxM45q3", "name": "Shuni" },
+        { "id": "recOjWIMdBW4mqhOm", "name": "Areli" },
+        { "id": "recOE8azA8qN08QRq", "name": "Arod" },
+        { "id": "rechml8XjNIc7rYei", "name": "Haggi" }
+      ],
+      "siblings": [{ "id": "rectGDQCkKqZ6LgGB", "name": "Asher" }]
+    },
+    {
+      "id": "recLFwe2uKBqJwmWn",
+      "name": "Satan",
+      "gender": "Male",
+      "verseCount": 55,
+      "minYear": -1519,
+      "maxYear": 96,
+      "summary": "Adversary; accuser. When used as a proper name, the Hebrew word so rendered has the article “the adversary” ([Job 1:6-12](/job#Job.1.6); [2:1-7](/job#Job.2.1)). In the New Testament it is used as interchangeable with Diabolos, or the devil, and is so used...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "reczuS92gSUORr83E",
+      "name": "Pontius Pilate",
+      "gender": "Male",
+      "verseCount": 54,
+      "minYear": 26,
+      "maxYear": 65,
+      "summary": "Probably connected with the Roman family of the Pontii, and called “Pilate” from the Latin pileatus, i.e., “wearing the pileus”, which was the “cap or badge of a manumitted slave,” as indicating that he was a “freedman,” or the descendant of one. He was the...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recX02UfwuM8OP0p3",
+      "name": "Abner",
+      "gender": "Male",
+      "verseCount": 53,
+      "minYear": -1086,
+      "maxYear": -1013,
+      "summary": "Father of light; i.e., “enlightening”, the son of Ner and uncle of Saul. He was commander-in-chief of Saul’s army ([1 Sam. 14:50](/1sam#1Sam.14.50); [17:55](/1sam#1Sam.17.55); [20:25](/1sam#1Sam.20.25)). He first introduced David to the court of Saul after...",
+      "parents": [{ "id": "recrbHt1aIhDhOtMN", "name": "Ner" }],
+      "partners": [],
+      "children": [{ "id": "rec8MTvErNxNzgYwT", "name": "Jaasiel" }],
+      "siblings": []
+    },
+    {
+      "id": "recaraSBvlHIwaaOB",
+      "name": "Asa",
+      "gender": "Male",
+      "verseCount": 53,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "Physician, son of Abijah and grandson of Rehoboam, was the third king of Judah. He was zealous in maintaining the true worship of God, and in rooting all idolatry, with its accompanying immoralities, out of the land ([1 Kings 15:8-14](/1kgs#1Kgs.15.8)). The...",
+      "parents": [{ "id": "recEg9i0J2MgmkZr8", "name": "Abijah" }],
+      "partners": [{ "id": "recKLKmdOHYlmwggw", "name": "Azubah" }],
+      "children": [{ "id": "recyNusCmwtrDBSab", "name": "Jehoshaphat" }],
+      "siblings": []
+    },
+    {
+      "id": "recKGwJpH24g67ZTm",
+      "name": "Elisha",
+      "gender": "Male",
+      "verseCount": 53,
+      "minYear": -905,
+      "maxYear": 27,
+      "summary": "God his salvation, the son of Shaphat of Abel-meholah, who became the attendant and disciple of Elijah ([1 Kings 19:16-19](/1kgs#1Kgs.19.16)). His name first occurs in the command given to Elijah to anoint him as his successor ([1 Kings...",
+      "parents": [{ "id": "recseCiK9OD7Ufjuz", "name": "Shaphat" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recit3DiamFt2zO0S",
+      "name": "Isaiah",
+      "gender": "Male",
+      "verseCount": 53,
+      "minYear": -764,
+      "maxYear": 62,
+      "summary": "The son of Amoz ([Isa. 1:1](/isa#Isa.1.1); [2:1](/isa#Isa.2.1)), who was apparently a man of humble rank. His wife was called “the prophetess” (8:3), either because she was endowed with the prophetic gift, like Deborah ([Judg. 4:4](/judg#Judg.4.4)) and Huldah...",
+      "parents": [{ "id": "reclPYWgWZWK5ccsg", "name": "Amoz" }],
+      "partners": [],
+      "children": [
+        { "id": "rectYJDwgs97iMtgQ", "name": "Maher-shalal-hash-baz" },
+        { "id": "reczds13TYugip8Zm", "name": "Shear-jashub" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recKXL1QrW8qTw5Ux",
+      "name": "Job",
+      "gender": "Male",
+      "verseCount": 53,
+      "minYear": -1519,
+      "maxYear": 60,
+      "summary": "Persecuted, an Arabian patriarch who resided in the land of Uz (q.v.). While living in the midst of great prosperity, he was suddenly overwhelmed by a series of sore trials that fell upon him. Amid all his sufferings he maintained his integrity. Once more God...",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "rec2Y3H1eq0O58KmH", "name": "Jemima" },
+        { "id": "recrIL0i8gtzWeNeT", "name": "Kezia" },
+        { "id": "rectFH0JCZvlIQsPh", "name": "Keren-happuch" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recE9nWKk1vLR7zi1",
+      "name": "Baal",
+      "gender": "Male",
+      "verseCount": 52,
+      "minYear": -1451,
+      "maxYear": 60,
+      "summary": "The name appropriated to the principal male god of the Phoenicians. It is found in several places in the plural BAALIM ([Judg. 2:11](/judg#Judg.2.11); [10:10](/judg#Judg.10.10); [1 Kings 18:18](/1kgs#1Kgs.18.18); [Jer. 2:23](/jer#Jer.2.23); [Hos....",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec5naIzF29A8wJIP",
+      "name": "Zedekiah",
+      "gender": "Male",
+      "verseCount": 52,
+      "minYear": -1052,
+      "maxYear": -582,
+      "summary": "The last king of Judah. He was the third son of Josiah, and his mother’s name was Hamutal, the daughter of Jeremiah of Libnah, and hence he was the brother of Jehoahaz ([2 Kings 23:31](/2kgs#2Kgs.23.31); [24:17](/2kgs#2Kgs.24.17), [18](/2kgs#2Kgs.24.18)). His...",
+      "parents": [
+        { "id": "recNOn1RcB3sCzCnh", "name": "Josiah" },
+        { "id": "reckUcMdr1RcKxqfY", "name": "Hamutal" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "reckTJIVOYS9ZKKz3", "name": "Jehoahaz" }]
+    },
+    {
+      "id": "recCNBE1sRdiZd1js",
+      "name": "Mordecai",
+      "gender": "Male",
+      "verseCount": 50,
+      "minYear": -460,
+      "maxYear": -451,
+      "summary": "The son of Jair, of the tribe of Benjamin. It has been alleged that he was carried into captivity with Jeconiah, and hence that he must have been at least one hundred and twenty-nine years old in the twelfth year of Ahasuerus (Xerxes). But the words of Esther...",
+      "parents": [{ "id": "recE5aW4wP7AXrQ1r", "name": "Jair" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recjU9TzJTjllYnUJ",
+      "name": "Gideon",
+      "gender": "Male",
+      "verseCount": 49,
+      "minYear": -1244,
+      "maxYear": 64,
+      "summary": "Called also Jerubbaal ([Judg. 6:29](/judg#Judg.6.29), [32](/judg#Judg.6.32)), was the first of the judges whose history is circumstantially narrated ([Judg. 6](/judg#Judg.6)-8). His calling is the commencement of the second period in the history of the...",
+      "parents": [{ "id": "recS82zs3jcwKDMse", "name": "Joash" }],
+      "partners": [],
+      "children": [
+        { "id": "recRZHTq3D9Hs5FG6", "name": "Abimelech" },
+        { "id": "recT3YrRiNH6O7cZm", "name": "Jotham" },
+        { "id": "recUoURurGRTnhD4Z", "name": "Jether" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recNOn1RcB3sCzCnh",
+      "name": "Josiah",
+      "gender": "Male",
+      "verseCount": 49,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "Healed by Jehovah, or Jehovah will support. The son of Amon, and his successor on the throne of Judah ([2 Kings 22:1](/2kgs#2Kgs.22.1); [2 Chr. 34:1](/2chr#2Chr.34.1)). His history is contained in [2 Kings 22](/2kgs#2Kgs.22), [23](/2kgs#2Kgs.23). He stands...",
+      "parents": [
+        { "id": "rectyCDQXPV0r8tal", "name": "Amon" },
+        { "id": "recuQ1FSZvCUCpQNS", "name": "Jedidah" }
+      ],
+      "partners": [
+        { "id": "reckUcMdr1RcKxqfY", "name": "Hamutal" },
+        { "id": "rec1QLIVZP3KojpbY", "name": "Zebudah" }
+      ],
+      "children": [
+        { "id": "recLr7DncYLE2Jnia", "name": "Johanan" },
+        { "id": "recRVq3v1aG0UAtsg", "name": "Jehoiakim" },
+        { "id": "rec5naIzF29A8wJIP", "name": "Zedekiah" },
+        { "id": "reckTJIVOYS9ZKKz3", "name": "Jehoahaz" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recmAUAIwW85ajksn",
+      "name": "Naphtali",
+      "gender": "Male",
+      "verseCount": 49,
+      "minYear": -1751,
+      "maxYear": 26,
+      "summary": "My wrestling, the fifth son of Jacob. His mother was Bilhah, Rachel’s handmaid ([Gen. 30:8](/gen#Gen.30.8)). When Jacob went down into Egypt, Naphtali had four sons ([Gen. 46:24](/gen#Gen.46.24)). Little is known of him as an individual.",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recdaqUcGEFXwM0Ml", "name": "Bilhah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recquuEF4qN3GVe2c", "name": "Shillem" },
+        { "id": "recJ4lYdxuYyO07H7", "name": "Guni" },
+        { "id": "rec8rL9g71oMCW8CK", "name": "Jezer" },
+        { "id": "recAbweFk5S3ILg8s", "name": "Jahzeel" }
+      ],
+      "siblings": [{ "id": "recwqzXQjpmdyyW9y", "name": "Dan" }]
+    },
+    {
+      "id": "rechda7WMDuW1jBTq",
+      "name": "Sarah",
+      "gender": "Female",
+      "verseCount": 48,
+      "minYear": -1995,
+      "maxYear": 64,
+      "summary": "Princess, the wife and at the same time the half-sister of Abraham ([Gen. 11:29](/gen#Gen.11.29); [20:12](/gen#Gen.20.12)). This name was given to her at the time that it was announced to Abraham that she should be the mother of the promised child. Her story...",
+      "parents": [{ "id": "recXBYSWubfkpqNQm", "name": "Terah" }],
+      "partners": [{ "id": "reccdFYIq50NyxNej", "name": "Abraham" }],
+      "children": [{ "id": "recqIoG1fkaNWJ1y0", "name": "Isaac" }],
+      "siblings": [
+        { "id": "recAZ1svRqs8DDACR", "name": "Haran (brother of Abraham)" },
+        { "id": "reco9eltuMG5wxarS", "name": "Nahor (brother of Abraham)" }
+      ]
+    },
+    {
+      "id": "receyzziW4sDhoPTk",
+      "name": "Jehu",
+      "gender": "Male",
+      "verseCount": 47,
+      "minYear": -905,
+      "maxYear": -784,
+      "summary": "King of Israel, the son of Jehoshaphat ([2 Kings 9:2](/2kgs#2Kgs.9.2)), and grandson of Nimshi. The story of his exaltation to the throne is deeply interesting. During the progress of a war against the Syrians, who were becoming more and more troublesome to...",
+      "parents": [{ "id": "rec0OUmt7KruXeZPE", "name": "Jehoshaphat" }],
+      "partners": [],
+      "children": [{ "id": "recwbEMJCh71vCprI", "name": "Jehoahaz" }],
+      "siblings": []
+    },
+    {
+      "id": "recVMHzYdllgvTo09",
+      "name": "Noah",
+      "gender": "Male",
+      "verseCount": 47,
+      "minYear": -2947,
+      "maxYear": 66,
+      "summary": "Rest, (Heb. Noah) the grandson of Methuselah ([Gen. 5:25-29](/gen#Gen.5.25)), who was for two hundred and fifty years contemporary with Adam, and the son of Lamech, who was about fifty years old at the time of Adam’s death. This patriarch is rightly regarded...",
+      "parents": [
+        { "id": "recmpe4tTxcQ9YpS5", "name": "Lamech (father of Noah)" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recN6jpLG2OGhtemf", "name": "Ham" },
+        { "id": "recOCbR2kuXoxyvkq", "name": "Shem" },
+        { "id": "recya4tTkl2NXT35H", "name": "Japheth" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recRuSINUX52qGLlh",
+      "name": "Esther",
+      "gender": "Female",
+      "verseCount": 46,
+      "minYear": -460,
+      "maxYear": -451,
+      "summary": "The queen of Ahasuerus, and heroine of the book that bears her name. She was a Jewess named Hadas’sah (the myrtle), but when she entered the royal harem she received the name by which she henceforth became known ([Esther 2:7](/esth#Esth.2.7)). It is a...",
+      "parents": [{ "id": "recAjGK4uncHnkk3c", "name": "Abihail" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec4gpLE6cs55ADcI",
+      "name": "Laban",
+      "gender": "Male",
+      "verseCount": 46,
+      "minYear": -1856,
+      "maxYear": -1705,
+      "summary": "The son of Bethuel, who was the son of Nahor, Abraham’s brother. He lived at Haran in Mesopotamia. His sister Rebekah was Isaac’s wife ([Gen. 24](/gen#Gen.24)). Jacob, one of the sons of this marriage, fled to the house of Laban, whose daughters Leah and...",
+      "parents": [{ "id": "reccN1xlFTOq0eIxu", "name": "Bethuel" }],
+      "partners": [],
+      "children": [
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" },
+        { "id": "recT2Tm2K5XORGnbx", "name": "Rachel" }
+      ],
+      "siblings": [{ "id": "recZb9e7YIG9qh2qX", "name": "Rebekah" }]
+    },
+    {
+      "id": "recZ6YiBydClBiVVJ",
+      "name": "Zebulun",
+      "gender": "Male",
+      "verseCount": 46,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Dwelling, the sixth and youngest son of Jacob and Leah ([Gen. 30:20](/gen#Gen.30.20)). Little is known of his personal history. He had three sons (46:14).",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recmyEBRCpWn3z151", "name": "Jahleel" },
+        { "id": "recoRJK3ReuIPIsUc", "name": "Sered" },
+        { "id": "recDcJyTBzshxHqmO", "name": "Elon" }
+      ],
+      "siblings": [
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" }
+      ]
+    },
+    {
+      "id": "recWbF7K0mK6Cjo7U",
+      "name": "Haman",
+      "gender": "Male",
+      "verseCount": 45,
+      "minYear": -452,
+      "maxYear": -451,
+      "summary": "(of Persian origin), magnificent, the name of the vizier (i.e., the prime minister) of the Persian king Ahasuerus ([Esther 3:1](/esth#Esth.3.1), etc.). He is called an “Agagite,” which seems to denote that he was descended from the royal family of the...",
+      "parents": [{ "id": "recsAykNGnbcLsDz3", "name": "Hammedatha" }],
+      "partners": [{ "id": "recFnAUjVh6l5eyoE", "name": "Zeresh" }],
+      "children": [
+        { "id": "recIudw3Bvure4wi9", "name": "Adalia" },
+        { "id": "recmO9zi2gwrbCJF5", "name": "Aspatha" },
+        { "id": "recTi1FGwQQPVyYYC", "name": "Aridai" },
+        { "id": "recBVy4ElaFwFn8ah", "name": "Dalphon" },
+        { "id": "recfapM6hZBCdABO5", "name": "Parmashta" },
+        { "id": "reck45r3QOIRTOSte", "name": "Aridatha" },
+        { "id": "recWdPpiumki1XzDR", "name": "Parshandatha" },
+        { "id": "recJwaOfcNuv29pdg", "name": "Poratha" },
+        { "id": "recO9JpQ4eKlh69Sm", "name": "Arisai" },
+        { "id": "recUGlKgD4SRUBwuq", "name": "Vajezatha" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recT2Tm2K5XORGnbx",
+      "name": "Rachel",
+      "gender": "Female",
+      "verseCount": 45,
+      "minYear": -1752,
+      "maxYear": -3,
+      "summary": "Ewe, “the daughter”, “the somewhat petulant, peevish, and self-willed though beautiful younger daughter” of Laban, and one of Jacob’s wives ([Gen. 29:6](/gen#Gen.29.6), [28](/gen#Gen.29.28)). He served Laban fourteen years for her, so deep was Jacob’s...",
+      "parents": [{ "id": "rec4gpLE6cs55ADcI", "name": "Laban" }],
+      "partners": [{ "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" }],
+      "children": [
+        { "id": "rechuDYJoK32gmrME", "name": "Joseph (son of Jacob)" },
+        { "id": "recBOUtTncbBlfEn9", "name": "Benjamin (patriarch)" }
+      ],
+      "siblings": [{ "id": "recCLJAZbd4JtoMv6", "name": "Leah" }]
+    },
+    {
+      "id": "rec9lplwEhGgkXdOn",
+      "name": "Jesse",
+      "gender": "Male",
+      "verseCount": 44,
+      "minYear": -1751,
+      "maxYear": 60,
+      "summary": "Firm, or a gift, a son of Obed, the son of Boaz and Ruth ([Ruth 4:17](/ruth#Ruth.4.17), [22](/ruth#Ruth.4.22); [Matt. 1:5](/matt#Matt.1.5), [6](/matt#Matt.1.6); [Luke 3:32](/luke#Luke.3.32)). He was the father of eight sons, the youngest of whom was David ([1...",
+      "parents": [{ "id": "rectDn5oa2vLcaeVF", "name": "Obed" }],
+      "partners": [],
+      "children": [
+        { "id": "recrMw6oWCF0eXTjI", "name": "Abinadab" },
+        { "id": "rec3MO3I7NnWikHuv", "name": "Shammah" },
+        { "id": "rec7Ya7LHpMLEROdy", "name": "Ozem" },
+        { "id": "recMrPw4PinNqXItV", "name": "Eliab" },
+        { "id": "recIpqB48hmjABksj", "name": "Raddai" },
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "recfxpBrF0rbWfMWu", "name": "Elihu" },
+        { "id": "recMCxddYTUo53Z9K", "name": "Nethaneel" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rectGDQCkKqZ6LgGB",
+      "name": "Asher",
+      "gender": "Male",
+      "verseCount": 43,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Happy, Jacob’s eigth son; his mother was Zilpah, Leah’s handmaid ([Gen. 30:13](/gen#Gen.30.13)). Of the tribe founded by him nothing is recorded beyond its holding a place in the list of the tribes (35:26; 46:17; [Ex. 1:4](/exod#Exod.1.4), etc.) It increased...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recFLDH19XTo80Gpr", "name": "Zilpah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recAMJERcJhmNbDlD", "name": "Serah" },
+        { "id": "recrodfeksFKWh6uK", "name": "Isui" },
+        { "id": "recK7tjcp3jQp5ump", "name": "Beriah" },
+        { "id": "recWEHlm4JehJYbo8", "name": "Isuah" },
+        { "id": "recxz756kqnPMbq2b", "name": "Imnah" }
+      ],
+      "siblings": [{ "id": "recDggWlQNbxJLalN", "name": "Gad" }]
+    },
+    {
+      "id": "recqQthL4TAHb0KeC",
+      "name": "Rehoboam",
+      "gender": "Male",
+      "verseCount": 42,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "He enlarges the people, the successor of Solomon on the throne, and apparently his only son. He was the son of Naamah “the Ammonitess,” some well-known Ammonitish princess ([1 Kings 14:21](/1kgs#1Kgs.14.21); [2 Chr. 12:13](/2chr#2Chr.12.13)). He was forty-one...",
+      "parents": [
+        { "id": "rec0BAacWSGBXZ0zI", "name": "Solomon" },
+        { "id": "recIAAd2MVLAfQtAW", "name": "Naamah" }
+      ],
+      "partners": [
+        { "id": "recYIZfi53zX3NJh0", "name": "Abihail" },
+        { "id": "recmGUzaFR2xi2Fjr", "name": "Maachah" },
+        { "id": "reclB503V5brNEbjx", "name": "Mahalath" }
+      ],
+      "children": [
+        { "id": "recIk6sWqv4grgo1Z", "name": "Jeush" },
+        { "id": "recm7DfqRuXV83jTD", "name": "Zaham" },
+        { "id": "reciAzG2W23BNFFR4", "name": "Ziza" },
+        { "id": "recEg9i0J2MgmkZr8", "name": "Abijah" },
+        { "id": "recETOArOcU47Zbug", "name": "Attai" },
+        { "id": "rec6uRtuoTphwfzxH", "name": "Shelomith" },
+        { "id": "rec9lmrkS4r7NmjYG", "name": "Shamariah" }
+      ],
+      "siblings": [
+        { "id": "recxS649R2xTlFH2o", "name": "Basmath" },
+        { "id": "recsfBxzVjwrj8Eeb", "name": "Taphath" }
+      ]
+    },
+    {
+      "id": "recoJAyYl3Qele6ey",
+      "name": "Balak",
+      "gender": "Male",
+      "verseCount": 41,
+      "minYear": -1451,
+      "maxYear": 96,
+      "summary": "Empty; spoiler, a son of Zippor, and king of the Moabites ([Num. 22:2](/num#Num.22.2), [4](/num#Num.22.4)). From fear of the Israelites, who were encamped near the confines of his territory, he applied to Balaam (q.v.) to curse them; but in vain ([Josh....",
+      "parents": [{ "id": "recIZ62vE8PgSqYqi", "name": "Zippor" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recjDsafRYaksAqa1",
+      "name": "Simeon",
+      "gender": "Male",
+      "verseCount": 40,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "The second son of Jacob by Leah ([Gen. 29:33](/gen#Gen.29.33)). He was associated with Levi in the terrible act of vengeance against Hamor and the Shechemites (34:25, 26). He was detained by Joseph in Egypt as a hostage (42:24). His father, when dying,...",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recQcPBfi7QsKj2qR", "name": "Jamin" },
+        { "id": "recdjCxSoKilwrxC1", "name": "Zerah" },
+        { "id": "recqRZfZwTzEyT9m2", "name": "Ohad" },
+        { "id": "receHsiIGo9xLjgls", "name": "Jemuel" },
+        { "id": "recq1vMzVPAJ0J2tk", "name": "Jachin" },
+        { "id": "recFevgdCvLxkaEcW", "name": "Shaul" }
+      ],
+      "siblings": [
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" }
+      ]
+    },
+    {
+      "id": "recil8ETKDbAGI4uh",
+      "name": "Zadok",
+      "gender": "Male",
+      "verseCount": 40,
+      "minYear": -1699,
+      "maxYear": -573,
+      "summary": "A son of Ahitub, of the line of Eleazer ([2 Sam. 8:17](/2sam#2Sam.8.17); [1 Chr. 24:3](/1chr#1Chr.24.3)), high priest in the time of David ([2 Sam. 20:25](/2sam#2Sam.20.25)) and Solomon ([1 Kings 4:4](/1kgs#1Kgs.4.4)). He is first mentioned as coming to take...",
+      "parents": [{ "id": "rec3XDZZ6PvilkHzB", "name": "Ahitub" }],
+      "partners": [],
+      "children": [{ "id": "recAwTabKxAswbH0G", "name": "Ahimaaz" }],
+      "siblings": []
+    },
+    {
+      "id": "reck4FOoejZddGY7H",
+      "name": "Ahasuerus",
+      "gender": "Male",
+      "verseCount": 39,
+      "minYear": -537,
+      "maxYear": -451,
+      "summary": "The son of Darius Hystaspes, the king named in the Book of Esther. He ruled over the kingdoms of Persia, Media, and Babylonia, “from India to Ethiopia.” This was in all probability the Xerxes of profane history, who succeeded his father Darius (B.C. 485). In...",
+      "parents": [],
+      "partners": [{ "id": "recX0LVuxaIsDqO6p", "name": "Vashti" }],
+      "children": [{ "id": "recrMZncDqm4pKIEu", "name": "Darius" }],
+      "siblings": []
+    },
+    {
+      "id": "rec3HzZknu1HOvNci",
+      "name": "Issachar",
+      "gender": "Male",
+      "verseCount": 38,
+      "minYear": -1751,
+      "maxYear": 96,
+      "summary": "Hired ([Gen. 30:18](/gen#Gen.30.18)). “God hath given me,” said Leah, “my hire (Heb. sekhari)...and she called his name Issachar.” He was Jacob’s ninth son, and was born in Padan-aram (comp. 28:2). He had four sons at the going down into Egypt (46:13; [Num....",
+      "parents": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recCLJAZbd4JtoMv6", "name": "Leah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recRfHXuYOANSE5lm", "name": "Shimron" },
+        { "id": "rec09ciuLItlm8eWw", "name": "Tola" },
+        { "id": "rec0xO99xdlEFpsJY", "name": "Jashub" },
+        { "id": "recqt6z1Yq81Dy8j9", "name": "Puah" }
+      ],
+      "siblings": [
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" }
+      ]
+    },
+    {
+      "id": "recT72h6teUyP1SLL",
+      "name": "Merari",
+      "gender": "Male",
+      "verseCount": 38,
+      "minYear": -1705,
+      "maxYear": -456,
+      "summary": "Sad; bitter, the youngest son of Levi, born before the descent of Jacob into Egypt, and one of the seventy who accompanied him thither ([Gen. 46:11](/gen#Gen.46.11); [Ex. 6:16](/exod#Exod.6.16)). He became the head of one of the great divisions of the Levites...",
+      "parents": [{ "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" }],
+      "partners": [],
+      "children": [
+        { "id": "recu0Tl50RW9pmb8X", "name": "Mahli" },
+        { "id": "recErAx0r7cMOcbvP", "name": "Mushi" },
+        { "id": "recbLlVdetFBPB6T2", "name": "Jaaziah" }
+      ],
+      "siblings": [
+        { "id": "recx0o0Q5Ekmf6zFv", "name": "Gershon" },
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" },
+        { "id": "recrbd7DEzjHDamsf", "name": "Kohath" }
+      ]
+    },
+    {
+      "id": "recuAalSpGhVahIhx",
+      "name": "Midian",
+      "gender": "Male",
+      "verseCount": 38,
+      "minYear": -1852,
+      "maxYear": -625,
+      "summary": "Strife, the fourth son of Abraham by Keturah, the father of the Midianites ([Gen. 25:2](/gen#Gen.25.2); [1 Chr. 1:32](/1chr#1Chr.1.32)).",
+      "parents": [
+        { "id": "reccdFYIq50NyxNej", "name": "Abraham" },
+        { "id": "recr0xWgepJBPsiGH", "name": "Keturah" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recfxnvrTNNrBxoB1", "name": "Eldaah" },
+        { "id": "recwnmrA2RgNyubcH", "name": "Abida" },
+        { "id": "recYTG3U5CU6c3muU", "name": "Henoch" },
+        { "id": "recDjTCLi8owVWATN", "name": "Epher" },
+        { "id": "reciFr5Nog65vd2iV", "name": "Ephah" }
+      ],
+      "siblings": [
+        { "id": "recYca3Z27jXAn2tE", "name": "Ishbak" },
+        { "id": "recmpdfUzrmaZA843", "name": "Jokshan" },
+        { "id": "recYnS78qsArMZfh5", "name": "Medan" },
+        { "id": "recqSyeC1xpLiN4R3", "name": "Shuah" },
+        { "id": "recv6Ey5CaBdmfKa2", "name": "Zimran" }
+      ]
+    },
+    {
+      "id": "recwcML6FMulTblKH",
+      "name": "Samson",
+      "gender": "Male",
+      "verseCount": 38,
+      "minYear": -1154,
+      "maxYear": 64,
+      "summary": "Of the sun, the son of Manoah, born at Zorah. The narrative of his life is given in [Judg. 13](/judg#Judg.13)-16. He was a “Nazarite unto God” from his birth, the first Nazarite mentioned in Scripture ([Judg. 13:3-5](/judg#Judg.13.3); comp. [Num....",
+      "parents": [{ "id": "recVrmSzvxPuuzQ3v", "name": "Manoah" }],
+      "partners": [{ "id": "rec3CJaR6qJKZgcUA", "name": "Delilah" }],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recQoq4AXnZxZhOFh",
+      "name": "Ahaz",
+      "gender": "Male",
+      "verseCount": 37,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The son and successor of Jotham, king of Judah ([2 Kings 16](/2kgs#2Kgs.16); [Isa. 7](/isa#Isa.7)-9; [2 Chr. 28](/2chr#2Chr.28)). He gave himself up to a life of wickedness and idolatry. Notwithstanding the remonstrances and warnings of Isaiah, Hosea, and...",
+      "parents": [{ "id": "recRMsfahAI4RmTZe", "name": "Jotham" }],
+      "partners": [{ "id": "reck2X1F3OBtxfauF", "name": "Abijah" }],
+      "children": [
+        { "id": "recquInSqARQTyi6u", "name": "Maaseiah" },
+        { "id": "recNlVijtEIdQhAIm", "name": "Hezekiah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recRVq3v1aG0UAtsg",
+      "name": "Jehoiakim",
+      "gender": "Male",
+      "verseCount": 37,
+      "minYear": -1052,
+      "maxYear": -594,
+      "summary": "He whom Jehovah has set up, the second son of Josiah, and eighteenth king of Judah, which he ruled over for eleven years (B.C. 610-599). His original name was Eliakim (q.v.). On the death of his father his younger brother Jehoahaz (=Shallum, [Jer....",
+      "parents": [
+        { "id": "recNOn1RcB3sCzCnh", "name": "Josiah" },
+        { "id": "rec1QLIVZP3KojpbY", "name": "Zebudah" }
+      ],
+      "partners": [{ "id": "rec3rRfDMJzuNPKNk", "name": "Nehushta" }],
+      "children": [{ "id": "recO6jj8WG1gFfhIR", "name": "Jehoiachin" }],
+      "siblings": [{ "id": "recLr7DncYLE2Jnia", "name": "Johanan" }]
+    },
+    {
+      "id": "recRZHTq3D9Hs5FG6",
+      "name": "Abimelech",
+      "gender": "Male",
+      "verseCount": 36,
+      "minYear": -1244,
+      "maxYear": -1231,
+      "summary": "A son of Gideon ([Judg. 9:1](/judg#Judg.9.1)), who was proclaimed king after the death of his father ([Judg. 8:33-9:6](/judg#Judg.8.33)). One of his first acts was to murder his brothers, seventy in number, “on one stone,” at Ophrah. Only one named Jotham...",
+      "parents": [{ "id": "recjU9TzJTjllYnUJ", "name": "Gideon" }],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recUoURurGRTnhD4Z", "name": "Jether" },
+        { "id": "recT3YrRiNH6O7cZm", "name": "Jotham" }
+      ]
+    },
+    {
+      "id": "recvAB7vkczUEFH8Z",
+      "name": "John the Apostle",
+      "gender": "Male",
+      "verseCount": 35,
+      "minYear": 26,
+      "maxYear": 96,
+      "summary": "THE APOSTLE, brother of James the “Greater” ([Matt. 4:21](/matt#Matt.4.21); [10:2](/matt#Matt.10.2); [Mark 1:19](/mark#Mark.1.19); [3:17](/mark#Mark.3.17); [10:35](/mark#Mark.10.35)). He was one, probably the younger, of the sons of Zebedee ([Matt....",
+      "parents": [
+        { "id": "rectvs8PWInJwhM9K", "name": "Zebedee" },
+        { "id": "rec3zlwh7X1ceI9kB", "name": "Mother of Zebedees children" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "rechkAyIwugqcLaaY", "name": "James (Son of Zebedee)" }
+      ]
+    },
+    {
+      "id": "receruzYNFLuIW0Kn",
+      "name": "Amaziah",
+      "gender": "Male",
+      "verseCount": 34,
+      "minYear": -1052,
+      "maxYear": -809,
+      "summary": "The son and successor of Joash, and eighth king of the separate kingdom of Judah ([2 Kings 14:1-4](/2kgs#2Kgs.14.1)). He began his reign by punishing the murderers of his father (5-7; [2 Chr. 25:3-5](/2chr#2Chr.25.3)). He was the first to employ a mercenary...",
+      "parents": [
+        { "id": "recA6SoUZemkcNXbN", "name": "Joash" },
+        { "id": "reculjWbbURE9iY8o", "name": "Jehoaddan" }
+      ],
+      "partners": [{ "id": "recBD7sQUzjJYTdn3", "name": "Jecoliah" }],
+      "children": [{ "id": "recZOriotFt9GIf6b", "name": "Uzziah" }],
+      "siblings": []
+    },
+    {
+      "id": "recH5aFqTzpwfDSRi",
+      "name": "Lot",
+      "gender": "Male",
+      "verseCount": 34,
+      "minYear": -1995,
+      "maxYear": 66,
+      "summary": "(Heb. goral, a “pebble”), a small stone used in casting lots ([Num. 33:54](/num#Num.33.54); [Jonah 1:7](/jonah#Jonah.1.7)). The lot was always resorted to by the Hebrews with strictest reference to the interposition of God, and as a method of ascertaining the...",
+      "parents": [
+        { "id": "recAZ1svRqs8DDACR", "name": "Haran (brother of Abraham)" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recwmFAt1MMUiL8dC", "name": "Ben-ammi" },
+        { "id": "recAUww9E4eLGpZRV", "name": "Daughter of Lot - Younger" },
+        { "id": "recTIFScdQ1oAXVlB", "name": "Daughter of Lot - Older" },
+        { "id": "rec3qiPi8JN2h86Mj", "name": "Moab" }
+      ],
+      "siblings": [
+        { "id": "recTm23wkG8napV5L", "name": "Iscah" },
+        { "id": "recu1NkHTdTZhdbo7", "name": "Milcah (wife of Nahor)" }
+      ]
+    },
+    {
+      "id": "recyWfFMHv6ZLJkxq",
+      "name": "Sihon",
+      "gender": "Male",
+      "verseCount": 34,
+      "minYear": -1452,
+      "maxYear": -444,
+      "summary": "Striking down. The whole country on the east of Jordan, from the Arnon to the Jabbok, was possessed by the Amorites, whose king, Sihon, refused to permit the Israelites to pass through his territory, and put his army in array against them. The Israelites went...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recZOriotFt9GIf6b",
+      "name": "Uzziah",
+      "gender": "Male",
+      "verseCount": 33,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "One of Amaziah’s sons, whom the people made king of Judah in his father’s stead ([2 Kings 14:21](/2kgs#2Kgs.14.21); [2 Chr. 26:1](/2chr#2Chr.26.1)). His long reign of about fifty-two years was “the most prosperous excepting that of Jehosaphat since the time...",
+      "parents": [
+        { "id": "receruzYNFLuIW0Kn", "name": "Amaziah" },
+        { "id": "recBD7sQUzjJYTdn3", "name": "Jecoliah" }
+      ],
+      "partners": [{ "id": "recKNb3HobCNmQcfO", "name": "Jerushah" }],
+      "children": [{ "id": "recRMsfahAI4RmTZe", "name": "Jotham" }],
+      "siblings": []
+    },
+    {
+      "id": "recwrDYUkCdyU3t85",
+      "name": "Asaph (Levite)",
+      "gender": "Male",
+      "verseCount": 32,
+      "minYear": -1041,
+      "maxYear": -444,
+      "summary": "A Levite; one of the leaders of David’s choir ([1 Chr. 6:39](/1chr#1Chr.6.39)). [Psalms 50](/ps#Ps.50) and 73-83 inclusive are attributed to him. He is mentioned along with David as skilled in music, and a “seer” ([2 Chr. 29:30](/2chr#2Chr.29.30)). The “sons...",
+      "parents": [{ "id": "recWVHSCrrwFK4w7f", "name": "Berechiah" }],
+      "partners": [],
+      "children": [
+        { "id": "recKAGslBR8XPE2K6", "name": "Jesharelah" },
+        { "id": "recBzUE7TpRWp8bhK", "name": "Joseph (son of Asaph)" },
+        { "id": "recnQ0kqz2w7Yx2pu", "name": "Nethaniah" },
+        { "id": "reccAPVfernj5Yowe", "name": "Zaccur" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recCLJAZbd4JtoMv6",
+      "name": "Leah",
+      "gender": "Female",
+      "verseCount": 32,
+      "minYear": -1752,
+      "maxYear": -1688,
+      "summary": "Weary, the eldest daughter of Laban, and sister of Rachel ([Gen. 29:16](/gen#Gen.29.16)). Jacob took her to wife through a deceit of her father ([Gen. 29:23](/gen#Gen.29.23)). She was “tender-eyed” (17). She bore to Jacob six sons (32-35), also one daughter,...",
+      "parents": [{ "id": "rec4gpLE6cs55ADcI", "name": "Laban" }],
+      "partners": [{ "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" }],
+      "children": [
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recthlE4FTgDZvDef", "name": "Dinah" },
+        { "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" },
+        { "id": "recto9z3tEOnLjVOi", "name": "Reuben" },
+        { "id": "recZ6YiBydClBiVVJ", "name": "Zebulun" },
+        { "id": "recjDsafRYaksAqa1", "name": "Simeon" },
+        { "id": "rec3HzZknu1HOvNci", "name": "Issachar" }
+      ],
+      "siblings": [{ "id": "recT2Tm2K5XORGnbx", "name": "Rachel" }]
+    },
+    {
+      "id": "recVua5TkKSl3y6Ol",
+      "name": "Caleb",
+      "gender": "Male",
+      "verseCount": 30,
+      "minYear": -1720,
+      "maxYear": -1059,
+      "summary": "The son of Jephunneh ([Num. 13:6](/num#Num.13.6); [32:12](/num#Num.32.12); [Josh. 14:6](/josh#Josh.14.6), [14](/josh#Josh.14.14)). He was one of those whom Moses sent to search the land in the second year after the Exodus. He was one of the family chiefs of...",
+      "parents": [{ "id": "recsZrzcKXJ8R2JCb", "name": "Jephunneh" }],
+      "partners": [],
+      "children": [
+        { "id": "recK0B6w0qXA5QK2q", "name": "Naam" },
+        { "id": "recsXu6qV6OSFlOIN", "name": "Iru" },
+        { "id": "recNq1egsIiv3lvYx", "name": "Elah" },
+        { "id": "rechP7VPbeJka9YKZ", "name": "Achsah" }
+      ],
+      "siblings": [{ "id": "recBwUFLiv93rfJsB", "name": "Kenaz" }]
+    },
+    {
+      "id": "recH9ECLXz8IgSUgF",
+      "name": "Eli",
+      "gender": "Male",
+      "verseCount": 30,
+      "minYear": -1164,
+      "maxYear": -1013,
+      "summary": "Ascent, the high priest when the ark was at Shiloh ([1 Sam. 1:3](/1sam#1Sam.1.3), [9](/1sam#1Sam.1.9)). He was the first of the line of Ithamar, Aaron’s fourth son ([1 Chr. 24:3](/1chr#1Chr.24.3); comp. [2 Sam. 8:17](/2sam#2Sam.8.17)), who held that office....",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "recrRAVkDKZCXTSl7", "name": "Phinehas" },
+        { "id": "recK83c4DLkr3yBX5", "name": "Hophni" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rectAKOMFVWfGYUGW",
+      "name": "Nun",
+      "gender": "Male",
+      "verseCount": 30,
+      "minYear": -1490,
+      "maxYear": -444,
+      "summary": "Beyond the fact that he was the father of Joshua nothing more is known of him ([Ex. 33:11](/exod#Exod.33.11)).",
+      "parents": [{ "id": "recgke4zteQ8qcAk0", "name": "Elishama" }],
+      "partners": [],
+      "children": [{ "id": "recLuZtSmAO6erIsc", "name": "Joshua" }],
+      "siblings": []
+    },
+    {
+      "id": "recpvlXkEN7EVeDZn",
+      "name": "Abiathar",
+      "gender": "Male",
+      "verseCount": 29,
+      "minYear": -1061,
+      "maxYear": 31,
+      "summary": "Father of abundance, or my father excels, the son of Ahimelech the high priest. He was the tenth high priest, and the fourth in descent from Eli. When his father was slain with the priests of Nob, he escaped, and bearing with him the ephod, he joined David,...",
+      "parents": [{ "id": "recG8NRH2B0gUJ5K4", "name": "Ahimelech" }],
+      "partners": [],
+      "children": [
+        { "id": "recB94gNfxxwF0hlM", "name": "Jonathan" },
+        { "id": "recPyfANhXbhwpJWS", "name": "Ahimelech" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recUA9Fc2yoNk8c5d",
+      "name": "Barnabas",
+      "gender": "Male",
+      "verseCount": 29,
+      "minYear": 33,
+      "maxYear": 64,
+      "summary": "Son of consolation, the surname of Joses, a Levite ([Acts 4:36](/acts#Acts.4.36)). His name stands first on the list of prophets and teachers of the church at Antioch (13:1). Luke speaks of him as a “good man” (11:24). He was born of Jewish parents of the...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "rec8Z7vWWsitSvAKJ", "name": "Mary (Mother of John Mark)" }
+      ]
+    },
+    {
+      "id": "recrbd7DEzjHDamsf",
+      "name": "Kohath",
+      "gender": "Male",
+      "verseCount": 29,
+      "minYear": -1705,
+      "maxYear": -1014,
+      "summary": "Assembly, the second son of Levi, and father of Amram ([Gen. 46:11](/gen#Gen.46.11)). He came down to Egypt with Jacob, and lived to the age of one hundred and thirty-three years ([Ex. 6:18](/exod#Exod.6.18)).",
+      "parents": [{ "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" }],
+      "partners": [],
+      "children": [
+        { "id": "rec1Mcw3l21ibjdOf", "name": "Izhar" },
+        { "id": "recPXtuWYdjyghv7R", "name": "Amram" },
+        { "id": "recx7usC4ShQ2PH7M", "name": "Hebron" },
+        { "id": "recWNVpNGdTSb2lAK", "name": "Uzziel" }
+      ],
+      "siblings": [
+        { "id": "recx0o0Q5Ekmf6zFv", "name": "Gershon" },
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" },
+        { "id": "recT72h6teUyP1SLL", "name": "Merari" }
+      ]
+    },
+    {
+      "id": "rec2OlshepuMiuLDJ",
+      "name": "Nathan",
+      "gender": "Male",
+      "verseCount": 29,
+      "minYear": -1041,
+      "maxYear": -725,
+      "summary": "A prophet in the reigns of David and Solomon ([2 Chr. 9:29](/2chr#2Chr.9.29)). He is first spoken of in connection with the arrangements David made for the building of the temple ([2 Sam. 7:2](/2sam#2Sam.7.2), [3](/2sam#2Sam.7.3), [17](/2sam#2Sam.7.17)), and...",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "rec1JqvHYgDE18b0d", "name": "Zabud" },
+        { "id": "reczashMCfl4PO2Pk", "name": "Azariah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recZb9e7YIG9qh2qX",
+      "name": "Rebekah",
+      "gender": "Female",
+      "verseCount": 29,
+      "minYear": -1861,
+      "maxYear": -1688,
+      "summary": "A noose, the daughter of Bethuel, and the wife of Isaac ([Gen. 22:23](/gen#Gen.22.23); [24:67](/gen#Gen.24.67)). The circumstances under which Abraham’s “steward” found her at the “city of Nahor,” in Padan-aram, are narrated in [Gen. 24](/gen#Gen.24)-27. “She...",
+      "parents": [{ "id": "reccN1xlFTOq0eIxu", "name": "Bethuel" }],
+      "partners": [{ "id": "recqIoG1fkaNWJ1y0", "name": "Isaac" }],
+      "children": [
+        { "id": "recsU2ZSdzBvDqzgI", "name": "Jacob (Israel)" },
+        { "id": "recUQWSZuOecG4z1Q", "name": "Esau (Edom)" }
+      ],
+      "siblings": [{ "id": "rec4gpLE6cs55ADcI", "name": "Laban" }]
+    },
+    {
+      "id": "rec0lXwCB3xvWjTVN",
+      "name": "Zerubbabel",
+      "gender": "Male",
+      "verseCount": 27,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The seed of Babylon, the son of Salathiel or Shealtiel ([Hag. 1:1](/hag#Hag.1.1); Zorobabel, [Matt. 1:12](/matt#Matt.1.12)); called also the son of Pedaiah ([1 Chr. 3:17-19](/1chr#1Chr.3.17)), i.e., according to a frequent usage of the word “son;” the...",
+      "parents": [{ "id": "recaI10eYw8BBEqFc", "name": "Pedaiah" }],
+      "partners": [],
+      "children": [
+        { "id": "recxltvHgiDScMXRQ", "name": "Jushab-hesed" },
+        { "id": "reclzT8HJe4ZJB9uN", "name": "Abiud" },
+        { "id": "recKDjQwWVJFXSvd6", "name": "Meshullam" },
+        { "id": "recmjgSSXqghu1jBf", "name": "Hasadiah" },
+        { "id": "recJRyPBsNaXqZMmh", "name": "Shelomith" },
+        { "id": "recImyNNAZAh6IEiw", "name": "Hashubah" },
+        { "id": "recdwigjP1jnQlI9s", "name": "Berechiah" },
+        { "id": "recVmG45uGgPFTD3j", "name": "Hananiah" },
+        { "id": "rec6Oi06Gou83vV2w", "name": "Ohel" }
+      ],
+      "siblings": [{ "id": "recU0oAIky3Tegdwi", "name": "Shimei" }]
+    },
+    {
+      "id": "recyYgUiSETdWFgEP",
+      "name": "Adam",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -4003,
+      "maxYear": 66,
+      "summary": "Red, a Babylonian word, the generic name for man, having the same meaning in the Hebrew and the Assyrian languages. It was the name given to the first man, whose creation, fall, and subsequent history and that of his descendants are detailed in the first book...",
+      "parents": [{ "id": "reccZB8SVU5bEMcgo", "name": "God" }],
+      "partners": [{ "id": "recXhV7rg0zIf4OIB", "name": "Eve" }],
+      "children": [
+        { "id": "recdvASnxGfjfmvDM", "name": "Seth" },
+        { "id": "reccpdazfRa8RGKt6", "name": "Abel" },
+        { "id": "recYqSnSPlrNvnE1m", "name": "Cain" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rec83PZfB7PGjHMh0",
+      "name": "Ahaziah",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -1052,
+      "maxYear": -825,
+      "summary": "The son of Joram, or Jehoram, and sixth king of Judah. Called Jehoahaz ([2 Chr. 21:17](/2chr#2Chr.21.17); [25:23](/2chr#2Chr.25.23)), and Azariah ([2 Chr. 22:6](/2chr#2Chr.22.6)). Guided by his idolatrous mother Athaliah, his reign was disastrous ([2 Kings...",
+      "parents": [
+        { "id": "recsyU2HqpyE9PeTo", "name": "Jehoram" },
+        { "id": "recjyWBYEzNaB2uZC", "name": "Athaliah" }
+      ],
+      "partners": [{ "id": "recfjweXQEdOHLzsN", "name": "Zibiah" }],
+      "children": [{ "id": "recA6SoUZemkcNXbN", "name": "Joash" }],
+      "siblings": [{ "id": "receirdHjT36JrgKt", "name": "Jehoshabeath" }]
+    },
+    {
+      "id": "recBshoEF7PEnjaAy",
+      "name": "Baasha",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -954,
+      "maxYear": -587,
+      "summary": "Bravery, the third king of the separate kingdom of Israel, and founder of its second dynasty ([1 Kings 15](/1kgs#1Kgs.15); [16](/1kgs#1Kgs.16); [2 Chr. 16:1-6](/2chr#2Chr.16.1)). He was the son of Ahijah of the tribe of Issachar. The city of Tirzah he made...",
+      "parents": [{ "id": "recnZlhSisoHWjDCn", "name": "Ahijah" }],
+      "partners": [],
+      "children": [{ "id": "recFexGOO6Xag0jw7", "name": "Elah" }],
+      "siblings": []
+    },
+    {
+      "id": "recvERj933nJGf61T",
+      "name": "Gedaliah",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -587,
+      "maxYear": -587,
+      "summary": "The son of Ahikam, and grandson of Shaphan, secretary of king Josiah ([Jer. 26:24](/jer#Jer.26.24)). After the destruction of Jerusalem (see ZEDEKIAH), Nebuchadnezzar left him to govern the country as tributary to him ([2 Kings 25:22](/2kgs#2Kgs.25.22); [Jer....",
+      "parents": [{ "id": "reclqqQjQ1vEw7Rz1", "name": "Ahikam" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec8NKLzx7ea62SiE",
+      "name": "Jehoiada",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -884,
+      "maxYear": 33,
+      "summary": "The high priest at the time of Athaliah’s usurpation of the throne of Judah. He married Jehosheba, or Jehoshabeath, the daughter of king Jehoram ([2 Chr. 22:11](/2chr#2Chr.22.11)), and took an active part along with his wife in the preservation and training...",
+      "parents": [],
+      "partners": [{ "id": "receirdHjT36JrgKt", "name": "Jehoshabeath" }],
+      "children": [{ "id": "recLdATro2BBFgSJa", "name": "Zacharias" }],
+      "siblings": []
+    },
+    {
+      "id": "recIo7V1LEn9xfvcc",
+      "name": "Jephthah",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -1186,
+      "maxYear": 64,
+      "summary": "Whom God sets free, or the breaker through, a “mighty man of valour” who delivered Israel from the oppression of the Ammonites ([Judg. 11:1-33](/judg#Judg.11.1)), and judged Israel six years (12:7). He has been described as “a wild, daring, Gilead...",
+      "parents": [{ "id": "recw9IZgnva9BwfQJ", "name": "Gilead" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rece4MdvDF2ule9OY",
+      "name": "Korah (Levite)",
+      "gender": "Male",
+      "verseCount": 26,
+      "minYear": -1699,
+      "maxYear": 66,
+      "summary": "A Levite, the son of Izhar, the brother of Amram, the father of Moses and Aaron ([Ex. 6:21](/exod#Exod.6.21)). The institution of the Aaronic priesthood and the Levitical service at Sinai was a great religious revolution. The old priesthood of the heads of...",
+      "parents": [{ "id": "rec1Mcw3l21ibjdOf", "name": "Izhar" }],
+      "partners": [],
+      "children": [
+        { "id": "recZId7tBNmcg6pDZ", "name": "Elkanah" },
+        { "id": "recLEYnTrXjwcPA9C", "name": "Ebiasaph" },
+        { "id": "recxWM1TZ5evubMVK", "name": "Assir" }
+      ],
+      "siblings": [
+        { "id": "recKAqJhwUVWvDDnB", "name": "Nepheg" },
+        { "id": "recKXu2Ry0UOhOqAF", "name": "Shelomoth" },
+        { "id": "recWo4L1G0lrV6hin", "name": "Zichri" }
+      ]
+    },
+    {
+      "id": "recx0o0Q5Ekmf6zFv",
+      "name": "Gershon",
+      "gender": "Male",
+      "verseCount": 25,
+      "minYear": -1705,
+      "maxYear": -1014,
+      "summary": "'=Ger’shom expulsion, the eldest of Levi’s three sons ([Gen. 46:11](/gen#Gen.46.11); [Ex. 6:16](/exod#Exod.6.16)). In the wilderness the sons of Gershon had charge of the fabrics of the tabernacle when it was moved from place to place, the curtains, veils,...",
+      "parents": [{ "id": "recdIZxgxO61iLEXm", "name": "Levi (patriarch)" }],
+      "partners": [],
+      "children": [
+        { "id": "rec1DN6ZM1J3IXyPS", "name": "Laadan" },
+        { "id": "recrmgFbC93CpVLsa", "name": "Shimei" }
+      ],
+      "siblings": [
+        { "id": "recxqmePpZGwvUF06", "name": "Jochebed" },
+        { "id": "recrbd7DEzjHDamsf", "name": "Kohath" },
+        { "id": "recT72h6teUyP1SLL", "name": "Merari" }
+      ]
+    },
+    {
+      "id": "recPF80I9rSEP1EHd",
+      "name": "Nebat",
+      "gender": "Male",
+      "verseCount": 25,
+      "minYear": -983,
+      "maxYear": -720,
+      "summary": "Sight; aspect, the father of Jeroboam, the king of Israel ([1 Kings 11:26](/1kgs#1Kgs.11.26), etc.).",
+      "parents": [],
+      "partners": [{ "id": "recIV6dAubAaNKhLh", "name": "Zeruah" }],
+      "children": [{ "id": "recXhPherZAxvXTS4", "name": "Jeroboam" }],
+      "siblings": []
+    },
+    {
+      "id": "recjLXb7c8RjZDfMS",
+      "name": "Zeruiah",
+      "gender": "Female",
+      "verseCount": 25,
+      "minYear": -1751,
+      "maxYear": -1013,
+      "summary": "Stricken of the Lord, David’s sister, and the mother of Abishai, Joab, and Asahel ([1 Chr. 2:16](/1chr#1Chr.2.16)), who were the three leading heroes of David’s army, and being his nephews, they were admitted to the closest companionship with him.",
+      "parents": [{ "id": "rectXrQPWnpiGrb9M", "name": "Nahash" }],
+      "partners": [],
+      "children": [
+        { "id": "recA0rj3f1qQ4llUP", "name": "Asahel" },
+        { "id": "reci5XsSfPw9RZWBA", "name": "Joab" },
+        { "id": "recP6fsKEckt8QTDh", "name": "Abishai" }
+      ],
+      "siblings": [{ "id": "recta8Kg0sMgdhygA", "name": "Abigail" }]
+    },
+    {
+      "id": "recP6fsKEckt8QTDh",
+      "name": "Abishai",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": -1751,
+      "maxYear": -1017,
+      "summary": "Father of (i.e., “desirous of”) a gift, the eldest son of Zeruiah, David’s sister. He was the brother of Joab and Asahel ([2 Sam. 2:18](/2sam#2Sam.2.18); [1 Chr. 2:16](/1chr#1Chr.2.16)). Abishai was the only one who accompanied David when he went to the camp...",
+      "parents": [{ "id": "recjLXb7c8RjZDfMS", "name": "Zeruiah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recA0rj3f1qQ4llUP", "name": "Asahel" },
+        { "id": "reci5XsSfPw9RZWBA", "name": "Joab" }
+      ]
+    },
+    {
+      "id": "recMIpVUk92YKxyNs",
+      "name": "Adonijah",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": -1052,
+      "maxYear": -1013,
+      "summary": "The fourth son of David ([2 Sam. 3:4](/2sam#2Sam.3.4)). After the death of his elder brothers, Amnon and Absalom, he became heir-apparent to the throne. But Solomon, a younger brother, was preferred to him. Adonijah, however, when his father was dying, caused...",
+      "parents": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "rec9SBAe047BwzwYS", "name": "Haggith" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recE0hKis0rQUSZsv", "name": "Japhia" },
+        { "id": "recjmUPCSbEXarzei", "name": "Jerimoth" },
+        { "id": "recLMJPw4B6G5tgZj", "name": "Eliada" },
+        { "id": "recgqGkjB3fwZwVF2", "name": "Eliphalet" },
+        { "id": "rec6sZKU3puN0lMBt", "name": "Elpalet" },
+        { "id": "rec7KAlibhuTuRmLZ", "name": "Elishama" },
+        { "id": "reciGkULiubW0Bzb5", "name": "Elishua" },
+        { "id": "rec0QYQffoyQAB6HI", "name": "Ibhar" }
+      ]
+    },
+    {
+      "id": "recD5yp1lrQTH1DZp",
+      "name": "Boaz",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": -1751,
+      "maxYear": 26,
+      "summary": "The husband of Ruth, a wealthy Bethlehemite. By the “levirate law” the duty devolved on him of marrying Ruth the Moabitess ([Ruth 4:1-13](/ruth#Ruth.4.1)). He was a kinsman of Mahlon, her first husband.",
+      "parents": [
+        { "id": "recWqKsXPDazPbzss", "name": "Salmon" },
+        { "id": "recAqIp5Uz2jF3BQD", "name": "Rachab" }
+      ],
+      "partners": [{ "id": "recUgHX8TjNBQ3aXd", "name": "Ruth" }],
+      "children": [{ "id": "rectDn5oa2vLcaeVF", "name": "Obed" }],
+      "siblings": []
+    },
+    {
+      "id": "recDDzG65U8UNAY4h",
+      "name": "Jonah",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": -861,
+      "maxYear": 33,
+      "summary": "A dove, the son of Amittai of Gath-hepher. He was a prophet of Israel, and predicted the restoration of the ancient boundaries ([2 Kings 14:25-27](/2kgs#2Kgs.14.25)) of the kingdom. He exercised his ministry very early in the reign of Jeroboam II., and thus...",
+      "parents": [{ "id": "reclXd5FJqDvtDgg6", "name": "Amittai" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec5LjGfCEP8klGHt",
+      "name": "Manasseh (son of Hezekiah)",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The only son and successor of Hezekiah on the throne of Judah. He was twelve years old when he began to reign ([2 Kings 21:1](/2kgs#2Kgs.21.1)), and he reigned fifty-five years (B.C. 698-643). Though he reigned so long, yet comparatively little is known of...",
+      "parents": [
+        { "id": "recNlVijtEIdQhAIm", "name": "Hezekiah" },
+        { "id": "recgjY9uUSXywgPBc", "name": "Hephzi-bah" }
+      ],
+      "partners": [{ "id": "recfiTEIha0iiq7to", "name": "Meshullemeth" }],
+      "children": [{ "id": "rectyCDQXPV0r8tal", "name": "Amon" }],
+      "siblings": []
+    },
+    {
+      "id": "recIRlDcRDv2MBfxW",
+      "name": "Timotheus",
+      "gender": "Male",
+      "verseCount": 24,
+      "minYear": 53,
+      "maxYear": 66,
+      "summary": "Honouring God, a young disciple who was Paul’s companion in many of his journeyings. His mother, Eunice, and his grandmother, Lois, are mentioned as eminent for their piety ([2 Tim. 1:5](/2tim#2Tim.1.5)). We know nothing of his father but that he was a Greek...",
+      "parents": [{ "id": "recSvV4zOSeBwxXi1", "name": "Eunice" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recT2bBHUbJYLIUdu",
+      "name": "Abimelech (King of Gerar)",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -1896,
+      "maxYear": -1803,
+      "summary": "A king of Gerar in the time of Isaac, probably the son of the preceeding ([Gen. 26:1-22](/gen#Gen.26.1)). Isaac sought refuge in his territory during a famine, and there he acted a part with reference to his wife Rebekah similar to that of his father Abraham...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recYR95Wl2gTyPZHl",
+      "name": "Benaiah",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -1054,
+      "maxYear": -1010,
+      "summary": "The son of Jehoiada, chief priest ([1 Chr. 27:5](/1chr#1Chr.27.5)). He was set by David over his body-guard of Cherethites and Pelethites ([2 Sam. 8:18](/2sam#2Sam.8.18); [1 Kings 1:32](/1kgs#1Kgs.1.32); [1 Chr. 18:17](/1chr#1Chr.18.17)). His exploits are...",
+      "parents": [{ "id": "recYyeczKVbq0DLzk", "name": "Jehoiada" }],
+      "partners": [],
+      "children": [{ "id": "recghpfutCWfTUT8F", "name": "Ammizabad" }],
+      "siblings": []
+    },
+    {
+      "id": "recV4ujd4P2vfpd2D",
+      "name": "Herod Antipas",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": 26,
+      "maxYear": 45,
+      "summary": "Herod’s son by Malthace ([Matt. 14:1](/matt#Matt.14.1); [Luke 3:1](/luke#Luke.3.1), [19](/luke#Luke.3.19); 9:7; [Acts 13:1](/acts#Acts.13.1)).",
+      "parents": [{ "id": "recz5ADicu9ijfZju", "name": "Herod" }],
+      "partners": [{ "id": "recP9mHoD9qFMGnMt", "name": "Herodias" }],
+      "children": [],
+      "siblings": [
+        { "id": "recs8mkaoHwqXZZWi", "name": "Archelaus" },
+        { "id": "rec55VOZZ1c2NCs96", "name": "Philip" },
+        { "id": "recx0hTyIHDVaLNbu", "name": "Philip" }
+      ]
+    },
+    {
+      "id": "recT4NuU7ta6hhcTv",
+      "name": "Hiram",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -1047,
+      "maxYear": -989,
+      "summary": "Also “Huram” and “Horam,” king of Tyre. He entered into an alliance with David, and assisted him in building his palace by sending him able workmen, and also cedar-trees and fir-trees from Lebanon ([2 Sam. 5:11](/2sam#2Sam.5.11); [1 Chr....",
+      "parents": [{ "id": "receAibMjUaJ3i0Qo", "name": "Huram" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recXmKvS4YnlgRaln",
+      "name": "Joash",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -840,
+      "maxYear": -784,
+      "summary": "The son and successor of Jehoahaz, king of Israel ([2 Kings 14:1](/2kgs#2Kgs.14.1); comp. 12:1; 13:10). When he ascended the throne the kingdom was suffering from the invasion of the Syrians. Hazael “was cutting Israel short.” He tolerated the worship of the...",
+      "parents": [{ "id": "recwbEMJCh71vCprI", "name": "Jehoahaz" }],
+      "partners": [],
+      "children": [{ "id": "recxkR6HLJD0xWE6R", "name": "Jeroboam" }],
+      "siblings": []
+    },
+    {
+      "id": "rec95raiD3sLuptbO",
+      "name": "Judas Iscariot",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": 31,
+      "maxYear": 33,
+      "summary": "Son of Simon ([John 6:71](/john#John.6.71); [13:2](/john#John.13.2), [26](/john#John.13.26)), surnamed Iscariot, i.e., a man of Kerioth ([Josh. 15:25](/josh#Josh.15.25)). His name is uniformly the last in the list of the apostles, as given in the synoptic...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recHC0HgcWgcXChGp",
+      "name": "Nehemiah",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -456,
+      "maxYear": -444,
+      "summary": "The son of Hachaliah ([Neh. 1:1](/neh#Neh.1.1)), and probably of the tribe of Judah. His family must have belonged to Jerusalem ([Neh. 2:3](/neh#Neh.2.3)). He was one of the “Jews of the dispersion,” and in his youth was appointed to the important office of...",
+      "parents": [{ "id": "recLFp5kdS7OOaM2W", "name": "Hachaliah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "receadlmvl02r1dSg", "name": "Hanani" }]
+    },
+    {
+      "id": "rec4EUmldD378UeiV",
+      "name": "Shaphan",
+      "gender": "Male",
+      "verseCount": 23,
+      "minYear": -641,
+      "maxYear": -587,
+      "summary": "A coney, a scribe or secretary of king Josiah ([2 Kings 22:3-7](/2kgs#2Kgs.22.3)). He consulted Huldah concerning the newly-discovered copy of the law which was delivered to him by Hilkiah the priest (8-14). His grandson Gedaliah was governor of Judea (25:22).",
+      "parents": [{ "id": "rec2KAEO7iwYNl8n5", "name": "Azaliah" }],
+      "partners": [],
+      "children": [
+        { "id": "reclqqQjQ1vEw7Rz1", "name": "Ahikam" },
+        { "id": "reco2XWNMI7ouEqmU", "name": "Gemariah" },
+        { "id": "recrc6fll7E1YtgIG", "name": "Elasah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recp3sTywycVRJFZt",
+      "name": "Amalek",
+      "gender": "Male",
+      "verseCount": 22,
+      "minYear": -1852,
+      "maxYear": -1039,
+      "summary": "Dweller in a valley, the son of Eliphaz and grandson of Esau ([Gen. 36:12](/gen#Gen.36.12); [1 Chr. 1:36](/1chr#1Chr.1.36)); the chief of an Idumean tribe ([Gen. 36:16](/gen#Gen.36.16)). His mother was a Horite, a tribe whose territory the descendants of Esau...",
+      "parents": [
+        { "id": "rec5NX8uW1K4csGEj", "name": "Eliphaz" },
+        { "id": "recxozyu7lEjszRf6", "name": "Timna" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "reciDbbigGBXYc63b", "name": "Gatam" },
+        { "id": "receOOCNOnHaHsINB", "name": "Kenaz" },
+        { "id": "reck78wSw5BXkLTC0", "name": "Korah" },
+        { "id": "rec0Ctdb2a8sMOozt", "name": "Omar" },
+        { "id": "recDAmjcERkBwkg8Q", "name": "Teman" },
+        { "id": "recaDgdGwgUR3ViVq", "name": "Zepho" }
+      ]
+    },
+    {
+      "id": "recKCifIYcTXovrF4",
+      "name": "Ezra",
+      "gender": "Male",
+      "verseCount": 22,
+      "minYear": -456,
+      "maxYear": -444,
+      "summary": "The “scribe” who led the second body of exiles that returned from Babylon to Jerusalem B.C. 459, and author of the book of Scripture which bears his name. He was the son, or perhaps grandson, of Seraiah ([2 Kings 25:18-21](/2kgs#2Kgs.25.18)), and a lineal...",
+      "parents": [{ "id": "recdAonAgqAfLGdz9", "name": "Seraiah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "recct2wfzlUslVipr", "name": "Josedech" }]
+    },
+    {
+      "id": "rec1jHj7xGKocQO5m",
+      "name": "Og",
+      "gender": "Male",
+      "verseCount": 22,
+      "minYear": -1452,
+      "maxYear": -444,
+      "summary": "Gigantic, the king of Bashan, who was defeated by Moses in a pitched battle at Edrei, and was slain along with his sons ([Deut. 1:4](/deut#Deut.1.4)), and whose kingdom was given to the tribes of Reuben and Gad and half the tribe of Manasseh ([Num....",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recqDQWQP9P7218TS",
+      "name": "Uriah",
+      "gender": "Male",
+      "verseCount": 22,
+      "minYear": -1054,
+      "maxYear": 26,
+      "summary": "A Hittite, the husband of Bathsheba, whom David first seduced, and then after Uriah’s death married. He was one of the band of David’s “mighty men.” The sad story of the curel wrongs inflicted upon him by David and of his mournful death are simply told in the...",
+      "parents": [],
+      "partners": [{ "id": "rec48avi3AS18d5V6", "name": "Bathsheba" }],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec894DFEhD0nzF6w",
+      "name": "Amnon",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -1052,
+      "maxYear": -1029,
+      "summary": "The eldest son of David, by Ahinoam of Jezreel ([1 Chr. 3:1](/1chr#1Chr.3.1); [2 Sam. 3:2](/2sam#2Sam.3.2)). Absalom caused him to be put to death for his great crime in the matter of Tamar ([2 Sam. 13:28](/2sam#2Sam.13.28), [29](/2sam#2Sam.13.29)).",
+      "parents": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "recPgXVBc0O4aqevN", "name": "Ahinoam" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recE0hKis0rQUSZsv", "name": "Japhia" },
+        { "id": "recjmUPCSbEXarzei", "name": "Jerimoth" },
+        { "id": "recLMJPw4B6G5tgZj", "name": "Eliada" },
+        { "id": "recgqGkjB3fwZwVF2", "name": "Eliphalet" },
+        { "id": "rec6sZKU3puN0lMBt", "name": "Elpalet" },
+        { "id": "rec7KAlibhuTuRmLZ", "name": "Elishama" },
+        { "id": "reciGkULiubW0Bzb5", "name": "Elishua" },
+        { "id": "rec0QYQffoyQAB6HI", "name": "Ibhar" }
+      ]
+    },
+    {
+      "id": "recklAsmU2Bd8lfCZ",
+      "name": "Baruch",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -606,
+      "maxYear": -587,
+      "summary": "The secretary of the prophet Jeremiah (32:12; 36:4). He was of the tribe of Judah (51:59). To him Jeremiah dictated his prophecies regarding the invasion of the Babylonians and the Captivity. These he read to the people from a window in the temple in the...",
+      "parents": [{ "id": "rec7Cfhlvp1bRWunV", "name": "Neriah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "rec1sGvoZThD9TSLb", "name": "Seraiah" }]
+    },
+    {
+      "id": "recdZn27T4U42O0LH",
+      "name": "Hazael",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -905,
+      "maxYear": -786,
+      "summary": "Whom God beholds, an officer of Ben-hadad II., king of Syria, who ultimately came to the throne, according to the word of the Lord to Elijah ([1 Kings 19:15](/1kgs#1Kgs.19.15)), after he had put the king to death ([2 Kings 8:15](/2kgs#2Kgs.8.15)). His...",
+      "parents": [],
+      "partners": [],
+      "children": [{ "id": "rec5IGTYdWQnHNbrX", "name": "Ben-hadad" }],
+      "siblings": []
+    },
+    {
+      "id": "reck3OffwMr5WIKJi",
+      "name": "Ishmael",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -587,
+      "maxYear": -587,
+      "summary": "The son of Nethaniah, “of the seed royal” ([Jer. 40:8](/jer#Jer.40.8), [15](/jer#Jer.40.15)). He plotted against Gedaliah, and treacherously put him and others to death. He carried off many captives, “and departed to go over to the Ammonites.”",
+      "parents": [{ "id": "recUaYP1sfourCAWn", "name": "Nethaniah" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recO6jj8WG1gFfhIR",
+      "name": "Jehoiachin",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "Succeeded his father Jehoiakin (B.C. 599) when only eight years of age, and reigned for one hundred days ([2 Chr. 36:9](/2chr#2Chr.36.9)). He is also called Jeconiah ([Jer. 24:1](/jer#Jer.24.1); [27:20](/jer#Jer.27.20), etc.), and Coniah (22:24; 37:1). He was...",
+      "parents": [
+        { "id": "recRVq3v1aG0UAtsg", "name": "Jehoiakim" },
+        { "id": "rec3rRfDMJzuNPKNk", "name": "Nehushta" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recLeCDZ3zDUeKqGW", "name": "Shealtiel" },
+        { "id": "recRrbOh66mhvkFCI", "name": "Shenazar" },
+        { "id": "recdhu8LJbRo4Hxty", "name": "Nedabiah" },
+        { "id": "recPQcbE05dGokDVI", "name": "Jecamiah" },
+        { "id": "rec6rA7yg3K9ipDg3", "name": "Hoshama" },
+        { "id": "recaI10eYw8BBEqFc", "name": "Pedaiah" },
+        { "id": "recRNkRmTCTCbcGVw", "name": "Zedekiah" },
+        { "id": "recOn4LytahkKuMcb", "name": "Malchiram" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recYyeczKVbq0DLzk",
+      "name": "Jehoiada",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -1054,
+      "maxYear": -1010,
+      "summary": "The father of Benaiah, who was one of David’s chief warriors ([2 Sam. 8:18](/2sam#2Sam.8.18); [20:23](/2sam#2Sam.20.23)).",
+      "parents": [],
+      "partners": [],
+      "children": [{ "id": "recYR95Wl2gTyPZHl", "name": "Benaiah" }],
+      "siblings": []
+    },
+    {
+      "id": "recOoGi8gNVJEpNqY",
+      "name": "Joshua",
+      "gender": "Male",
+      "verseCount": 21,
+      "minYear": -519,
+      "maxYear": -444,
+      "summary": "The son of Jozadak, and high priest of the Jews under Zerubbabel ([Neh. 7:7](/neh#Neh.7.7); [12:1](/neh#Neh.12.1), [7](/neh#Neh.12.7), [10](/neh#Neh.12.10), [26](/neh#Neh.12.26)); called Joshua ([Hag. 1:1](/hag#Hag.1.1), [12](/hag#Hag.1.12);...",
+      "parents": [{ "id": "recct2wfzlUslVipr", "name": "Josedech" }],
+      "partners": [],
+      "children": [{ "id": "recRaa8cYrasdXG99", "name": "Joiakim" }],
+      "siblings": []
+    },
+    {
+      "id": "recnheSkryxih4g9J",
+      "name": "Mary (Mother of Jesus)",
+      "gender": "Female",
+      "verseCount": 21,
+      "minYear": -4,
+      "maxYear": 33,
+      "summary": "The wife of Joseph, the mother of Jesus, called the “Virgin Mary,” though never so designated in Scripture ([Matt. 2:11](/matt#Matt.2.11); [Acts 1:14](/acts#Acts.1.14)). Little is known of her personal history. Her genealogy is given in [Luke...",
+      "parents": [{ "id": "recCXcEcDhygNzJY8", "name": "Heli" }],
+      "partners": [
+        { "id": "recz2xTRGz9XZD6dT", "name": "Joseph (Mary's Husband)" }
+      ],
+      "children": [
+        { "id": "recX3d5AI72h6qGF9", "name": "Jude" },
+        { "id": "recgkFqZovgbr3pAi", "name": "Jesus Christ" },
+        { "id": "rec8R7Os9hEDyuTkI", "name": "Simon" },
+        { "id": "rectKmSGswWg5Hx4b", "name": "Joses" },
+        { "id": "recRuqBdtrgeag4gT", "name": "James (Brother of Jesus)" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recEg9i0J2MgmkZr8",
+      "name": "Abijah",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The son of Rehoboam, whom he succeeded on the throne of Judah ([1 Chr. 3:10](/1chr#1Chr.3.10)). He is also called Abijam ([1 Kings 14:31](/1kgs#1Kgs.14.31); [15:1-8](/1kgs#1Kgs.15.1)). He began his three years’ reign ([2 Chr. 12:16](/2chr#2Chr.12.16);...",
+      "parents": [
+        { "id": "recqQthL4TAHb0KeC", "name": "Rehoboam" },
+        { "id": "recmGUzaFR2xi2Fjr", "name": "Maachah" }
+      ],
+      "partners": [],
+      "children": [{ "id": "recaraSBvlHIwaaOB", "name": "Asa" }],
+      "siblings": [
+        { "id": "recETOArOcU47Zbug", "name": "Attai" },
+        { "id": "rec6uRtuoTphwfzxH", "name": "Shelomith" },
+        { "id": "reciAzG2W23BNFFR4", "name": "Ziza" }
+      ]
+    },
+    {
+      "id": "recon2L7e7FUrd0zD",
+      "name": "Achish",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -1061,
+      "maxYear": -1010,
+      "summary": "The king with whom David sought refuge when he fled from Saul ([1 Sam. 21:10-15](/1sam#1Sam.21.10)). He is called Abimelech in the superscription of [Ps. 34](/ps#Ps.34). It was probably this same king to whom David a second time repaired at the head of a band...",
+      "parents": [{ "id": "recB7RDWg4quG2ERX", "name": "Maachah" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "reclqqQjQ1vEw7Rz1",
+      "name": "Ahikam",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -641,
+      "maxYear": -587,
+      "summary": "Brother of support = helper, one of the five whom Josiah sent to consult the prophetess Huldah in connection with the discovery of the book of the law ([2 Kings 22:12-14](/2kgs#2Kgs.22.12); [2 Chr. 34:20](/2chr#2Chr.34.20)). He was the son of Shaphan, the...",
+      "parents": [{ "id": "rec4EUmldD378UeiV", "name": "Shaphan" }],
+      "partners": [],
+      "children": [{ "id": "recvERj933nJGf61T", "name": "Gedaliah" }],
+      "siblings": [
+        { "id": "recrc6fll7E1YtgIG", "name": "Elasah" },
+        { "id": "reco2XWNMI7ouEqmU", "name": "Gemariah" }
+      ]
+    },
+    {
+      "id": "recW6B8hIdx04ROez",
+      "name": "Hilkiah",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -759,
+      "maxYear": -444,
+      "summary": "The high priest in the reign of Josiah ([1 Chr. 6:13](/1chr#1Chr.6.13); [Ezra 7:1](/ezra#Ezra.7.1)). To him and his deputy ([2 Kings 23:5](/2kgs#2Kgs.23.5)), along with the ordinary priests and the Levites who had charge of the gates, was entrusted the...",
+      "parents": [{ "id": "recSL6yYxSYOk3Rqu", "name": "Shallum" }],
+      "partners": [],
+      "children": [
+        { "id": "recMXu59HJUXdNeAR", "name": "Azariah" },
+        { "id": "recogGGM9Jae4sOEs", "name": "Gemariah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recOXtCZgcG7YobCm",
+      "name": "Ithamar",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -1699,
+      "maxYear": -456,
+      "summary": "Palm isle, the fourth and youngest son of Aaron ([1 Chr. 6:3](/1chr#1Chr.6.3)). He was consecrated to the priesthood along with his brothers ([Ex. 6:23](/exod#Exod.6.23)); and after the death of Nadab and Abihu, he and Eleazar alone discharged the functions...",
+      "parents": [
+        { "id": "recv0dAY2ULzJ687g", "name": "Aaron" },
+        { "id": "rec7jlnTi8vIXmZyO", "name": "Elisheba" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "rec2LyU5fsvL5DWDi", "name": "Abihu" },
+        { "id": "recyDlo13a3T5DDGh", "name": "Eleazar" },
+        { "id": "recCSN4kRre7qWV1P", "name": "Nadab" }
+      ]
+    },
+    {
+      "id": "recJRZ55dvZRRb0mg",
+      "name": "Jezebel",
+      "gender": "Female",
+      "verseCount": 20,
+      "minYear": -917,
+      "maxYear": 96,
+      "summary": "Chaste, the daughter of Ethbaal, the king of the Zidonians, and the wife of Ahab, the king of Israel ([1 Kings 16:31](/1kgs#1Kgs.16.31)). This was the “first time that a king of Israel had allied himself by marriage with a heathen princess; and the alliance...",
+      "parents": [{ "id": "recNp3ESHXpHt2cUh", "name": "Ethbaal" }],
+      "partners": [{ "id": "rec91wntVnuliHv7E", "name": "Ahab" }],
+      "children": [
+        { "id": "rec6bglEYL173T2KE", "name": "Joram" },
+        { "id": "rechGwqMPGYsNy5xT", "name": "Ahaziah" },
+        { "id": "recjyWBYEzNaB2uZC", "name": "Athaliah" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recRMsfahAI4RmTZe",
+      "name": "Jotham",
+      "gender": "Male",
+      "verseCount": 20,
+      "minYear": -1059,
+      "maxYear": 26,
+      "summary": "The son and successor of Uzziah on the throne of Judah. As during his last years Uzziah was excluded from public life on account of his leprosy, his son, then twenty-five years of age, administered for seven years the affairs of the kingdom in his father’s...",
+      "parents": [
+        { "id": "recZOriotFt9GIf6b", "name": "Uzziah" },
+        { "id": "recKNb3HobCNmQcfO", "name": "Jerushah" }
+      ],
+      "partners": [],
+      "children": [{ "id": "recQoq4AXnZxZhOFh", "name": "Ahaz" }],
+      "siblings": []
+    },
+    {
+      "id": "rec9C2DCAjPXuMVoL",
+      "name": "Naomi",
+      "gender": "Female",
+      "verseCount": 20,
+      "minYear": -1307,
+      "maxYear": -1306,
+      "summary": "Bitter; sad, a symbolical name which Naomi gave to herself because of her misfortunes ([Ruth 1:20](/ruth#Ruth.1.20)).",
+      "parents": [],
+      "partners": [{ "id": "recLyymGfYW0x6xK6", "name": "Elimelech" }],
+      "children": [
+        { "id": "recAnjspoNLxphIjV", "name": "Mahlon" },
+        { "id": "recWzeY5izSP83047", "name": "Chilion" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recYS0HXBlTsRDtlc",
+      "name": "Cyrus",
+      "gender": "Male",
+      "verseCount": 19,
+      "minYear": -711,
+      "maxYear": -518,
+      "summary": "(Heb. Ko’resh), the celebrated “King of Persia” (Elam) who was conqueror of Babylon, and issued the decree of liberation to the Jews ([Ezra 1:1](/ezra#Ezra.1.1), [2](/ezra#Ezra.1.2)). He was the son of Cambyses, the prince of Persia, and was born about B.C....",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recA6SoUZemkcNXbN",
+      "name": "Joash",
+      "gender": "Male",
+      "verseCount": 19,
+      "minYear": -1052,
+      "maxYear": -838,
+      "summary": "The son of King Ahaziah. While yet an infant, he was saved from the general massacre of the family by his aunt Jehosheba, and was apparently the only surviving descendant of Solomon ([2 Chr. 21:4](/2chr#2Chr.21.4), [17](/2chr#2Chr.21.17)). His uncle, the high...",
+      "parents": [
+        { "id": "rec83PZfB7PGjHMh0", "name": "Ahaziah" },
+        { "id": "recfjweXQEdOHLzsN", "name": "Zibiah" }
+      ],
+      "partners": [{ "id": "reculjWbbURE9iY8o", "name": "Jehoaddan" }],
+      "children": [{ "id": "receruzYNFLuIW0Kn", "name": "Amaziah" }],
+      "siblings": []
+    },
+    {
+      "id": "rec6bglEYL173T2KE",
+      "name": "Joram",
+      "gender": "Male",
+      "verseCount": 19,
+      "minYear": -895,
+      "maxYear": -883,
+      "summary": "The son of Ahab and Jezebel, and successor to his brother Ahaziah on the throne of Israel. He reigned twelve years, B.C. 896-884 ([2 Kings 1:17](/2kgs#2Kgs.1.17); [3:1](/2kgs#2Kgs.3.1)). His first work was to reduce to subjection the Moabites, who had...",
+      "parents": [
+        { "id": "rec91wntVnuliHv7E", "name": "Ahab" },
+        { "id": "recJRZ55dvZRRb0mg", "name": "Jezebel" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "rechGwqMPGYsNy5xT", "name": "Ahaziah" },
+        { "id": "recjyWBYEzNaB2uZC", "name": "Athaliah" },
+        { "id": "rec2m1a0sfHDWewky", "name": "Joash" }
+      ]
+    },
+    {
+      "id": "recGpetgbThAidJR4",
+      "name": "Ben-hadad",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -929,
+      "maxYear": -582,
+      "summary": "The king of Syria whom Asa, king of Judah, employed to invade Israel ([1 Kings 15:18](/1kgs#1Kgs.15.18)).",
+      "parents": [{ "id": "recIbeaxs8s1Vuy7t", "name": "Tabrimon" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recJJvhT6TbC84d4p",
+      "name": "Hadarezer",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -1039,
+      "maxYear": -983,
+      "summary": "Hadad is help; called also Hadarezer, Adod is his help, the king of Zobah. Hanun, the king of the Ammonites, hired among others the army of Hadadezer to assist him in his war against David. Joab, who was sent against this confederate host, found them in...",
+      "parents": [{ "id": "recsSfZEzJFbxZ8M3", "name": "Rehob" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recvV3hxT3VINGuwx",
+      "name": "Ishmael (Son of Hagar)",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -1910,
+      "maxYear": -1759,
+      "summary": "Abraham’s eldest son, by Hagar the concubine ([Gen. 16:15](/gen#Gen.16.15); [17:23](/gen#Gen.17.23)). He was born at Mamre, when Abraham was eighty-six years of age, eleven years after his arrival in Canaan (16:3; 21:5). At the age of thirteen he was...",
+      "parents": [
+        { "id": "reccdFYIq50NyxNej", "name": "Abraham" },
+        { "id": "recL1zd3NT68owBAG", "name": "Hagar" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "rec0H7E1EvEF1hJyF", "name": "Nebajoth" },
+        { "id": "recy6haWtOCY2voEu", "name": "Naphish" },
+        { "id": "recgAScrne6IJlIRY", "name": "Kedar" },
+        { "id": "reciTOiofEcluMAI4", "name": "Dumah" },
+        { "id": "recDv2v3mcDXIZBHE", "name": "Jetur" },
+        { "id": "reczuSIAf5WkR8rr2", "name": "Kedemah" },
+        { "id": "recbwSV1MGyOdVFN7", "name": "Hadar" },
+        { "id": "recTEgvUjPVObU3LE", "name": "Massa" },
+        { "id": "recHljmiNa6MyPKAU", "name": "Tema" },
+        { "id": "recErdHXLUXtgKBIj", "name": "Mishma" },
+        { "id": "recIEzV6TtXbcF6vd", "name": "Adbeel" },
+        { "id": "receS32JnSfTDEwQR", "name": "Bashemath" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rechkAyIwugqcLaaY",
+      "name": "James (Son of Zebedee)",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": 26,
+      "maxYear": 44,
+      "summary": "The son of Zebedee and Salome; an elder brother of John the apostle. He was one of the twelve. He was by trade a fisherman, in partnership with Peter ([Matt. 20:20](/matt#Matt.20.20); [27:56](/matt#Matt.27.56)). With John and Peter he was present at the...",
+      "parents": [
+        { "id": "rectvs8PWInJwhM9K", "name": "Zebedee" },
+        { "id": "rec3zlwh7X1ceI9kB", "name": "Mother of Zebedees children" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "recvAB7vkczUEFH8Z", "name": "John the Apostle" }]
+    },
+    {
+      "id": "recuAr93KELnhw1t2",
+      "name": "Meshach",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -602,
+      "maxYear": -579,
+      "summary": "One of the three Hebrew youths who were trained with Daniel in Babylon ([Dan. 1:11](/dan#Dan.1.11), [19](/dan#Dan.1.19)), and promoted to the rank of Magi. He and his companions were afterwards cast into the burning fiery furnace for refusing to worship the...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recsgTN9HO1wPR5qb",
+      "name": "Micaiah",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -896,
+      "maxYear": -896,
+      "summary": "Who is like Jehovah?, the son of Imlah, a faithful prophet of Samaria ([1 Kings 22:8-28](/1kgs#1Kgs.22.8)). Three years after the great battle with Ben-hadad (20:29-34), Ahab proposed to Jehoshaphat, king of Judah, that they should go up against Ramoth-Gilead...",
+      "parents": [{ "id": "rec18n8In1Q60c27A", "name": "Imla" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rec3u4oeV1Lyt2Xf1",
+      "name": "Nabal",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -1059,
+      "maxYear": -1047,
+      "summary": "Foolish, a descendant of Caleb who dwelt at Maon ([1 Sam. 25](/1sam#1Sam.25)), the modern Main, 7 miles south-east of Hebron. He was “very great, and he had 3,000 sheep and 1,000 goats...but the man was churlish and evil in his doings.” During his wanderings...",
+      "parents": [],
+      "partners": [{ "id": "reckcSleXhZyNw9hI", "name": "Abigail" }],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recZzpkHckkrMHT0h",
+      "name": "Naboth",
+      "gender": "Female",
+      "verseCount": 18,
+      "minYear": -898,
+      "maxYear": -883,
+      "summary": "Fruits, “the Jezreelite,” was the owner of a portion of ground on the eastern slope of the hill of Jezreel ([2 Kings 9:25](/2kgs#2Kgs.9.25), [26](/2kgs#2Kgs.9.26)). This small “plat of ground” seems to have been all he possessed. It was a vineyard, and lay...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recoBpFUDlYHqTsel",
+      "name": "Shadrach",
+      "gender": "Male",
+      "verseCount": 18,
+      "minYear": -602,
+      "maxYear": -579,
+      "summary": "Aku’s command, the Chaldean name given to Hananiah, one of the Hebrew youths whom Nebuchadnezzar carried captive to Babylon ([Dan. 1:6](/dan#Dan.1.6), [7](/dan#Dan.1.7); 3:12-30). He and his two companions refused to bow down before the image which...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recwPUzr2MyOjkyLd",
+      "name": "Ahithophel",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": -1054,
+      "maxYear": -1014,
+      "summary": "Brother of insipidity or impiety, a man greatly renowned for his sagacity among the Jews. At the time of Absalom’s revolt he deserted David ([Ps. 41:9](/ps#Ps.41.9); [55:12-14](/ps#Ps.55.12)) and espoused the cause of Absalom ([2 Sam....",
+      "parents": [],
+      "partners": [],
+      "children": [{ "id": "recwPgaHK1yBi82aw", "name": "Eliam" }],
+      "siblings": []
+    },
+    {
+      "id": "recan20YU20ml6vvc",
+      "name": "Machir",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": -1688,
+      "maxYear": -1442,
+      "summary": "Manasseh’s oldest son ([Josh. 17:1](/josh#Josh.17.1)), or probably his only son (see [1 Chr. 7:14](/1chr#1Chr.7.14), [15](/1chr#1Chr.7.15); comp. [Num. 26:29-33](/num#Num.26.29); [Josh. 13:31](/josh#Josh.13.31)). His descendants are referred to under the name...",
+      "parents": [
+        { "id": "rec1YbscOE9IyJ5ey", "name": "Manasseh (son of Joseph)" },
+        { "id": "recGv5D3Xauh1o8OI", "name": "Concubine the Aramitess" }
+      ],
+      "partners": [
+        { "id": "rec3aManWocvazGnI", "name": "Maachah (wife of Machir)" }
+      ],
+      "children": [
+        { "id": "recb8ydfs71YfctnG", "name": "Daughter of Machir" },
+        { "id": "reckyaLJi990Mbh3p", "name": "Hammoleketh" },
+        { "id": "reciJYZX3sDsX2DSA", "name": "Peresh" },
+        { "id": "recxCpuPqJTTZalKd", "name": "Gilead" },
+        { "id": "rece2iTehC8TbdnUW", "name": "Sheresh" }
+      ],
+      "siblings": [{ "id": "recqcSDTUWWY3vqak", "name": "Ashriel" }]
+    },
+    {
+      "id": "recY1VRV4iLUcCvU1",
+      "name": "Micah",
+      "gender": "Female",
+      "verseCount": 17,
+      "minYear": -1418,
+      "maxYear": -1405,
+      "summary": "A man of Mount Ephraim, whose history so far is introduced in [Judg. 17](/judg#Judg.17), apparently for the purpose of leading to an account of the settlement of the tribe of Dan in Northern Palestine, and for the purpose also of illustrating the lawlessness...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recbSbqQdmphYflev",
+      "name": "Ornan",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": -1016,
+      "maxYear": -1010,
+      "summary": "Agile; also called Ornan [1 Chr. 21:15](/1chr#1Chr.21.15), a Jebusite who dwelt in Jerusalem before it was taken by the Israelites. The destroying angel, sent to punish David for his vanity in taking a census of the people, was stayed in his work of...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recOCbR2kuXoxyvkq",
+      "name": "Shem",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": -2447,
+      "maxYear": 26,
+      "summary": "A name; renown, the first mentioned of the sons of Noah ([Gen. 5:32](/gen#Gen.5.32); [6:10](/gen#Gen.6.10)). He was probably the eldest of Noah’s sons. The words “brother of Japheth the elder” in [Gen. 10:21](/gen#Gen.10.21) are more correctly rendered “the...",
+      "parents": [{ "id": "recVMHzYdllgvTo09", "name": "Noah" }],
+      "partners": [],
+      "children": [
+        { "id": "recT8u51EoS9dm05Q", "name": "Aram (son of Shem)" },
+        { "id": "recDncefA67SnXVsu", "name": "Arphaxad" },
+        { "id": "recFF4kBvfcodp6aG", "name": "Lud" },
+        { "id": "recwvoWxx6OGXX1eK", "name": "Elam (son of Shem)" },
+        { "id": "recSlH57E2nlC5aif", "name": "Asshur" }
+      ],
+      "siblings": [
+        { "id": "recya4tTkl2NXT35H", "name": "Japheth" },
+        { "id": "recN6jpLG2OGhtemf", "name": "Ham" }
+      ]
+    },
+    {
+      "id": "recSo7V3yW4zpZBLM",
+      "name": "Silas",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": 51,
+      "maxYear": 60,
+      "summary": "Wood, a prominent member of the church at Jerusalem; also called Silvanus. He and Judas, surnamed Barsabas, were chosen by the church there to accompany Paul and Barnabas on their return to Antioch from the council of the apostles and elders ([Acts...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recCQlDLuGURuOOBb",
+      "name": "Sisera (army captain)",
+      "gender": "Male",
+      "verseCount": 17,
+      "minYear": -1304,
+      "maxYear": -1094,
+      "summary": "The captain of Jabin’s army ([Judg. 4:2](/judg#Judg.4.2)), which was routed and destroyed by the army of Barak on the plain of Esdraelon. After all was lost he fled to the settlement of Heber the Kenite in the plain of Zaanaim. Jael, Heber’s wife, received...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recYqSnSPlrNvnE1m",
+      "name": "Cain",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -4002,
+      "maxYear": 90,
+      "summary": "The first-born son of Adam and Eve ([Gen. 4](/gen#Gen.4)). He became a tiller of the ground, as his brother Abel followed the pursuits of pastoral life. He was “a sullen, self-willed, haughty, vindictive man; wanting the religious element in his character,...",
+      "parents": [
+        { "id": "recyYgUiSETdWFgEP", "name": "Adam" },
+        { "id": "recXhV7rg0zIf4OIB", "name": "Eve" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recCoSSvTtFmv69oV", "name": "Enoch (son of Cain)" }
+      ],
+      "siblings": [
+        { "id": "reccpdazfRa8RGKt6", "name": "Abel" },
+        { "id": "recdvASnxGfjfmvDM", "name": "Seth" }
+      ]
+    },
+    {
+      "id": "rec3Gzi3uBXKwA5IX",
+      "name": "Darius",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -521,
+      "maxYear": -514,
+      "summary": "",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recsyU2HqpyE9PeTo",
+      "name": "Jehoram",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The eldest son and successor of Jehoshaphat, king of Judah. He reigned eight years (B.C. 892-885) alone as king of Judah, having been previously for some years associated with his father ([2 Chr. 21:5](/2chr#2Chr.21.5), [20](/2chr#2Chr.21.20); [2 Kings...",
+      "parents": [{ "id": "recyNusCmwtrDBSab", "name": "Jehoshaphat" }],
+      "partners": [{ "id": "recjyWBYEzNaB2uZC", "name": "Athaliah" }],
+      "children": [
+        { "id": "rec83PZfB7PGjHMh0", "name": "Ahaziah" },
+        { "id": "receirdHjT36JrgKt", "name": "Jehoshabeath" }
+      ],
+      "siblings": [
+        { "id": "recGM8omzST49QfAW", "name": "Azariah" },
+        { "id": "recnZKcSQKs6KeS2b", "name": "Azariah" },
+        { "id": "reczy1Y7fPcD5BDQh", "name": "Jehiel" },
+        { "id": "recD8WDUZtmlX6anv", "name": "Michael" },
+        { "id": "rec0pylMTvkkfmwSw", "name": "Shephatiah" },
+        { "id": "recg7o6VW80KwLJz7", "name": "Zechariah" }
+      ]
+    },
+    {
+      "id": "recxxH0xyhQyXuyh2",
+      "name": "Jethro",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -1530,
+      "maxYear": -1489,
+      "summary": "“The priest of Midian,” Moses’ father-in-law ([Ex. 2:18](/exod#Exod.2.18))=Raguel ([Num. 10:29](/num#Num.10.29)). If he be identified with Jethro (q.v.), then this may be regarded as his proper name, and Jether or Jethro (i.e., “excellency”) as his official...",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "recyhyjo4hcihTPjZ", "name": "Eliasaph" },
+        { "id": "recsI3r5rXZZGdGal", "name": "Zipporah" },
+        { "id": "recXh4jHJ12FBDKJj", "name": "Hobab" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recjqxIrJX2UB8DdR",
+      "name": "Michal",
+      "gender": "Female",
+      "verseCount": 16,
+      "minYear": -1086,
+      "maxYear": -1041,
+      "summary": "Rivulet, or who as God?, the younger of Saul’s two daughters by his wife Ahinoam ([1 Sam. 14:49](/1sam#1Sam.14.49), [50](/1sam#1Sam.14.50)). “Attracted by the graces of his person and the gallantry of his conduct, she fell in love with David and became his...",
+      "parents": [
+        { "id": "recjMT68aIzFLh6cQ", "name": "Saul" },
+        { "id": "recL7IVebXOWxVHir", "name": "Ahinoam" }
+      ],
+      "partners": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "rec2AyE0G07aHlpHg", "name": "Phaltiel" }
+      ],
+      "children": [],
+      "siblings": [
+        { "id": "recWgOKa1tH3WAtfR", "name": "Ish-bosheth" },
+        { "id": "rec3SwVidUvKEF2Zy", "name": "Abinadab" },
+        { "id": "recFPPmYLHmfePYj9", "name": "Jonathan" },
+        { "id": "recOssJSPIRIqtEk2", "name": "Malchi-shua" },
+        { "id": "recHM6hYE0iNCs2jz", "name": "Merab" }
+      ]
+    },
+    {
+      "id": "recUaYP1sfourCAWn",
+      "name": "Nethaniah",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -587,
+      "maxYear": -587,
+      "summary": "[2 Kings 25:23](/2kgs#2Kgs.25.23), [25](/2kgs#2Kgs.25.25).",
+      "parents": [{ "id": "recZJL3IM9SSUWwsM", "name": "Elishama" }],
+      "partners": [],
+      "children": [{ "id": "reck3OffwMr5WIKJi", "name": "Ishmael" }],
+      "siblings": []
+    },
+    {
+      "id": "recNsU6uPfTysNEKM",
+      "name": "Philip the Evangelist",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": 33,
+      "maxYear": 60,
+      "summary": "One of the “seven” ([Acts 6:5](/acts#Acts.6.5)), called also “the evangelist” (21:8, 9). He was one of those who were “scattered abroad” by the persecution that arose on the death of Stephen. He went first to Samaria, where he laboured as an evangelist with...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recPDRskzPNTboSMu",
+      "name": "Phinehas (Levite)",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -1699,
+      "maxYear": -456,
+      "summary": "Son of Eleazar, the high priest ([Ex. 6:25](/exod#Exod.6.25)). While yet a youth he distinguished himself at Shittim by his zeal against the immorality into which the Moabites had tempted the people ([Num. 25:1-9](/num#Num.25.1)), and thus “stayed the plague”...",
+      "parents": [
+        { "id": "recyDlo13a3T5DDGh", "name": "Eleazar" },
+        { "id": "recbVQjfMWHfGekWE", "name": "Daughter of Putiel" }
+      ],
+      "partners": [],
+      "children": [{ "id": "rec7RO38bCfPYvTOb", "name": "Abishua" }],
+      "siblings": []
+    },
+    {
+      "id": "rec3lckuDNdMQOXXU",
+      "name": "Rabshakeh",
+      "gender": "Male",
+      "verseCount": 16,
+      "minYear": -709,
+      "maxYear": -709,
+      "summary": "Chief of the princes, the name given to the chief cup-bearer or the vizier of the Assyrian court; one of Sennacherib’s messengers to Hezekiah. See the speech he delivered, in the Hebrew language, in the hearing of all the people, as he stood near the wall on...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "rectyCDQXPV0r8tal",
+      "name": "Amon",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -1052,
+      "maxYear": 26,
+      "summary": "The son of Manasseh, and fourteenth king of Judah. He restored idolatry, and set up the images which his father had cast down. Zephaniah (1:4; 3:4, 11) refers to the moral depravity prevailing in this king’s reign. He was assassinated ([2 Kings...",
+      "parents": [
+        { "id": "rec5LjGfCEP8klGHt", "name": "Manasseh (son of Hezekiah)" },
+        { "id": "recfiTEIha0iiq7to", "name": "Meshullemeth" }
+      ],
+      "partners": [{ "id": "recuQ1FSZvCUCpQNS", "name": "Jedidah" }],
+      "children": [{ "id": "recNOn1RcB3sCzCnh", "name": "Josiah" }],
+      "siblings": []
+    },
+    {
+      "id": "recjyWBYEzNaB2uZC",
+      "name": "Athaliah",
+      "gender": "Female",
+      "verseCount": 15,
+      "minYear": -884,
+      "maxYear": -855,
+      "summary": "The daughter of Ahab and Jezebel, and the wife of Jehoram, king of Judah ([2 Kings 8:18](/2kgs#2Kgs.8.18)), who “walked in the ways of the house of Ahab” ([2 Chr. 21:6](/2chr#2Chr.21.6)), called “daughter” of Omri ([2 Kings 8:26](/2kgs#2Kgs.8.26)). On the...",
+      "parents": [
+        { "id": "rec91wntVnuliHv7E", "name": "Ahab" },
+        { "id": "recJRZ55dvZRRb0mg", "name": "Jezebel" }
+      ],
+      "partners": [{ "id": "recsyU2HqpyE9PeTo", "name": "Jehoram" }],
+      "children": [
+        { "id": "rec83PZfB7PGjHMh0", "name": "Ahaziah" },
+        { "id": "receirdHjT36JrgKt", "name": "Jehoshabeath" }
+      ],
+      "siblings": [
+        { "id": "rechGwqMPGYsNy5xT", "name": "Ahaziah" },
+        { "id": "rec6bglEYL173T2KE", "name": "Joram" },
+        { "id": "rec2m1a0sfHDWewky", "name": "Joash" }
+      ]
+    },
+    {
+      "id": "recRuqBdtrgeag4gT",
+      "name": "James (Brother of Jesus)",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": 31,
+      "maxYear": 66,
+      "summary": "The son of Alphaeus, or Cleopas, “the brother” or near kinsman or cousin of our Lord ([Gal. 1:18](/gal#Gal.1.18), [19](/gal#Gal.1.19)), called James “the Less,” or “the Little,” probably because he was of low stature. He is mentioned along with the other...",
+      "parents": [
+        { "id": "recz2xTRGz9XZD6dT", "name": "Joseph (Mary's Husband)" },
+        { "id": "recnheSkryxih4g9J", "name": "Mary (Mother of Jesus)" }
+      ],
+      "partners": [],
+      "children": [],
+      "siblings": [
+        { "id": "recgkFqZovgbr3pAi", "name": "Jesus Christ" },
+        { "id": "rectKmSGswWg5Hx4b", "name": "Joses" },
+        { "id": "recX3d5AI72h6qGF9", "name": "Jude" },
+        { "id": "rec8R7Os9hEDyuTkI", "name": "Simon" }
+      ]
+    },
+    {
+      "id": "recsZrzcKXJ8R2JCb",
+      "name": "Jephunneh",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -1720,
+      "maxYear": -1442,
+      "summary": "The father of Caleb, who was Joshua’s companion in exploring Canaan ([Num. 13:6](/num#Num.13.6)), a Kenezite ([Josh. 14:14](/josh#Josh.14.14)).",
+      "parents": [],
+      "partners": [],
+      "children": [
+        { "id": "recBwUFLiv93rfJsB", "name": "Kenaz" },
+        { "id": "recVua5TkKSl3y6Ol", "name": "Caleb" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "rec1vBUADP3X40CYR",
+      "name": "Johanan",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -587,
+      "maxYear": -587,
+      "summary": "Son of Careah, one of the Jewish chiefs who rallied round Gedaliah, whom Nebuchadnezzar had made governor in Jerusalem ([2 Kings 25:23](/2kgs#2Kgs.25.23); [Jer. 40:8](/jer#Jer.40.8)). He warned Gedaliah of the plans of Ishmael against him, a warning which was...",
+      "parents": [{ "id": "rec2MkBiO7hDR5gOB", "name": "Kareah" }],
+      "partners": [],
+      "children": [],
+      "siblings": [{ "id": "recyoJTtPJ09QRF38", "name": "Jonathan" }]
+    },
+    {
+      "id": "recz2xTRGz9XZD6dT",
+      "name": "Joseph (Mary's Husband)",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -4,
+      "maxYear": 32,
+      "summary": "The foster-father of our Lord ([Matt. 1:16](/matt#Matt.1.16); [Luke 3:23](/luke#Luke.3.23)). He lived at Nazareth in Galilee ([Luke 2:4](/luke#Luke.2.4)). He is called a “just man.” He was by trade a carpenter ([Matt. 13:55](/matt#Matt.13.55)). He is last...",
+      "parents": [{ "id": "reco9bEDv9NKzhzvv", "name": "Jacob" }],
+      "partners": [
+        { "id": "recnheSkryxih4g9J", "name": "Mary (Mother of Jesus)" }
+      ],
+      "children": [
+        { "id": "recX3d5AI72h6qGF9", "name": "Jude" },
+        { "id": "recgkFqZovgbr3pAi", "name": "Jesus Christ" },
+        { "id": "rec8R7Os9hEDyuTkI", "name": "Simon" },
+        { "id": "rectKmSGswWg5Hx4b", "name": "Joses" },
+        { "id": "recRuqBdtrgeag4gT", "name": "James (Brother of Jesus)" }
+      ],
+      "siblings": []
+    },
+    {
+      "id": "recaLosNnjuT2am7x",
+      "name": "Nebuzar-adan",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -588,
+      "maxYear": -587,
+      "summary": "“the captain of the guard,” in rank next to the king, who appears prominent in directing affairs at the capture of Jerusalem ([2 Kings 25:8-20](/2kgs#2Kgs.25.8); [Jer. 39:11](/jer#Jer.39.11); [40:2-5](/jer#Jer.40.2)). He showed kindness toward Jeremiah, as...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recwqt4vhH8t9M6lf",
+      "name": "Pharaoh",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -597,
+      "maxYear": -586,
+      "summary": "",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recMUZkUfOwBiZ3jk",
+      "name": "Pharez",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -1751,
+      "maxYear": 26,
+      "summary": "'=Pharez, (q.v.), breach, the son of Judah ([Neh. 11:4](/neh#Neh.11.4)). “The chief of all the captains of the host for the first month” in the reign of David was taken from his family ([1 Chr. 27:3](/1chr#1Chr.27.3)). Four hundred and sixty-eight of his...",
+      "parents": [
+        { "id": "rec0rm6yYA4YUQrkh", "name": "Judah (patriarch)" },
+        { "id": "recWebxxpYTeBY93z", "name": "Tamar" }
+      ],
+      "partners": [],
+      "children": [
+        { "id": "recAgyv9RNNafnPAg", "name": "Hezron" },
+        { "id": "recFRjOIqBTuq6vJc", "name": "Hamul" }
+      ],
+      "siblings": [{ "id": "recFivkpgt7rlJWwz", "name": "Zerah" }]
+    },
+    {
+      "id": "recg3914bVvyjBOfN",
+      "name": "Philip the Apostle",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": 5,
+      "maxYear": 33,
+      "summary": "One of the twelve apostles; a native of Bethsaida, “the city of Andrew and Peter” ([John 1:44](/john#John.1.44)). He readily responded to the call of Jesus when first addressed to him (43), and forthwith brought Nathanael also to Jesus (45, 46). He seems to...",
+      "parents": [],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recfDNqHzhyepDV2z",
+      "name": "Shechem",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -1738,
+      "maxYear": 33,
+      "summary": "The son of Hamor the Hivite ([Gen. 33:19](/gen#Gen.33.19); [34](/gen#Gen.34)).",
+      "parents": [{ "id": "rec695igxX8mX64XC", "name": "Hamor" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "recVSSxnkwRcwBSAD",
+      "name": "Shimei",
+      "gender": "Male",
+      "verseCount": 15,
+      "minYear": -1022,
+      "maxYear": -1010,
+      "summary": "A Benjamite of the house of Saul, who stoned and cursed David when he reached Bahurim in his flight from Jerusalem on the occasion of the rebellion of Absalom ([2 Sam. 16:5-13](/2sam#2Sam.16.5)). After the defeat of Absalom he “came cringing to the king,...",
+      "parents": [{ "id": "recFwUNeLQfVZZmCd", "name": "Gera" }],
+      "partners": [],
+      "children": [],
+      "siblings": []
+    },
+    {
+      "id": "reckcSleXhZyNw9hI",
+      "name": "Abigail",
+      "gender": "Female",
+      "verseCount": 14,
+      "minYear": -1059,
+      "maxYear": -1047,
+      "summary": "The wife of the churlish Nabal, who dwelt in the district of Carmel ([1 Sam. 25:3](/1sam#1Sam.25.3)). She showed great prudence and delicate management at a critical period of her husband’s life. She was “a woman of good understanding, and of a beautiful...",
+      "parents": [],
+      "partners": [
+        { "id": "rec1ZMFtfbEvoGC73", "name": "David" },
+        { "id": "rec3u4oeV1Lyt2Xf1", "name": "Nabal" }
+      ],
+      "children": [{ "id": "recyu5kO1cOOs8qIx", "name": "Daniel" }],
+      "siblings": []
+    },
+    {
+      "id": "recA0rj3f1qQ4llUP",
+      "name": "Asahel",
+      "gender": "Male",
+      "verseCount": 14,
+      "minYear": -1751,
+      "maxYear": -1014,
+      "summary": "Made by God, the youngest son of Zeruiah, David’s sister. He was celebrated for his swiftness of foot. When fighting against Ish-bosheth at Gibeon, in the army of his brother Joab, he was put to death by Abner, whom he pursued from the field of battle ([2...",
+      "parents": [{ "id": "recjLXb7c8RjZDfMS", "name": "Zeruiah" }],
+      "partners": [],
+      "children": [{ "id": "recp6oYScbo24MJxx", "name": "Zebadiah" }],
+      "siblings": [
+        { "id": "recP6fsKEckt8QTDh", "name": "Abishai" },
+        { "id": "reci5XsSfPw9RZWBA", "name": "Joab" }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "recOIPcFaPCjMpQ6w",
+      "eventId": 1,
+      "title": "Creation of all things",
+      "jonesYear": "-4003",
+      "duration": "7D",
+      "verseSort": "01001001",
+      "participantIds": [
+        "reccZB8SVU5bEMcgo",
+        "recgkFqZovgbr3pAi",
+        "reco82mzy0XTzaOgv"
+      ]
+    },
+    {
+      "id": "recTU3ZxG7zQ61N9d",
+      "eventId": 2,
+      "title": "Creation of Adam and Eve",
+      "jonesYear": "-4003",
+      "duration": "1D",
+      "verseSort": "01002004",
+      "participantIds": [
+        "recyYgUiSETdWFgEP",
+        "recXhV7rg0zIf4OIB",
+        "reccZB8SVU5bEMcgo"
+      ]
+    },
+    {
+      "id": "recj3SioaPwrDtpGT",
+      "eventId": 3,
+      "title": "The Fall",
+      "jonesYear": "-4003",
+      "duration": "1D",
+      "verseSort": "01003001",
+      "participantIds": [
+        "recyYgUiSETdWFgEP",
+        "recXhV7rg0zIf4OIB",
+        "reccZB8SVU5bEMcgo"
+      ]
+    },
+    {
+      "id": "recSFDBpbT8HGEtyd",
+      "eventId": 4,
+      "title": "Lifetime of Adam",
+      "jonesYear": "-4003",
+      "duration": "930Y",
+      "verseSort": "01005003",
+      "participantIds": ["recyYgUiSETdWFgEP"]
+    },
+    {
+      "id": "recrEQsBlZOgXbLiB",
+      "eventId": 5,
+      "title": "Cain kills Abel",
+      "jonesYear": "-3874",
+      "duration": "1D",
+      "verseSort": "01004001",
+      "participantIds": ["recYqSnSPlrNvnE1m", "reccpdazfRa8RGKt6"]
+    },
+    {
+      "id": "recl4Bcpg9yzJsEqI",
+      "eventId": 6,
+      "title": "God curses Cain",
+      "jonesYear": "-3874",
+      "duration": "1D",
+      "verseSort": "01004011",
+      "participantIds": ["recYqSnSPlrNvnE1m", "reccZB8SVU5bEMcgo"]
+    },
+    {
+      "id": "recp7P8QOAzrtw9Ly",
+      "eventId": 7,
+      "title": "Birth of Seth",
+      "jonesYear": "-3873",
+      "duration": "1D",
+      "verseSort": "01004025",
+      "participantIds": [
+        "recdvASnxGfjfmvDM",
+        "recyYgUiSETdWFgEP",
+        "recXhV7rg0zIf4OIB"
+      ]
+    },
+    {
+      "id": "rec96xYWb8KLaUZpF",
+      "eventId": 8,
+      "title": "Lifetime of Seth",
+      "jonesYear": "-3873",
+      "duration": "912Y",
+      "verseSort": "01005006",
+      "participantIds": ["recdvASnxGfjfmvDM"]
+    },
+    {
+      "id": "rec0irQ4RDrOjQKWD",
+      "eventId": 9,
+      "title": "Birth of Enos",
+      "jonesYear": "-3768",
+      "duration": "1D",
+      "verseSort": "01004026",
+      "participantIds": ["reco5AjdpK6pP1m0n", "recdvASnxGfjfmvDM"]
+    },
+    {
+      "id": "recAeYv2iAFNW3dOZ",
+      "eventId": 10,
+      "title": "Lifetime of Enos",
+      "jonesYear": "-3768",
+      "duration": "905Y",
+      "verseSort": "01005009",
+      "participantIds": ["reco5AjdpK6pP1m0n"]
+    },
+    {
+      "id": "recM0WSoo4n0iYARu",
+      "eventId": 11,
+      "title": "Birth of Cainan",
+      "jonesYear": "-3678",
+      "duration": "1D",
+      "verseSort": "01005009",
+      "participantIds": ["recyuyvniLPCMOZyl", "reco5AjdpK6pP1m0n"]
+    },
+    {
+      "id": "recJEeDtyPx5U35PG",
+      "eventId": 12,
+      "title": "Lifetime of Cainan",
+      "jonesYear": "-3678",
+      "duration": "910Y",
+      "verseSort": "01005012",
+      "participantIds": ["recyuyvniLPCMOZyl"]
+    },
+    {
+      "id": "recbhJTgfqzA2wi9g",
+      "eventId": 13,
+      "title": "Birth of Mahlaleel",
+      "jonesYear": "-3608",
+      "duration": "1D",
+      "verseSort": "01005012",
+      "participantIds": ["recGo4Uek8ZB1jrJQ", "recyuyvniLPCMOZyl"]
+    },
+    {
+      "id": "recP4eETeAB1w2UDk",
+      "eventId": 14,
+      "title": "Lifetime of Mahlaleel",
+      "jonesYear": "-3608",
+      "duration": "895Y",
+      "verseSort": "01005015",
+      "participantIds": ["recGo4Uek8ZB1jrJQ"]
+    },
+    {
+      "id": "rec1gA68LB2NDsnCR",
+      "eventId": 15,
+      "title": "Birth of Jared",
+      "jonesYear": "-3543",
+      "duration": "1D",
+      "verseSort": "01005015",
+      "participantIds": ["rechDI5vmWFtiVmYq", "recGo4Uek8ZB1jrJQ"]
+    },
+    {
+      "id": "reckfJ2MFfKg7AD3h",
+      "eventId": 16,
+      "title": "Lifetime of Jared",
+      "jonesYear": "-3543",
+      "duration": "962Y",
+      "verseSort": "01005018",
+      "participantIds": ["rechDI5vmWFtiVmYq"]
+    },
+    {
+      "id": "rec0pSsVe8fi0jw9A",
+      "eventId": 17,
+      "title": "Birth of Enoch",
+      "jonesYear": "-3381",
+      "duration": "1D",
+      "verseSort": "01005018",
+      "participantIds": ["recj26MAojx8FuOsa", "rechDI5vmWFtiVmYq"]
+    },
+    {
+      "id": "recZy5b1c8nMODrQo",
+      "eventId": 18,
+      "title": "Lifetime of Enoch",
+      "jonesYear": "-3381",
+      "duration": "365Y",
+      "verseSort": "01005021",
+      "participantIds": ["recj26MAojx8FuOsa"]
+    },
+    {
+      "id": "recECi7gnsZNbykIS",
+      "eventId": 19,
+      "title": "Birth of Methuselah",
+      "jonesYear": "-3316",
+      "duration": "1D",
+      "verseSort": "01005021",
+      "participantIds": ["recLggPghs0fnCfHB", "recj26MAojx8FuOsa"]
+    },
+    {
+      "id": "rec7F43tR0YS2M8xS",
+      "eventId": 20,
+      "title": "Lifetime of Methuselah",
+      "jonesYear": "-3316",
+      "duration": "969Y",
+      "verseSort": "01005025",
+      "participantIds": ["recLggPghs0fnCfHB"]
+    },
+    {
+      "id": "recYz6KtAthSLpDsE",
+      "eventId": 21,
+      "title": "Birth of Lamech",
+      "jonesYear": "-3129",
+      "duration": "1D",
+      "verseSort": "01005025",
+      "participantIds": ["recmpe4tTxcQ9YpS5", "recLggPghs0fnCfHB"]
+    },
+    {
+      "id": "rec3QYioaVB7t2ghK",
+      "eventId": 22,
+      "title": "Lifetime of Lamech",
+      "jonesYear": "-3129",
+      "duration": "777Y",
+      "verseSort": "01005028",
+      "participantIds": ["recmpe4tTxcQ9YpS5"]
+    },
+    {
+      "id": "rec4kRWTXS86nus0I",
+      "eventId": 23,
+      "title": "Death of Adam",
+      "jonesYear": "-3073",
+      "duration": "1D",
+      "verseSort": "01005005",
+      "participantIds": ["recyYgUiSETdWFgEP"]
+    },
+    {
+      "id": "recg9ZkB8FoyQTH8v",
+      "eventId": 24,
+      "title": "Enoch taken up",
+      "jonesYear": "-3016",
+      "duration": "1D",
+      "verseSort": "01005024",
+      "participantIds": ["recj26MAojx8FuOsa"]
+    },
+    {
+      "id": "recN7DBKYBEZRDgO7",
+      "eventId": 25,
+      "title": "Death of Seth",
+      "jonesYear": "-2961",
+      "duration": "1D",
+      "verseSort": "01005008",
+      "participantIds": ["recdvASnxGfjfmvDM"]
+    },
+    {
+      "id": "recLhxi3tDTOD3wzR",
+      "eventId": 26,
+      "title": "Birth of Noah",
+      "jonesYear": "-2947",
+      "duration": "1D",
+      "verseSort": "01005028",
+      "participantIds": ["recVMHzYdllgvTo09", "recmpe4tTxcQ9YpS5"]
+    },
+    {
+      "id": "recTdAS4YoPxLBszy",
+      "eventId": 27,
+      "title": "Lifetime of Noah",
+      "jonesYear": "-2947",
+      "duration": "950Y",
+      "verseSort": "01005032",
+      "participantIds": ["recVMHzYdllgvTo09"]
+    },
+    {
+      "id": "reciFgNLimxSBMqKH",
+      "eventId": 28,
+      "title": "Death of Enos",
+      "jonesYear": "-2863",
+      "duration": "1D",
+      "verseSort": "01005011",
+      "participantIds": ["reco5AjdpK6pP1m0n"]
+    },
+    {
+      "id": "recC3DfLQVkOYAv8e",
+      "eventId": 29,
+      "title": "Death of Cainan",
+      "jonesYear": "-2768",
+      "duration": "1D",
+      "verseSort": "01005014",
+      "participantIds": ["recyuyvniLPCMOZyl"]
+    },
+    {
+      "id": "recicDx68rL317hoE",
+      "eventId": 30,
+      "title": "Death of Mahlaleel",
+      "jonesYear": "-2713",
+      "duration": "1D",
+      "verseSort": "01005017",
+      "participantIds": ["recGo4Uek8ZB1jrJQ"]
+    },
+    {
+      "id": "recQUPYt83xclFDlk",
+      "eventId": 31,
+      "title": "Death of Jared",
+      "jonesYear": "-2581",
+      "duration": "1D",
+      "verseSort": "01005020",
+      "participantIds": ["rechDI5vmWFtiVmYq"]
+    },
+    {
+      "id": "rec1n3lFKpydGhoQL",
+      "eventId": 32,
+      "title": "God decides to destroy every living thing",
+      "jonesYear": "-2467",
+      "duration": "1D",
+      "verseSort": "01006007",
+      "participantIds": ["reccZB8SVU5bEMcgo"]
+    },
+    {
+      "id": "recpUCaR0HNgYjco5",
+      "eventId": 33,
+      "title": "Birth of Shem",
+      "jonesYear": "-2445",
+      "duration": "1D",
+      "verseSort": "01005032",
+      "participantIds": ["recOCbR2kuXoxyvkq", "recVMHzYdllgvTo09"]
+    },
+    {
+      "id": "recxg4gEuXG5R6PUZ",
+      "eventId": 34,
+      "title": "Lifetime of Shem",
+      "jonesYear": "-2445",
+      "duration": "600Y",
+      "verseSort": "01011010",
+      "participantIds": ["recOCbR2kuXoxyvkq"]
+    },
+    {
+      "id": "recZcXNIkXx2zXaW3",
+      "eventId": 35,
+      "title": "God instructs Noah to build the ark",
+      "jonesYear": "-2399",
+      "duration": "1D",
+      "verseSort": "01006009",
+      "participantIds": ["recVMHzYdllgvTo09", "reccZB8SVU5bEMcgo"]
+    },
+    {
+      "id": "recc0kcj2zjtrfU8n",
+      "eventId": 36,
+      "title": "Death of Lamech",
+      "jonesYear": "-2352",
+      "duration": "1D",
+      "verseSort": "01005031",
+      "participantIds": ["recmpe4tTxcQ9YpS5"]
+    },
+    {
+      "id": "recvF4VYGrRno2tu5",
+      "eventId": 37,
+      "title": "Death of Methuselah",
+      "jonesYear": "-2347",
+      "duration": "1D",
+      "verseSort": "01005027",
+      "participantIds": ["recLggPghs0fnCfHB"]
+    },
+    {
+      "id": "recmLyx1yqtuANkqd",
+      "eventId": 38,
+      "title": "The Great Flood begins",
+      "jonesYear": "-2347",
+      "duration": "40D",
+      "verseSort": "01007006",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H"
+      ]
+    },
+    {
+      "id": "recwQJTWTmTkUMHHp",
+      "eventId": 39,
+      "title": "The Great Flood",
+      "jonesYear": "-2347",
+      "duration": "1Y",
+      "verseSort": "01007006",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H"
+      ]
+    },
+    {
+      "id": "recMNRtVxdTnlGYoJ",
+      "eventId": 40,
+      "title": "Water covers the earth",
+      "jonesYear": "-2347",
+      "duration": "150D",
+      "verseSort": "01007018",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H"
+      ]
+    },
+    {
+      "id": "rec1P4d8N4XdXzH2l",
+      "eventId": 41,
+      "title": "The flood subsides",
+      "jonesYear": "-2346",
+      "duration": "220D",
+      "verseSort": "01008001",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H"
+      ]
+    },
+    {
+      "id": "recnAzV0utz4k20eC",
+      "eventId": 42,
+      "title": "Leaving the Ark",
+      "jonesYear": "-2346",
+      "duration": "1D",
+      "verseSort": "01008015",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H"
+      ]
+    },
+    {
+      "id": "recUsWq7FcQB7vaMa",
+      "eventId": 43,
+      "title": "God makes a covenant with Noah",
+      "jonesYear": "-2346",
+      "duration": "1D",
+      "verseSort": "01008020",
+      "participantIds": ["reccZB8SVU5bEMcgo", "recVMHzYdllgvTo09"]
+    },
+    {
+      "id": "recgz06wNQlsq6kOc",
+      "eventId": 44,
+      "title": "Noah gets drunk and Canaan is cursed",
+      "jonesYear": "-2345",
+      "duration": "1D",
+      "verseSort": "01009020",
+      "participantIds": [
+        "recVMHzYdllgvTo09",
+        "recOCbR2kuXoxyvkq",
+        "recN6jpLG2OGhtemf",
+        "recya4tTkl2NXT35H",
+        "recGc4mBQC3rOkQ8m"
+      ]
+    },
+    {
+      "id": "rec7uQ8Nhf6h5zdfj",
+      "eventId": 45,
+      "title": "Birth of Arphaxad",
+      "jonesYear": "-2345",
+      "duration": "1D",
+      "verseSort": "01011010",
+      "participantIds": ["recDncefA67SnXVsu", "recOCbR2kuXoxyvkq"]
+    },
+    {
+      "id": "recQDMfXnyQKhXj01",
+      "eventId": 46,
+      "title": "Lifetime of Arphaxad",
+      "jonesYear": "-2345",
+      "duration": "438Y",
+      "verseSort": "01011012",
+      "participantIds": ["recDncefA67SnXVsu"]
+    },
+    {
+      "id": "recN97j5QCkdCwVOC",
+      "eventId": 47,
+      "title": "Birth of Salah",
+      "jonesYear": "-2310",
+      "duration": "1D",
+      "verseSort": "01011012",
+      "participantIds": ["recMoCCDPVw5IzYq8", "recDncefA67SnXVsu"]
+    },
+    {
+      "id": "rectmsC3P5l7oRNpD",
+      "eventId": 48,
+      "title": "Lifetime of Salah",
+      "jonesYear": "-2310",
+      "duration": "433Y",
+      "verseSort": "01011014",
+      "participantIds": ["recMoCCDPVw5IzYq8"]
+    },
+    {
+      "id": "rec1JFgGFGfK07blt",
+      "eventId": 49,
+      "title": "Birth of Eber",
+      "jonesYear": "-2280",
+      "duration": "1D",
+      "verseSort": "01011014",
+      "participantIds": ["recRO35quNb37mHVy", "recMoCCDPVw5IzYq8"]
+    },
+    {
+      "id": "rec3cw1D7e1QItoGc",
+      "eventId": 50,
+      "title": "Lifetime of Eber",
+      "jonesYear": "-2280",
+      "duration": "464Y",
+      "verseSort": "01011016",
+      "participantIds": ["recRO35quNb37mHVy"]
+    },
+    {
+      "id": "recsQpAQgJcwaSk9l",
+      "eventId": 51,
+      "title": "Birth of Peleg",
+      "jonesYear": "-2246",
+      "duration": "1D",
+      "verseSort": "01011016",
+      "participantIds": ["recIkDyjqErbTqdt0", "recRO35quNb37mHVy"]
+    },
+    {
+      "id": "recFXC4GpemMuhURF",
+      "eventId": 52,
+      "title": "Lifetime of Peleg",
+      "jonesYear": "-2246",
+      "duration": "239Y",
+      "verseSort": "01011018",
+      "participantIds": ["recIkDyjqErbTqdt0"]
+    },
+    {
+      "id": "recy4o2BxavybTuX6",
+      "eventId": 53,
+      "title": "Tower of Babel",
+      "jonesYear": "-2245",
+      "duration": "1D",
+      "verseSort": "01011001",
+      "participantIds": []
+    },
+    {
+      "id": "recO9NRftpoIMlYmr",
+      "eventId": 54,
+      "title": "Birth of Reu",
+      "jonesYear": "-2216",
+      "duration": "1D",
+      "verseSort": "01011018",
+      "participantIds": ["recmCYRmiSdCy63Fc", "recIkDyjqErbTqdt0"]
+    },
+    {
+      "id": "recZegzr6mX3DH8vc",
+      "eventId": 55,
+      "title": "Lifetime of Reu",
+      "jonesYear": "-2216",
+      "duration": "239Y",
+      "verseSort": "01011020",
+      "participantIds": ["recmCYRmiSdCy63Fc"]
+    },
+    {
+      "id": "recfX4yWDQUMG8Oqh",
+      "eventId": 56,
+      "title": "Birth of Serug",
+      "jonesYear": "-2184",
+      "duration": "1D",
+      "verseSort": "01011020",
+      "participantIds": ["rec5I7GZ9sLwh0hI2", "recmCYRmiSdCy63Fc"]
+    },
+    {
+      "id": "recLx9SIvsFEIJgVo",
+      "eventId": 57,
+      "title": "Lifetime of Serug",
+      "jonesYear": "-2184",
+      "duration": "230Y",
+      "verseSort": "01011022",
+      "participantIds": ["rec5I7GZ9sLwh0hI2"]
+    },
+    {
+      "id": "recmnGiHVM3Hylr7r",
+      "eventId": 87,
+      "title": "Nimrod's kingdom begins",
+      "jonesYear": "-2181",
+      "duration": "1D",
+      "verseSort": "01010008",
+      "participantIds": ["recRWDs7WSuytkhlK"]
+    },
+    {
+      "id": "rec1LWfxUiRxxCrbn",
+      "eventId": 58,
+      "title": "Birth of Nahor",
+      "jonesYear": "-2154",
+      "duration": "1D",
+      "verseSort": "01011022",
+      "participantIds": ["recyVuQvM4Ue7gOd4", "rec5I7GZ9sLwh0hI2"]
+    },
+    {
+      "id": "recIfpeMJFEOdSQhh",
+      "eventId": 59,
+      "title": "Lifetime of Nahor",
+      "jonesYear": "-2154",
+      "duration": "148Y",
+      "verseSort": "01011024",
+      "participantIds": ["recyVuQvM4Ue7gOd4"]
+    },
+    {
+      "id": "recePREjv2zZ8Esoo",
+      "eventId": 60,
+      "title": "Birth of Terah",
+      "jonesYear": "-2125",
+      "duration": "1D",
+      "verseSort": "01011024",
+      "participantIds": ["recXBYSWubfkpqNQm", "recyVuQvM4Ue7gOd4"]
+    },
+    {
+      "id": "recB5Rg7JlgsMcPyq",
+      "eventId": 61,
+      "title": "Lifetime of Terah",
+      "jonesYear": "-2125",
+      "duration": "205Y",
+      "verseSort": "01011026",
+      "participantIds": ["recXBYSWubfkpqNQm"]
+    },
+    {
+      "id": "recyn98EnxpfPAaEq",
+      "eventId": 62,
+      "title": "Death of Peleg",
+      "jonesYear": "-2007",
+      "duration": "1D",
+      "verseSort": "01011019",
+      "participantIds": ["recIkDyjqErbTqdt0"]
+    },
+    {
+      "id": "rec118tvZQItG2hEI",
+      "eventId": 63,
+      "title": "Death of Nahor",
+      "jonesYear": "-2006",
+      "duration": "1D",
+      "verseSort": "01011025",
+      "participantIds": ["recyVuQvM4Ue7gOd4"]
+    },
+    {
+      "id": "recjX86XiYE9up0Ux",
+      "eventId": 64,
+      "title": "Death of Noah",
+      "jonesYear": "-1997",
+      "duration": "1D",
+      "verseSort": "01009029",
+      "participantIds": ["recVMHzYdllgvTo09"]
+    },
+    {
+      "id": "recXveJRjCtPNMLqs",
+      "eventId": 65,
+      "title": "Birth of Abraham",
+      "jonesYear": "-1995",
+      "duration": "1D",
+      "verseSort": "01011026",
+      "participantIds": ["reccdFYIq50NyxNej", "recXBYSWubfkpqNQm"]
+    },
+    {
+      "id": "recfnatCOLEHFYeLB",
+      "eventId": 66,
+      "title": "Lifetime of Abraham",
+      "jonesYear": "-1995",
+      "duration": "175Y",
+      "verseSort": "01021005",
+      "participantIds": ["reccdFYIq50NyxNej"]
+    },
+    {
+      "id": "rec8LzDmLtoQ5PD6q",
+      "eventId": 68,
+      "title": "Death of Reu",
+      "jonesYear": "-1977",
+      "duration": "1D",
+      "verseSort": "01011021",
+      "participantIds": ["recmCYRmiSdCy63Fc"]
+    },
+    {
+      "id": "rechmkETHJXlw66eb",
+      "eventId": 69,
+      "title": "Death of Serug",
+      "jonesYear": "-1954",
+      "duration": "1D",
+      "verseSort": "01011023",
+      "participantIds": ["rec5I7GZ9sLwh0hI2"]
+    },
+    {
+      "id": "recYgh6yAIxRItDC9",
+      "eventId": 70,
+      "title": "Death of Terah",
+      "jonesYear": "-1920",
+      "duration": "1D",
+      "verseSort": "01011032",
+      "participantIds": ["recXBYSWubfkpqNQm"]
+    },
+    {
+      "id": "rechJv1ksZ00ye38i",
+      "eventId": 71,
+      "title": "Abraham enters Canaan",
+      "jonesYear": "-1920",
+      "duration": "1D",
+      "verseSort": "01012001",
+      "participantIds": [
+        "reccdFYIq50NyxNej",
+        "recH5aFqTzpwfDSRi",
+        "rechda7WMDuW1jBTq"
+      ]
+    },
+    {
+      "id": "rec2pnFsObyEoOfGQ",
+      "eventId": 72,
+      "title": "Abrahamic Covenant",
+      "jonesYear": "-1920",
+      "duration": "1D",
+      "verseSort": "01012001",
+      "participantIds": ["reccdFYIq50NyxNej", "reccZB8SVU5bEMcgo"]
+    },
+    {
+      "id": "recbqTND1uSdqNjOx",
+      "eventId": 73,
+      "title": "Abraham goes to Egypt",
+      "jonesYear": "-1920",
+      "duration": "1D",
+      "verseSort": "01012010",
+      "participantIds": [
+        "reccdFYIq50NyxNej",
+        "rechda7WMDuW1jBTq",
+        "recd1WK44ltaGtsK0"
+      ]
+    },
+    {
+      "id": "recc78JIsfuTy7cNu",
+      "eventId": 74,
+      "title": "Sojourn in Canaan and Egypt",
+      "jonesYear": "-1920",
+      "duration": "430Y",
+      "verseSort": "02012040",
+      "participantIds": [
+        "reccdFYIq50NyxNej",
+        "rechda7WMDuW1jBTq",
+        "recH5aFqTzpwfDSRi",
+        "recd1WK44ltaGtsK0"
+      ]
+    },
+    {
+      "id": "recG5DZ6bn0BDuYH9",
+      "eventId": 75,
+      "title": "Abraham and Lot Separate",
+      "jonesYear": "-1919",
+      "duration": "1D",
+      "verseSort": "01013001",
+      "participantIds": ["reccdFYIq50NyxNej", "recH5aFqTzpwfDSRi"]
+    },
+    {
+      "id": "rechXJhZerr2X4BnE",
+      "eventId": 76,
+      "title": "Birth of Ishmael",
+      "jonesYear": "-1909",
+      "duration": "1D",
+      "verseSort": "01016011",
+      "participantIds": [
+        "recvV3hxT3VINGuwx",
+        "reccdFYIq50NyxNej",
+        "recL1zd3NT68owBAG"
+      ]
+    },
+    {
+      "id": "rec1CnwQbgxnwGiRS",
+      "eventId": 77,
+      "title": "Lifetime of Ishmael",
+      "jonesYear": "-1909",
+      "duration": "137Y",
+      "verseSort": "01016016",
+      "participantIds": ["recvV3hxT3VINGuwx"]
+    },
+    {
+      "id": "reciSatPkxfnd664i",
+      "eventId": 78,
+      "title": "Death of Arphaxad",
+      "jonesYear": "-1907",
+      "duration": "1D",
+      "verseSort": "01011013",
+      "participantIds": ["recDncefA67SnXVsu"]
+    },
+    {
+      "id": "recITDSS0o4dApwQg",
+      "eventId": 79,
+      "title": "Sodom Destroyed",
+      "jonesYear": "-1896",
+      "duration": "1D",
+      "verseSort": "01018020",
+      "participantIds": [
+        "reccdFYIq50NyxNej",
+        "reccZB8SVU5bEMcgo",
+        "recH5aFqTzpwfDSRi",
+        "recAUww9E4eLGpZRV",
+        "recTIFScdQ1oAXVlB"
+      ]
+    },
+    {
+      "id": "recsPU7EMhmA9z27x",
+      "eventId": 80,
+      "title": "Birth of Isaac",
+      "jonesYear": "-1895",
+      "duration": "1D",
+      "verseSort": "01017019",
+      "participantIds": [
+        "recqIoG1fkaNWJ1y0",
+        "reccdFYIq50NyxNej",
+        "rechda7WMDuW1jBTq"
+      ]
+    },
+    {
+      "id": "recMAoYK2dHmjhRh9",
+      "eventId": 81,
+      "title": "Lifetime of Isaac",
+      "jonesYear": "-1895",
+      "duration": "180Y",
+      "verseSort": "01017019",
+      "participantIds": ["recqIoG1fkaNWJ1y0"]
+    },
+    {
+      "id": "recefHHfdDlITHHsH",
+      "eventId": 82,
+      "title": "Death of Salah",
+      "jonesYear": "-1877",
+      "duration": "1D",
+      "verseSort": "01011015",
+      "participantIds": ["recMoCCDPVw5IzYq8"]
+    },
+    {
+      "id": "recSDGDMwUBAMUgur",
+      "eventId": 83,
+      "title": "Isaac Marries Rebekah",
+      "jonesYear": "-1855",
+      "duration": "1D",
+      "verseSort": "01025020",
+      "participantIds": ["recqIoG1fkaNWJ1y0", "recZb9e7YIG9qh2qX"]
+    },
+    {
+      "id": "recTZ4anILXT9AMbx",
+      "eventId": 84,
+      "title": "Death of Shem",
+      "jonesYear": "-1845",
+      "duration": "1D",
+      "verseSort": "01011011",
+      "participantIds": ["recOCbR2kuXoxyvkq"]
+    },
+    {
+      "id": "recd4mOzI2nL66vR5",
+      "eventId": 85,
+      "title": "Birth of Jacob and Esau",
+      "jonesYear": "-1835",
+      "duration": "1D",
+      "verseSort": "01025025",
+      "participantIds": [
+        "recUQWSZuOecG4z1Q",
+        "recsU2ZSdzBvDqzgI",
+        "recZb9e7YIG9qh2qX",
+        "recqIoG1fkaNWJ1y0"
+      ]
+    },
+    {
+      "id": "recTkocSMI0NxpIrw",
+      "eventId": 86,
+      "title": "Lifetime of Jacob",
+      "jonesYear": "-1835",
+      "duration": "147Y",
+      "verseSort": "01025025",
+      "participantIds": ["recsU2ZSdzBvDqzgI"]
+    },
+    {
+      "id": "recJYhotncnfEqGcN",
+      "eventId": 88,
+      "title": "Death of Abraham",
+      "jonesYear": "-1820",
+      "duration": "1D",
+      "verseSort": "01025007",
+      "participantIds": ["reccdFYIq50NyxNej"]
+    },
+    {
+      "id": "rec6BqgiWIs1ADP6z",
+      "eventId": 89,
+      "title": "Death of Eber",
+      "jonesYear": "-1816",
+      "duration": "1D",
+      "verseSort": "01011017",
+      "participantIds": ["recRO35quNb37mHVy"]
+    },
+    {
+      "id": "recOWUvuVc8kC9Q1C",
+      "eventId": 90,
+      "title": "Death of Ishmael",
+      "jonesYear": "-1772",
+      "duration": "1D",
+      "verseSort": "01025017",
+      "participantIds": ["recvV3hxT3VINGuwx"]
+    },
+    {
+      "id": "recpdpPhaNNytXNYL",
+      "eventId": 91,
+      "title": "Birth of Reuben",
+      "jonesYear": "-1757",
+      "duration": "1D",
+      "verseSort": "01029032",
+      "participantIds": [
+        "recto9z3tEOnLjVOi",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "rec8BApZ81SUEiaE6",
+      "eventId": 92,
+      "title": "Birth of Simeon",
+      "jonesYear": "-1756",
+      "duration": "1D",
+      "verseSort": "01029033",
+      "participantIds": [
+        "recjDsafRYaksAqa1",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "recbEWfeMbneEhmCW",
+      "eventId": 93,
+      "title": "Birth of Levi",
+      "jonesYear": "-1755",
+      "duration": "1D",
+      "verseSort": "01029034",
+      "participantIds": [
+        "recdIZxgxO61iLEXm",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "recAyNphNXcFdeBdv",
+      "eventId": 94,
+      "title": "Birth of Judah",
+      "jonesYear": "-1754",
+      "duration": "1D",
+      "verseSort": "01029035",
+      "participantIds": [
+        "rec0rm6yYA4YUQrkh",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "recebg3uMMRi5kehC",
+      "eventId": 95,
+      "title": "Birth of Dan",
+      "jonesYear": "-1754",
+      "duration": "1D",
+      "verseSort": "01030006",
+      "participantIds": [
+        "recwqzXQjpmdyyW9y",
+        "recsU2ZSdzBvDqzgI",
+        "recdaqUcGEFXwM0Ml"
+      ]
+    },
+    {
+      "id": "reciXEy2Dh8v1ZMgx",
+      "eventId": 96,
+      "title": "Birth of Naphtali",
+      "jonesYear": "-1753",
+      "duration": "1D",
+      "verseSort": "01030007",
+      "participantIds": [
+        "recmAUAIwW85ajksn",
+        "recsU2ZSdzBvDqzgI",
+        "recdaqUcGEFXwM0Ml"
+      ]
+    },
+    {
+      "id": "recjP69Rr334GwfCD",
+      "eventId": 97,
+      "title": "Birth of Gad",
+      "jonesYear": "-1752",
+      "duration": "1D",
+      "verseSort": "01030010",
+      "participantIds": [
+        "recDggWlQNbxJLalN",
+        "recsU2ZSdzBvDqzgI",
+        "recFLDH19XTo80Gpr"
+      ]
+    },
+    {
+      "id": "recyHq1K0jXfzoxSG",
+      "eventId": 98,
+      "title": "Birth of Asher",
+      "jonesYear": "-1751",
+      "duration": "1D",
+      "verseSort": "01030012",
+      "participantIds": [
+        "rectGDQCkKqZ6LgGB",
+        "recsU2ZSdzBvDqzgI",
+        "recFLDH19XTo80Gpr"
+      ]
+    },
+    {
+      "id": "rec7UNUOWD8T8j0H7",
+      "eventId": 99,
+      "title": "Birth of Issachar",
+      "jonesYear": "-1751",
+      "duration": "1D",
+      "verseSort": "01030017",
+      "participantIds": [
+        "rec3HzZknu1HOvNci",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "rec79Sud9E887BhRT",
+      "eventId": 100,
+      "title": "Birth of Zebulon",
+      "jonesYear": "-1750",
+      "duration": "1D",
+      "verseSort": "01030019",
+      "participantIds": [
+        "recZ6YiBydClBiVVJ",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "rec8lxfZ0sKEUfPfi",
+      "eventId": 101,
+      "title": "Birth of Dinah",
+      "jonesYear": "-1749",
+      "duration": "1D",
+      "verseSort": "01030021",
+      "participantIds": [
+        "recthlE4FTgDZvDef",
+        "recsU2ZSdzBvDqzgI",
+        "recCLJAZbd4JtoMv6"
+      ]
+    },
+    {
+      "id": "recZDLkLCBpaZjV7D",
+      "eventId": 102,
+      "title": "Birth of Joseph",
+      "jonesYear": "-1744",
+      "duration": "1D",
+      "verseSort": "01030023",
+      "participantIds": [
+        "rechuDYJoK32gmrME",
+        "recsU2ZSdzBvDqzgI",
+        "recT2Tm2K5XORGnbx"
+      ]
+    },
+    {
+      "id": "recj8qDYwzBEfwBAa",
+      "eventId": 103,
+      "title": "Lifetime of Joseph",
+      "jonesYear": "-1744",
+      "duration": "110Y",
+      "verseSort": "01030023",
+      "participantIds": ["rechuDYJoK32gmrME"]
+    },
+    {
+      "id": "recueVlIF65sLlqSO",
+      "eventId": 104,
+      "title": "Rachel dies giving birth to Benjamin",
+      "jonesYear": "-1738",
+      "duration": "1D",
+      "verseSort": "01035016",
+      "participantIds": [
+        "recsU2ZSdzBvDqzgI",
+        "recT2Tm2K5XORGnbx",
+        "recBOUtTncbBlfEn9"
+      ]
+    },
+    {
+      "id": "recNE3SvBrPoTRiMS",
+      "eventId": 105,
+      "title": "Joseph sold to Egypt",
+      "jonesYear": "-1727",
+      "duration": "1D",
+      "verseSort": "01037003",
+      "participantIds": [
+        "rechuDYJoK32gmrME",
+        "recsU2ZSdzBvDqzgI",
+        "recto9z3tEOnLjVOi",
+        "recZ6YiBydClBiVVJ",
+        "recjDsafRYaksAqa1",
+        "recmAUAIwW85ajksn"
+      ]
+    },
+    {
+      "id": "recJRhLZWXyofMii6",
+      "eventId": 106,
+      "title": "Birth of Perez",
+      "jonesYear": "-1720",
+      "duration": "1D",
+      "verseSort": "01038029",
+      "participantIds": [
+        "recMUZkUfOwBiZ3jk",
+        "rec0rm6yYA4YUQrkh",
+        "recWebxxpYTeBY93z"
+      ]
+    },
+    {
+      "id": "rechIcTdBsoSsooEI",
+      "eventId": 107,
+      "title": "Birth of Job",
+      "jonesYear": "-1719",
+      "duration": "1D",
+      "verseSort": "01046013",
+      "participantIds": ["recKXL1QrW8qTw5Ux"]
+    },
+    {
+      "id": "recq4rk0MUq6acKxS",
+      "eventId": 108,
+      "title": "Lifetime of Job",
+      "jonesYear": "-1719",
+      "duration": "140Y",
+      "verseSort": "01046013",
+      "participantIds": ["recKXL1QrW8qTw5Ux"]
+    },
+    {
+      "id": "recqKt1B6fiiSKrK6",
+      "eventId": 109,
+      "title": "Joseph imprisoned",
+      "jonesYear": "-1717",
+      "duration": "3Y",
+      "verseSort": "01040004",
+      "participantIds": [
+        "rechuDYJoK32gmrME",
+        "recsU2ZSdzBvDqzgI",
+        "recto9z3tEOnLjVOi",
+        "recT5VXFTSilSlzVX"
+      ]
+    },
+    {
+      "id": "recnTimjDqmxMYqRZ",
+      "eventId": 110,
+      "title": "Death of Isaac",
+      "jonesYear": "-1715",
+      "duration": "1D",
+      "verseSort": "01035028",
+      "participantIds": ["recqIoG1fkaNWJ1y0"]
+    },
+    {
+      "id": "recD7RqjeIpsJAoBc",
+      "eventId": 111,
+      "title": "Joseph Promoted in Egypt",
+      "jonesYear": "-1714",
+      "duration": "1D",
+      "verseSort": "01041037",
+      "participantIds": ["rechuDYJoK32gmrME"]
+    },
+    {
+      "id": "recZlsev4ThVh4o6I",
+      "eventId": 112,
+      "title": "7 years of plenty",
+      "jonesYear": "-1714",
+      "duration": "7Y",
+      "verseSort": "01041047",
+      "participantIds": ["rechuDYJoK32gmrME", "recT5VXFTSilSlzVX"]
+    },
+    {
+      "id": "rec85BvWuap3CDiMT",
+      "eventId": 113,
+      "title": "7 years of famine",
+      "jonesYear": "-1707",
+      "duration": "7Y",
+      "verseSort": "01041054",
+      "participantIds": [
+        "rechuDYJoK32gmrME",
+        "recsU2ZSdzBvDqzgI",
+        "recto9z3tEOnLjVOi",
+        "recZ6YiBydClBiVVJ",
+        "recjDsafRYaksAqa1",
+        "recmAUAIwW85ajksn"
+      ]
+    },
+    {
+      "id": "rec1ryOcznIUObhW7",
+      "eventId": 114,
+      "title": "Joseph's brothers go to Egypt",
+      "jonesYear": "-1706",
+      "duration": "1Y",
+      "verseSort": "01042001",
+      "participantIds": []
+    },
+    {
+      "id": "rec2Vbu9LcbJesuS0",
+      "eventId": 115,
+      "title": "Joseph's brothers return to Egypt",
+      "jonesYear": "-1705",
+      "duration": "2Y",
+      "verseSort": "01045001",
+      "participantIds": [
+        "rechuDYJoK32gmrME",
+        "recsU2ZSdzBvDqzgI",
+        "recto9z3tEOnLjVOi",
+        "recZ6YiBydClBiVVJ",
+        "recjDsafRYaksAqa1",
+        "recmAUAIwW85ajksn"
+      ]
+    },
+    {
+      "id": "recwCFb0NhrYMkl8t",
+      "eventId": 116,
+      "title": "Death of Jacob",
+      "jonesYear": "-1688",
+      "duration": "1D",
+      "verseSort": "01049028",
+      "participantIds": ["recsU2ZSdzBvDqzgI"]
+    },
+    {
+      "id": "recMNT9RB1RJiLlYW",
+      "eventId": 117,
+      "title": "Job's Trial",
+      "jonesYear": "-1649",
+      "duration": "1D",
+      "verseSort": "18001001",
+      "participantIds": ["recKXL1QrW8qTw5Ux"]
+    },
+    {
+      "id": "recPAzttalK45wnXd",
+      "eventId": 118,
+      "title": "Death of Joseph",
+      "jonesYear": "-1634",
+      "duration": "1D",
+      "verseSort": "01050022",
+      "participantIds": ["rechuDYJoK32gmrME"]
+    },
+    {
+      "id": "rect0K24pgi8HBlvL",
+      "eventId": 119,
+      "title": "Death of Job",
+      "jonesYear": "-1579",
+      "duration": "1D",
+      "verseSort": "18042016",
+      "participantIds": ["recKXL1QrW8qTw5Ux"]
+    },
+    {
+      "id": "rec6atQ3as7Qj2n5d",
+      "eventId": 120,
+      "title": "Birth of Moses",
+      "jonesYear": "-1570",
+      "duration": "1D",
+      "verseSort": "02002001",
+      "participantIds": [
+        "recjNRR60PAuFtjha",
+        "recPXtuWYdjyghv7R",
+        "recxqmePpZGwvUF06"
+      ]
+    },
+    {
+      "id": "recJOhn4C4yKIJmvH",
+      "eventId": 121,
+      "title": "Lifetime of Moses",
+      "jonesYear": "-1570",
+      "duration": "120Y",
+      "verseSort": "02002002",
+      "participantIds": ["recjNRR60PAuFtjha"]
+    },
+    {
+      "id": "recB0iCUqRuKrUdN8",
+      "eventId": 501,
+      "title": "Birth of Joshua",
+      "jonesYear": "-1533",
+      "duration": "1D",
+      "verseSort": "06024029",
+      "participantIds": ["recLuZtSmAO6erIsc", "rectAKOMFVWfGYUGW"]
+    },
+    {
+      "id": "rechguBS4b9kXx3z3",
+      "eventId": 124,
+      "title": "Lifetime of Joshua",
+      "jonesYear": "-1533",
+      "duration": "110Y",
+      "verseSort": "07002008",
+      "participantIds": ["recLuZtSmAO6erIsc"]
+    },
+    {
+      "id": "recwofVaBASTvL8lL",
+      "eventId": 122,
+      "title": "Moses Flees Pharaoh",
+      "jonesYear": "-1530",
+      "duration": "40Y",
+      "verseSort": "02002011",
+      "participantIds": []
+    },
+    {
+      "id": "recynRwNAbtX5ShQ7",
+      "eventId": 123,
+      "title": "Birth of Caleb",
+      "jonesYear": "-1528",
+      "duration": "1D",
+      "verseSort": "04013006",
+      "participantIds": ["recVua5TkKSl3y6Ol"]
+    },
+    {
+      "id": "recjkmUO88wihv8Ci",
+      "eventId": 125,
+      "title": "Exodus from Egypt",
+      "jonesYear": "-1490",
+      "duration": "1D",
+      "verseSort": "02006007",
+      "participantIds": ["recjNRR60PAuFtjha", "recv0dAY2ULzJ687g"]
+    },
+    {
+      "id": "recr71Fz4NHTnGLJ2",
+      "eventId": 126,
+      "title": "Wilderness Wanderings",
+      "jonesYear": "-1490",
+      "duration": "40Y",
+      "verseSort": "02013018",
+      "participantIds": ["recjNRR60PAuFtjha", "recv0dAY2ULzJ687g"]
+    },
+    {
+      "id": "reca8LvAmFPl1tmnN",
+      "eventId": 127,
+      "title": "Ten Commandments Given",
+      "jonesYear": "-1490",
+      "duration": "1D",
+      "verseSort": "02019001",
+      "participantIds": ["recjNRR60PAuFtjha", "reccZB8SVU5bEMcgo"]
+    },
+    {
+      "id": "recvA947nCyo8kadV",
+      "eventId": 128,
+      "title": "Tabernacle Built",
+      "jonesYear": "-1489",
+      "duration": "1D",
+      "verseSort": "02033023",
+      "participantIds": ["recjNRR60PAuFtjha"]
+    },
+    {
+      "id": "recxj71m6XPSaqIg2",
+      "eventId": 129,
+      "title": "Death of Moses",
+      "jonesYear": "-1450",
+      "duration": "1D",
+      "verseSort": "01034001",
+      "participantIds": ["recjNRR60PAuFtjha"]
+    },
+    {
+      "id": "recSF4lyBebGjJEXI",
+      "eventId": 130,
+      "title": "Crossing the Jordan into Canaan",
+      "jonesYear": "-1450",
+      "duration": "1D",
+      "verseSort": "06001001",
+      "participantIds": ["recLuZtSmAO6erIsc"]
+    },
+    {
+      "id": "rec0t3McGWoyd6kTB",
+      "eventId": 131,
+      "title": "War with Canaanites",
+      "jonesYear": "-1450",
+      "duration": "7Y",
+      "verseSort": "06012024",
+      "participantIds": ["recLuZtSmAO6erIsc", "recGc4mBQC3rOkQ8m"]
+    },
+    {
+      "id": "rec91XeIAmvH5rhav",
+      "eventId": 132,
+      "title": "Dividing the land",
+      "jonesYear": "-1444",
+      "duration": "1D",
+      "verseSort": "06014001",
+      "participantIds": ["recLuZtSmAO6erIsc"]
+    },
+    {
+      "id": "recnPiyyKviVUPHO6",
+      "eventId": 133,
+      "title": "Death of Joshua",
+      "jonesYear": "-1423",
+      "duration": "1D",
+      "verseSort": "06024029",
+      "participantIds": ["recLuZtSmAO6erIsc"]
+    },
+    {
+      "id": "recEpl6nDyA0TWVdW",
+      "eventId": 134,
+      "title": "Subjugation by Cushan-rishathaim",
+      "jonesYear": "-1417",
+      "duration": "8Y",
+      "verseSort": "07003007",
+      "participantIds": ["recPGvZdc49mHUu0j"]
+    },
+    {
+      "id": "recUvk5tT0xGxR71o",
+      "eventId": 135,
+      "title": "Deliverance by Othniel",
+      "jonesYear": "-1409",
+      "duration": "32Y",
+      "verseSort": "07002016",
+      "participantIds": ["recgfx8iuSsor6yXf"]
+    },
+    {
+      "id": "recG0Smwr0v3S7ShM",
+      "eventId": 136,
+      "title": "Subjugation by Eglon",
+      "jonesYear": "-1377",
+      "duration": "18Y",
+      "verseSort": "07003012",
+      "participantIds": ["reciyUNQrtUIFnVpj"]
+    },
+    {
+      "id": "recxl5FkotW1u50nA",
+      "eventId": 137,
+      "title": "Deliverance by Ehud",
+      "jonesYear": "-1359",
+      "duration": "62Y",
+      "verseSort": "07003015",
+      "participantIds": ["recyOsE7tW60nOWh3", "rec3qiPi8JN2h86Mj"]
+    },
+    {
+      "id": "rec07gtJgfa7skhaQ",
+      "eventId": 138,
+      "title": "Subjugation by Jabin",
+      "jonesYear": "-1297",
+      "duration": "20Y",
+      "verseSort": "07004001",
+      "participantIds": ["recaK8xpsOSVcWMc2"]
+    },
+    {
+      "id": "recoroJg305CLphtu",
+      "eventId": 139,
+      "title": "Deliverance by Barak And Deborah",
+      "jonesYear": "-1277",
+      "duration": "20Y",
+      "verseSort": "07004004",
+      "participantIds": ["recIugPvqGMSEmfHN", "rec6OMKxWHWy6KHjE"]
+    },
+    {
+      "id": "recNAaoS2dLaYGVgh",
+      "eventId": 140,
+      "title": "Subjugation by Midian",
+      "jonesYear": "-1257",
+      "duration": "7Y",
+      "verseSort": "07006001",
+      "participantIds": ["recuAalSpGhVahIhx"]
+    },
+    {
+      "id": "recD6xiJWvESO0Wea",
+      "eventId": 141,
+      "title": "Deliverance by Gideon",
+      "jonesYear": "-1250",
+      "duration": "33Y",
+      "verseSort": "07006011",
+      "participantIds": ["recjU9TzJTjllYnUJ"]
+    },
+    {
+      "id": "recNLSBgKYUyByJwa",
+      "eventId": 142,
+      "title": "Usurpation by Abimelech",
+      "jonesYear": "-1217",
+      "duration": "3Y",
+      "verseSort": "07008029",
+      "participantIds": ["recRZHTq3D9Hs5FG6"]
+    },
+    {
+      "id": "recWw6t8usixUbFOU",
+      "eventId": 143,
+      "title": "Judgeship of Tola",
+      "jonesYear": "-1214",
+      "duration": "23Y",
+      "verseSort": "07010001",
+      "participantIds": ["recZVFIcj89qRHMKx"]
+    },
+    {
+      "id": "rectQ4Vg6XbpTyR92",
+      "eventId": 67,
+      "title": "Judgeship of Jair",
+      "jonesYear": "-1191",
+      "duration": "22Y",
+      "verseSort": "07010003",
+      "participantIds": ["recY5M1RWej2Xgxex"]
+    },
+    {
+      "id": "rec7nesNMNffYRe3F",
+      "eventId": 144,
+      "title": "Oppression by Ammon and Philistia",
+      "jonesYear": "-1169",
+      "duration": "18Y",
+      "verseSort": "07010006",
+      "participantIds": []
+    },
+    {
+      "id": "rec3z1OqSDMH0rR7y",
+      "eventId": 145,
+      "title": "Judgeship of Eli",
+      "jonesYear": "-1161",
+      "duration": "40Y",
+      "verseSort": "09004015",
+      "participantIds": ["recH9ECLXz8IgSUgF"]
+    },
+    {
+      "id": "recAfJj3Pv6wRG2nj",
+      "eventId": 146,
+      "title": "Deliverance by Jephthah",
+      "jonesYear": "-1151",
+      "duration": "6Y",
+      "verseSort": "07011001",
+      "participantIds": ["recIo7V1LEn9xfvcc"]
+    },
+    {
+      "id": "reczOHadpTVOuiidp",
+      "eventId": 147,
+      "title": "Judgeship of Ibzan",
+      "jonesYear": "-1145",
+      "duration": "7Y",
+      "verseSort": "07012008",
+      "participantIds": ["reczVqdevrzgbL2pj"]
+    },
+    {
+      "id": "recSRPo1LlWZ7tNaO",
+      "eventId": 148,
+      "title": "Philistine Dominion",
+      "jonesYear": "-1140",
+      "duration": "40Y",
+      "verseSort": "07013001",
+      "participantIds": ["recwcML6FMulTblKH"]
+    },
+    {
+      "id": "recGFZbQIjuGwXtTy",
+      "eventId": 149,
+      "title": "Judgeship of Elon",
+      "jonesYear": "-1138",
+      "duration": "10Y",
+      "verseSort": "07012011",
+      "participantIds": ["recqrxJxFqOgX38ok"]
+    },
+    {
+      "id": "rec4qaEmaRCFty5tl",
+      "eventId": 150,
+      "title": "Birth of Saul",
+      "jonesYear": "-1134",
+      "duration": "1D",
+      "verseSort": "09009002",
+      "participantIds": ["recjMT68aIzFLh6cQ"]
+    },
+    {
+      "id": "recoKV71uxsJeHTWW",
+      "eventId": 151,
+      "title": "Judgeship of Abdon",
+      "jonesYear": "-1128",
+      "duration": "8Y",
+      "verseSort": "07012013",
+      "participantIds": ["recbW7lsoVIceD25y"]
+    },
+    {
+      "id": "recS77B5S6Jfdq5a3",
+      "eventId": 152,
+      "title": "Death of Eli, Ark Captured",
+      "jonesYear": "-1121",
+      "duration": "1D",
+      "verseSort": "09004015",
+      "participantIds": ["recH9ECLXz8IgSUgF"]
+    },
+    {
+      "id": "rec24EmrBZzGvOD2U",
+      "eventId": 153,
+      "title": "Judgeship of Samson",
+      "jonesYear": "-1120",
+      "duration": "20Y",
+      "verseSort": "07015020",
+      "participantIds": ["recwcML6FMulTblKH"]
+    },
+    {
+      "id": "reccUeZb53JJ02Lv9",
+      "eventId": 154,
+      "title": "Samson destroys Temple of Dagon",
+      "jonesYear": "-1100",
+      "duration": "1D",
+      "verseSort": "07016023",
+      "participantIds": ["recwcML6FMulTblKH"]
+    },
+    {
+      "id": "recKRsEFLaEueJvei",
+      "eventId": 155,
+      "title": "Reign of Saul",
+      "jonesYear": "-1094",
+      "duration": "40Y",
+      "verseSort": "09010001",
+      "participantIds": ["recjMT68aIzFLh6cQ"]
+    },
+    {
+      "id": "rec3uYdP5Fca5BJfX",
+      "eventId": 156,
+      "title": "United Kingdom",
+      "jonesYear": "-1094",
+      "duration": "120Y",
+      "verseSort": "09010001",
+      "participantIds": []
+    },
+    {
+      "id": "rec9JB5FY6jMOyEY3",
+      "eventId": 157,
+      "title": "David Kills Goliath",
+      "jonesYear": "-1066",
+      "duration": "1D",
+      "verseSort": "09017001",
+      "participantIds": ["rec1ZMFtfbEvoGC73", "recYyKPBJ6GIJIBlp"]
+    },
+    {
+      "id": "recXDTsDBCG9DaiGN",
+      "eventId": 158,
+      "title": "Death of Saul",
+      "jonesYear": "-1055",
+      "duration": "1D",
+      "verseSort": "09031006",
+      "participantIds": ["recjMT68aIzFLh6cQ"]
+    },
+    {
+      "id": "reczzYTmzPPDcP3qv",
+      "eventId": 159,
+      "title": "Reign of David",
+      "jonesYear": "-1054",
+      "duration": "40Y",
+      "verseSort": "10002001",
+      "participantIds": ["rec1ZMFtfbEvoGC73"]
+    },
+    {
+      "id": "rec3TOdsAxCr5ADHA",
+      "eventId": 160,
+      "title": "Death of David",
+      "jonesYear": "-1014",
+      "duration": "1D",
+      "verseSort": "11002010",
+      "participantIds": ["rec1ZMFtfbEvoGC73"]
+    },
+    {
+      "id": "recKTbnO8VY7lXLeX",
+      "eventId": 161,
+      "title": "Reign of Solomon",
+      "jonesYear": "-1014",
+      "duration": "40Y",
+      "verseSort": "11002012",
+      "participantIds": ["rec0BAacWSGBXZ0zI"]
+    },
+    {
+      "id": "recYlpu8OdsUJoG8g",
+      "eventId": 162,
+      "title": "Construction of Solomon's Temple",
+      "jonesYear": "-1011",
+      "duration": "7Y6M",
+      "verseSort": "11006001",
+      "participantIds": []
+    },
+    {
+      "id": "rec5W0YtPdi4yrvaY",
+      "eventId": 163,
+      "title": "Southern Kingdom (Judah)",
+      "jonesYear": "-974",
+      "duration": "390Y",
+      "verseSort": "11011043",
+      "participantIds": []
+    },
+    {
+      "id": "rec3u4dUBOoBi5pUx",
+      "eventId": 164,
+      "title": "Death of Solomon",
+      "jonesYear": "-974",
+      "duration": "1D",
+      "verseSort": "11011043",
+      "participantIds": ["rec0BAacWSGBXZ0zI"]
+    },
+    {
+      "id": "recX0KzMJywvbeM6D",
+      "eventId": 165,
+      "title": "Reign of Rehoboam",
+      "jonesYear": "-974",
+      "duration": "17Y",
+      "verseSort": "11012017",
+      "participantIds": ["recqQthL4TAHb0KeC"]
+    },
+    {
+      "id": "rec3R4qyFlVjCRORt",
+      "eventId": 166,
+      "title": "Northern Kingdom (Israel)",
+      "jonesYear": "-974",
+      "duration": "254Y",
+      "verseSort": "11012020",
+      "participantIds": []
+    },
+    {
+      "id": "rec824qPcsyF7GtTh",
+      "eventId": 167,
+      "title": "Reign of Jeroboam I",
+      "jonesYear": "-974",
+      "duration": "22Y",
+      "verseSort": "11012020",
+      "participantIds": ["recXhPherZAxvXTS4"]
+    },
+    {
+      "id": "recDK5FF0d1qrz8sn",
+      "eventId": 168,
+      "title": "Reign of Abijam",
+      "jonesYear": "-957",
+      "duration": "3Y",
+      "verseSort": "11015001",
+      "participantIds": ["recEg9i0J2MgmkZr8"]
+    },
+    {
+      "id": "recfIqDLtdCqz7N3V",
+      "eventId": 169,
+      "title": "Death of Abijam",
+      "jonesYear": "-955",
+      "duration": "1D",
+      "verseSort": "11015008",
+      "participantIds": ["recEg9i0J2MgmkZr8"]
+    },
+    {
+      "id": "recmEKC9vgAJDYa2z",
+      "eventId": 170,
+      "title": "Reign of Asa",
+      "jonesYear": "-955",
+      "duration": "41Y",
+      "verseSort": "11015009",
+      "participantIds": ["recaraSBvlHIwaaOB"]
+    },
+    {
+      "id": "recoThUM3VEzmvB2Y",
+      "eventId": 171,
+      "title": "Reign of Nadab",
+      "jonesYear": "-953",
+      "duration": "2Y",
+      "verseSort": "11015025",
+      "participantIds": ["reckwIXkgDob8lLJB"]
+    },
+    {
+      "id": "recDnpywTo9ng7E08",
+      "eventId": 172,
+      "title": "Reign of Baasha",
+      "jonesYear": "-952",
+      "duration": "24Y",
+      "verseSort": "11015033",
+      "participantIds": ["recBshoEF7PEnjaAy"]
+    },
+    {
+      "id": "reczLjmDT8D3PwoN1",
+      "eventId": 173,
+      "title": "Reign of Elah",
+      "jonesYear": "-929",
+      "duration": "2Y",
+      "verseSort": "11016006",
+      "participantIds": ["recFexGOO6Xag0jw7"]
+    },
+    {
+      "id": "rechi0erUTQ1OpSfg",
+      "eventId": 174,
+      "title": "Reign of Zimri",
+      "jonesYear": "-928",
+      "duration": "7D",
+      "verseSort": "11016015",
+      "participantIds": ["reclrP11qLpXRCROa"]
+    },
+    {
+      "id": "recAPL3crxsLpriXj",
+      "eventId": 175,
+      "title": "Reign of Tibni",
+      "jonesYear": "-928",
+      "duration": "4Y",
+      "verseSort": "11016021",
+      "participantIds": ["recsgJ2OsMdwhVHYj"]
+    },
+    {
+      "id": "recbKVjuSUpIxKCDm",
+      "eventId": 176,
+      "title": "Reign of Omri",
+      "jonesYear": "-928",
+      "duration": "12Y",
+      "verseSort": "11016023",
+      "participantIds": ["reck40BPIsL4eOuMr"]
+    },
+    {
+      "id": "recT4xyx6gO1r4MMQ",
+      "eventId": 177,
+      "title": "Death of Tibni",
+      "jonesYear": "-924",
+      "duration": "1D",
+      "verseSort": "11016022",
+      "participantIds": ["recsgJ2OsMdwhVHYj", "reck40BPIsL4eOuMr"]
+    },
+    {
+      "id": "rec44ed0m1pZUujzb",
+      "eventId": 178,
+      "title": "Reign of Ahab",
+      "jonesYear": "-917",
+      "duration": "22Y",
+      "verseSort": "11016028",
+      "participantIds": ["rec91wntVnuliHv7E"]
+    },
+    {
+      "id": "recPUkfMfzeKFMWT7",
+      "eventId": 179,
+      "title": "Death of Omri",
+      "jonesYear": "-917",
+      "duration": "1D",
+      "verseSort": "11016028",
+      "participantIds": ["reck40BPIsL4eOuMr"]
+    }
+  ]
+}

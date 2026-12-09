@@ -130,9 +130,9 @@ export function calculateAnimationDirection(
 
   // 2. Traveling Forward Deeper into the Bible (e.g. Genesis -> Matthew or Revelation)
   if (bookDelta > 0) {
-    let targetDurationMs = 1800;
-    let leafCount = 2;
-    let label = `Forward ${bookDelta} books`;
+    let targetDurationMs: number;
+    let leafCount: number;
+    let label: string;
 
     if (absDelta === 1) {
       targetDurationMs = 1400;
@@ -172,9 +172,9 @@ export function calculateAnimationDirection(
 
   // 3. Traveling Backward Toward the Front (e.g. Revelation -> Genesis or James -> Psalms)
   if (bookDelta < 0) {
-    let targetDurationMs = 1800;
-    let leafCount = 2;
-    let label = `Turning back ${absDelta} books`;
+    let targetDurationMs: number;
+    let leafCount: number;
+    let label: string;
 
     if (absDelta === 1) {
       targetDurationMs = 1400;

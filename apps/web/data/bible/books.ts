@@ -2,7 +2,7 @@ import type { BibleBook, CanonSection } from './types';
 
 export const CANON_SECTION_LABELS: Record<
   CanonSection,
-  { en: string; te: string; ar: string }
+  Partial<Record<string, string>> & { en: string; te: string; ar: string }
 > = {
   law: { en: 'Law (Pentateuch)', te: 'ధర్మశాస్త్రం (తోరా)', ar: 'التوراة والناموس' },
   history: {
@@ -793,7 +793,7 @@ export function getBook(
 
 export function searchBooks(
   query: string,
-  locale: 'en' | 'te' | 'ar' = 'en',
+  locale: string = 'en',
   tradition: 'protestant' | 'catholic' | 'orthodox' = 'protestant',
 ): BibleBook[] {
   const q = query.trim().toLowerCase();

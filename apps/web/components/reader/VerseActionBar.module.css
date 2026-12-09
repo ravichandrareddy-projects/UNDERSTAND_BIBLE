@@ -1,6 +1,6 @@
 .actionBar {
   position: fixed;
-  bottom: calc(var(--bottom-nav-height, 64px) + 16px);
+  bottom: calc(var(--bottom-nav-height, 64px) + 74px);
   left: 50%;
   transform: translateX(-50%);
   background-color: #183d32;
@@ -18,9 +18,16 @@
 
 @media (min-width: 900px) {
   .actionBar {
-    bottom: 28px;
+    bottom: 84px;
     margin-left: 8rem; /* Offset for left rail */
   }
+}
+
+:global([data-theme='glass']) .actionBar {
+  background-color: rgba(11, 26, 20, 0.94);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .verseLabel {

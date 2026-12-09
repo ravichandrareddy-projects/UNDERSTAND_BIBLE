@@ -1,5 +1,13 @@
 # Understand Bible status
 
+## 2026-11-24 · Phase 2 research ready for owner review
+
+The [backend recommendation](PHASE_02_BACKEND_ARCHITECTURE.md) retains Fastify and PostgreSQL and proposes a synthetic Supabase evaluation. The [licensing catalogue](BIBLE_EDITION_LICENSING_CATALOGUE.md) covers 1,590 records. The existing five approvals, KJV territorial hold and IRV workflow restrictions still apply. Five checksum-verified convenience copies are in the local Git-ignored `data/sources/collected-bibles/` folder. The [roadmap and verification report](PHASE_02_IMPLEMENTATION_ROADMAP.md) names the next OC-05 editorial decision. All implementation, performance and provider proposals await their respective gates.
+
+## 2026-11-23 · OC-05 mapping review pilot ready for owner review
+
+The owner accepted the private staging engine. The pilot examines Genesis 2:25 in five editions, one Telugu bridge, one BSB gap and Douay-Rheims Tobit. All eight sampled claims are pending. Verified mappings remain at zero. Antigravity can reproduce the evidence with the read-only audit helper. [Pilot report and reviewer handoff](OC-05_REVIEW_PILOT.md)
+
 ## 2026-11-23 · OC-05 private staging engine implemented, V-07 open
 
 OC-05 builds on the accepted OC-04/07 commit `561fd391f53ad7168291a35b071f76e2d43ee9ce`. The staging resolver checked 160,108 native rows in all 20 directions. All 640,432 results are unaligned. Of these, 17,492 fall outside the target book catalogue and 622,940 still require evidence or review. All 12,798 candidate claims await a decision, including the five edition-specific claims for Genesis 2:25. Editorial review is the next step. Production has zero verses and zero published versions. [Report](OC-05_REPORT.md) · [Checklist](OC-05_CHECKLIST.md) · [Coverage](../data/manifests/validation/oc05.json)

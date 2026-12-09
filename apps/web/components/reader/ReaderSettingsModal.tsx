@@ -232,6 +232,61 @@ export function ReaderSettingsModal({
               }}
             />
           </div>
+
+          {/* 6. Page Loading Animation Style */}
+          <div className={styles.settingGroup}>
+            <div className={styles.labelRow}>
+              <span>Page Loading Animation</span>
+              <span className={styles.valueTag}>
+                {preferences.pageAnimationStyle || '3d-turn'}
+              </span>
+            </div>
+            <div className={styles.buttonRow} style={{ flexWrap: 'wrap' }}>
+              {(
+                [
+                  { id: '3d-turn', label: '3D Book Turn' },
+                  { id: 'liquid-glass', label: 'Liquid Shimmer' },
+                  { id: 'calm', label: 'Calm Fade' },
+                  { id: 'instant', label: 'Instant' },
+                ] as const
+              ).map((anim) => (
+                <button
+                  key={anim.id}
+                  type="button"
+                  className={`${styles.optionBtn} ${(preferences.pageAnimationStyle || '3d-turn') === anim.id ? styles.optionBtnActive : ''}`}
+                  onClick={() => onUpdate({ pageAnimationStyle: anim.id })}
+                >
+                  {anim.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 7. Hands-Free Auto-Scroll Speed */}
+          <div className={styles.settingGroup}>
+            <div className={styles.labelRow}>
+              <span>Auto-Scroll Teleprompter Speed</span>
+              <span className={styles.valueTag}>
+                {preferences.autoScrollWpm || 160} WPM
+              </span>
+            </div>
+            <div className={styles.buttonRow}>
+              {[
+                { label: 'Slow (100)', value: 100 },
+                { label: 'Calm (160)', value: 160 },
+                { label: 'Brisk (230)', value: 230 },
+              ].map((sp) => (
+                <button
+                  key={sp.value}
+                  type="button"
+                  className={`${styles.optionBtn} ${(preferences.autoScrollWpm || 160) === sp.value ? styles.optionBtnActive : ''}`}
+                  onClick={() => onUpdate({ autoScrollWpm: sp.value })}
+                >
+                  {sp.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

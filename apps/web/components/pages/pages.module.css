@@ -13,11 +13,17 @@
   .grid2 {
     grid-template-columns: repeat(2, 1fr);
   }
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .grid4 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (min-width: 1024px) {
+  .grid3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .grid4 {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -100,8 +106,9 @@
 }
 .searchInput {
   width: 100%;
-  padding: var(--space-3) var(--space-4);
-  padding-inline-start: var(--space-10);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px var(--space-4);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-full);
   background-color: var(--color-bg-elevated);
@@ -109,7 +116,13 @@
   font-family: var(--font-sans);
   font-size: var(--text-base);
   min-height: 44px;
-  transition: border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+.searchBox .searchInput {
+  padding-inline-start: var(--space-10);
 }
 .searchInput:focus {
   outline: none;
@@ -153,7 +166,7 @@
   padding: var(--space-2) var(--space-4);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-bg-elevated);
+  background-color: var(--color-bg-elevated);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -183,7 +196,7 @@
   text-align: center;
   cursor: pointer;
   transition: all var(--transition-fast);
-  background: var(--color-bg-elevated);
+  background-color: var(--color-bg-elevated);
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -191,7 +204,7 @@
 }
 .languageCard:hover {
   border-color: var(--color-primary);
-  background: var(--color-surface-hover);
+  background-color: var(--color-surface-hover);
 }
 .languageCardActive {
   border-color: var(--color-primary);
@@ -223,7 +236,7 @@
 .bookItem {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--color-bg-elevated);
+  background-color: var(--color-bg-elevated);
   border: 1px solid var(--color-border-subtle);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -232,5 +245,274 @@
 }
 .bookItem:hover {
   border-color: var(--color-primary);
-  background: var(--color-surface-hover);
+  background-color: var(--color-surface-hover);
+}
+
+:global([data-theme='glass']) .themeBtn,
+:global([data-theme='glass']) .languageCard,
+:global([data-theme='glass']) .bookItem,
+:global([data-theme='glass']) .searchInput,
+:global([data-theme='glass']) .placeholderBox {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:global([data-theme='glass']) .searchInput::placeholder {
+  color: rgba(247, 244, 234, 0.65);
+}
+
+:global([data-theme='glass']) select.themeBtn option {
+  background-color: #0e1c16;
+  color: #f7f4ea;
+}
+
+:global([data-theme='dark']) select.themeBtn option {
+  background-color: #1c2420;
+  color: #eae6df;
+}
+
+:global([data-theme='glass']) .themeBtn:hover,
+:global([data-theme='glass']) .languageCard:hover,
+:global([data-theme='glass']) .bookItem:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+:global([data-theme='glass']) .themeBtnActive,
+:global([data-theme='glass']) .languageCardActive {
+  background-color: rgba(212, 175, 96, 0.24);
+  border-color: rgba(244, 212, 140, 0.85);
+  color: #ffffff;
+  box-shadow:
+    0 0 22px rgba(229, 193, 120, 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* Shared Interactive Feature Cards (Vamsavali, Geography, Books) */
+.featurePanel {
+  background-color: var(--color-surface);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.featurePanelTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+  margin-block-end: var(--space-2);
+}
+
+.featurePanelDesc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-block-end: var(--space-4);
+}
+
+.featureCard {
+  cursor: pointer;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  transition: all 0.2s ease;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: start;
+}
+
+.featureCard:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.featureCardActive {
+  border: 2px solid #c5a15a;
+  background-color: var(--color-surface);
+}
+
+.featureCardTitle {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.featureBadge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #eae5d8;
+  color: #183d32;
+  font-weight: 600;
+}
+
+.featureMeta {
+  font-size: 12px;
+  color: #8b7038;
+  margin-top: 4px;
+}
+
+.featureDesc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 8px;
+}
+
+.featureLink {
+  font-size: 12px;
+  color: #c5a15a;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.tabActive {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.bookCardLink {
+  text-decoration: none;
+  background-color: #faf8f3;
+  border: 1px solid #ebe4d5;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #292b28;
+  transition: all 0.2s ease;
+}
+
+.bookCardLink:hover {
+  border-color: #c5a15a;
+  transform: translateY(-2px);
+}
+
+.bookCardBadge {
+  font-size: 11px;
+  background-color: #efe8d6;
+  color: #8b7038;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.bookCardMeta {
+  font-size: 12px;
+  color: #71716a;
+}
+
+:global([data-theme='glass']) .featurePanel,
+:global([data-theme='glass']) .featureCard,
+:global([data-theme='glass']) .bookCardLink {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.44),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+}
+
+:global([data-theme='glass']) .featureCardActive {
+  border: 1.5px solid rgba(244, 212, 140, 0.88);
+  background-color: rgba(212, 175, 96, 0.2);
+  box-shadow:
+    0 0 0 2px rgba(244, 212, 140, 0.24),
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+:global([data-theme='glass']) .bookCardLink:hover {
+  border-color: rgba(255, 255, 255, 0.54);
+}
+
+:global([data-theme='glass']) .featurePanelTitle,
+:global([data-theme='glass']) .featureCardTitle {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .featureBadge,
+:global([data-theme='glass']) .bookCardBadge {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(244, 212, 140, 0.4);
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .featureMeta,
+:global([data-theme='glass']) .featureLink {
+  color: #e5c178;
+}
+
+:global([data-theme='glass']) .featureDesc,
+:global([data-theme='glass']) .featurePanelDesc,
+:global([data-theme='glass']) .settingValue,
+:global([data-theme='glass']) .bookCardMeta,
+:global([data-theme='glass']) .searchHint {
+  color: rgba(247, 244, 234, 0.88);
+}
+
+:global([data-theme='glass']) .settingLabel {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .tab {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+:global([data-theme='glass']) .tabActive {
+  background-color: rgba(212, 175, 96, 0.24);
+  border-color: rgba(244, 212, 140, 0.85);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .accentBadge {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(244, 212, 140, 0.55);
+  color: #f4d898;
+}
+
+:global([data-theme='dark']) .featurePanel,
+:global([data-theme='dark']) .featureCard,
+:global([data-theme='dark']) .bookCardLink {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+:global([data-theme='dark']) .featurePanelTitle,
+:global([data-theme='dark']) .featureCardTitle {
+  color: var(--color-text);
+}
+
+:global([data-theme='dark']) .bookCardMeta {
+  color: var(--color-text-secondary);
 }

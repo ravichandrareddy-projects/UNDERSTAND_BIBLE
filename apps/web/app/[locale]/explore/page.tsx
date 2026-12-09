@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { Link } from '../../../i18n/navigation';
@@ -9,59 +10,382 @@ import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
 import styles from '../../../components/pages/pages.module.css';
 
-const exploreItems = [
-  { key: 'people' as const, icon: '👥', href: '/vamsavali' },
-  { key: 'vamsavali' as const, icon: '🌳', href: '/vamsavali' },
-  { key: 'geography' as const, icon: '🗺', href: '/geography' },
-  { key: 'timeline' as const, icon: '📅', href: '/geography' },
+interface ExploreTopicHighlight {
+  label: string;
+  href: string;
+}
+
+interface ExploreItem {
+  key: string;
+  titleOverride?: string;
+  descOverride?: string;
+  icon: string;
+  href: string;
+  highlights: ExploreTopicHighlight[];
+}
+
+const EXPLORE_ITEMS: ExploreItem[] = [
+  {
+    key: 'people',
+    icon: '👥',
+    href: '/people',
+    highlights: [
+      { label: 'People Directory (180+ Indexed)', href: '/people' },
+      {
+        label: 'King David · Prophet Isaiah · Nicodemus',
+        href: '/read?book=JHN&chapter=3&verse=1',
+      },
+    ],
+  },
+  {
+    key: 'vamsavali',
+    icon: '🌳',
+    href: '/vamsavali',
+    highlights: [
+      { label: 'Interactive Family Tree Canvas', href: '/vamsavali' },
+      {
+        label: 'Matthew 1 vs Luke 3 (Kept Distinct)',
+        href: '/read?book=MAT&chapter=1&verse=1',
+      },
+      { label: 'Divided Kingdom Royal Houses', href: '/vamsavali' },
+    ],
+  },
+  {
+    key: 'geography',
+    icon: '🗺',
+    href: '/geography',
+    highlights: [
+      { label: 'Interactive Biblical Coordinate Map', href: '/geography' },
+      { label: 'Sea of Galilee & Jerusalem Sites', href: '/geography' },
+      {
+        label: 'Paul’s Mediterranean Journeys',
+        href: '/read?book=ACT&chapter=17&verse=16',
+      },
+    ],
+  },
+  {
+    key: 'timeline',
+    icon: '⏳',
+    href: '/timeline',
+    highlights: [
+      { label: 'Early vs Late Exodus Dates Differ', href: '/timeline' },
+      { label: 'Empires & Archaeological Stones', href: '/timeline' },
+    ],
+  },
+  {
+    key: 'culture',
+    titleOverride: 'Culture & Daily Life',
+    descOverride:
+      'Ancient feasts, coins, weights, shepherd tools & Greco-Roman customs',
+    icon: '🏺',
+    href: '/culture',
+    highlights: [
+      { label: 'Passover, Shekel & Talents Explained', href: '/culture' },
+      {
+        label: 'Kinsman Redeemer in Ruth 4',
+        href: '/read?book=RUT&chapter=4&verse=1',
+      },
+    ],
+  },
+  {
+    key: 'concordance',
+    titleOverride: 'Bible Concordance',
+    descOverride:
+      'Search exact words & Hebrew/Greek Strong’s roots across Scripture',
+    icon: '🔎',
+    href: '/concordance',
+    highlights: [
+      { label: 'Strong’s H7225 Bereshith / G3056 Logos', href: '/concordance' },
+      { label: 'Original Word Frequencies', href: '/concordance' },
+    ],
+  },
+  {
+    key: 'commentaries',
+    titleOverride: 'Commentaries',
+    descOverride:
+      'Classic Public Domain commentators (Henry, Augustine, Spurgeon, Aquinas)',
+    icon: '📚',
+    href: '/commentaries',
+    highlights: [
+      {
+        label: 'Augustine & Matthew Henry on Genesis 1',
+        href: '/commentaries',
+      },
+      {
+        label: 'Spurgeon Treasury of David on Psalm 23',
+        href: '/commentaries',
+      },
+    ],
+  },
+  {
+    key: 'perspectives',
+    titleOverride: 'Different Interpretations',
+    descOverride:
+      'Compare Catholic, Orthodox, Reformed & historic Christian views fairly',
+    icon: '⚖️',
+    href: '/perspectives',
+    highlights: [
+      {
+        label: 'Genesis 1 Days · Matthew 16:18 · John 3:5',
+        href: '/perspectives',
+      },
+      { label: 'Two Genealogies of Jesus Compared', href: '/perspectives' },
+    ],
+  },
+  {
+    key: 'qa',
+    titleOverride: 'Bible Q & A',
+    descOverride:
+      'Citation-grounded answers on canon, manuscripts, history & tough questions',
+    icon: '❓',
+    href: '/qa',
+    highlights: [
+      { label: 'Why Protestant (66) vs Catholic (73)?', href: '/qa' },
+      { label: 'Save Personal Study Questions', href: '/qa' },
+    ],
+  },
+  {
+    key: 'library',
+    titleOverride: 'Licensed Bibles Collection',
+    descOverride:
+      'Browse 1,590 catalogued translations, open offline rights & API plans',
+    icon: '🏛',
+    href: '/library',
+    highlights: [
+      { label: 'Tier 1 Open Texts + Tier 2/3 Roadmap', href: '/library' },
+      { label: 'Publisher Permission Request Pack', href: '/library' },
+    ],
+  },
+  {
+    key: 'videos',
+    titleOverride: 'Bible Study Videos',
+    descOverride:
+      'Curated English, Telugu & Hindi video overviews and archaeology talks',
+    icon: '🎬',
+    href: '/videos',
+    highlights: [
+      { label: 'Book Overviews & Biblical Word Studies', href: '/videos' },
+    ],
+  },
+  {
+    key: 'wallpapers',
+    titleOverride: 'Word of the Day Wallpapers',
+    descOverride:
+      'Create & apply custom phone/desktop wallpapers in Normal or Glass styles',
+    icon: '🖼',
+    href: '/wallpapers',
+    highlights: [
+      { label: 'Desktop 4K & Mobile Lock Screen Export', href: '/wallpapers' },
+    ],
+  },
 ];
 
 export default function ExplorePage() {
   const t = useTranslations('explore');
+  const tNav = useTranslations('nav');
+  const tStudyPages = useTranslations('studyPages');
+  const tStudyUi = useTranslations('studyUi');
   const params = useParams();
   const locale = (params?.locale as Locale) ?? 'en';
 
+  const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (key: string) => {
+    setExpandedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const allExpanded = EXPLORE_ITEMS.every((item) =>
+    Boolean(expandedKeys[item.key]),
+  );
+
+  const handleToggleAll = () => {
+    const nextState = !allExpanded;
+    const next: Record<string, boolean> = {};
+    for (const item of EXPLORE_ITEMS) {
+      next[item.key] = nextState;
+    }
+    setExpandedKeys(next);
+  };
+
   return (
     <>
-      <PageHeader
-        title={t('title')}
-        subtitle="Discover biblical people, genealogical lines, holy geography, and historical events."
-      />
+      <PageHeader title={t('title')} subtitle={tStudyUi('exploreSubtitle')} />
       <PageContent>
-        <div className={`${styles.grid} ${styles.grid4}`}>
-          {exploreItems.map((item) => (
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '10px',
+            marginBottom: 'var(--space-4)',
+          }}
+        >
+          <span className={styles.featureBadge}>
+            {EXPLORE_ITEMS.length} {tStudyUi('hubsBadge')}
+          </span>
+          <div
+            style={{
+              display: 'flex',
+              gap: '8px',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+            }}
+          >
             <Link
-              key={item.key}
-              href={item.href}
+              href="/search"
               locale={locale}
-              style={{
-                textDecoration: 'none',
-                color: 'inherit',
-                display: 'flex',
-              }}
+              className={styles.tab}
+              style={{ textDecoration: 'none' }}
             >
-              <Card interactive style={{ width: '100%', cursor: 'pointer' }}>
+              <span>{tNav('search')} →</span>
+            </Link>
+            <button
+              type="button"
+              className={`${styles.tab} ${allExpanded ? styles.tabActive : ''}`}
+              onClick={handleToggleAll}
+              aria-expanded={allExpanded}
+            >
+              {allExpanded ? tStudyUi('collapseAll') : tStudyUi('expandAll')}
+            </button>
+          </div>
+        </div>
+
+        <div className={`${styles.grid} ${styles.grid4}`}>
+          {EXPLORE_ITEMS.map((item) => {
+            const isExpanded = Boolean(expandedKeys[item.key]);
+            const subtitleKey = `${item.key}Subtitle` as
+              | 'peopleSubtitle'
+              | 'geographySubtitle'
+              | 'timelineSubtitle'
+              | 'cultureSubtitle'
+              | 'concordanceSubtitle'
+              | 'commentariesSubtitle'
+              | 'perspectivesSubtitle'
+              | 'qaSubtitle'
+              | 'librarySubtitle'
+              | 'videosSubtitle'
+              | 'wallpapersSubtitle';
+            const displayTitle =
+              locale !== 'en'
+                ? tNav(
+                    item.key as
+                      | 'people'
+                      | 'vamsavali'
+                      | 'geography'
+                      | 'timeline'
+                      | 'culture'
+                      | 'concordance'
+                      | 'commentaries'
+                      | 'perspectives'
+                      | 'qa'
+                      | 'library'
+                      | 'videos'
+                      | 'wallpapers',
+                  )
+                : item.titleOverride ||
+                  t(
+                    item.key as
+                      'people' | 'vamsavali' | 'geography' | 'timeline',
+                  );
+            const displayDesc =
+              locale !== 'en'
+                ? item.key === 'vamsavali'
+                  ? t('vamsavaliDesc')
+                  : tStudyPages(subtitleKey)
+                : item.descOverride ||
+                  t(
+                    `${item.key}Desc` as
+                      | 'peopleDesc'
+                      | 'vamsavaliDesc'
+                      | 'geographyDesc'
+                      | 'timelineDesc',
+                  );
+
+            return (
+              <Card
+                key={item.key}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
                 <div
                   style={{ fontSize: '2rem', marginBlockEnd: 'var(--space-3)' }}
                   aria-hidden="true"
                 >
                   {item.icon}
                 </div>
-                <CardTitle>{t(item.key)}</CardTitle>
-                <CardDescription>{t(`${item.key}Desc`)}</CardDescription>
+                <CardTitle>{displayTitle}</CardTitle>
+                <CardDescription>{displayDesc}</CardDescription>
+
+                {isExpanded && (
+                  <div
+                    style={{
+                      marginTop: '14px',
+                      paddingTop: '12px',
+                      borderTop: '1px solid var(--color-border-subtle)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '8px',
+                    }}
+                  >
+                    {item.highlights.map((hl) => (
+                      <Link
+                        key={hl.label}
+                        href={hl.href}
+                        locale={locale}
+                        className={styles.featureLink}
+                        style={{
+                          justifyContent: 'space-between',
+                          width: '100%',
+                        }}
+                      >
+                        <span>{hl.label}</span>
+                        <span>↗</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
                 <div
                   style={{
-                    marginTop: '12px',
-                    fontSize: '13px',
-                    color: '#C5A15A',
-                    fontWeight: 600,
+                    marginTop: 'auto',
+                    paddingTop: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                    flexWrap: 'wrap',
                   }}
                 >
-                  Explore →
+                  <button
+                    type="button"
+                    className={`${styles.tab} ${isExpanded ? styles.tabActive : ''}`}
+                    style={{
+                      padding: '4px 12px',
+                      fontSize: '12px',
+                      minHeight: '30px',
+                    }}
+                    onClick={() => toggleExpand(item.key)}
+                    aria-expanded={isExpanded}
+                  >
+                    {isExpanded ? 'Hide Topics ▴' : 'Topics ▾'}
+                  </button>
+
+                  <Link
+                    href={item.href}
+                    locale={locale}
+                    className={styles.featureLink}
+                    style={{ fontSize: '13px' }}
+                  >
+                    {tStudyUi('openBtn')}
+                  </Link>
                 </div>
               </Card>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </PageContent>
     </>

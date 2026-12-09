@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
+import type { Locale } from '../../i18n/config';
 import type { BibleBook } from '../../data/bible/types';
 import { BIBLE_BOOKS, getBook } from '../../data/bible/books';
 import { getChapterContent } from '../../data/bible/fixtures';
@@ -13,7 +14,7 @@ interface BookPickerProps {
   currentChapter: number;
   currentVerse: number;
   onSelect: (bookId: string, chapter: number, verse?: number) => void;
-  locale?: 'en' | 'te' | 'ar';
+  locale?: Locale;
 }
 
 type TabMode = 'books' | 'chapters' | 'verses';

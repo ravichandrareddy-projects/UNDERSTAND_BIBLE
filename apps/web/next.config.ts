@@ -2,7 +2,15 @@ import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+const isTauriStaticBuild = process.env.TAURI_BUILD === '1';
 
-const nextConfig: NextConfig = {/* — AG-01 PWA shell config — */};
+const nextConfig: NextConfig = {
+  ...(isTauriStaticBuild
+    ? {
+        output: 'export',
+        images: { unoptimized: true },
+      }
+    : {}),
+};
 
 export default withNextIntl(nextConfig);

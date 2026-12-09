@@ -116,7 +116,7 @@ test('Phase 2 Dynamic Realistic Pacing: Scales duration with canonical distance 
   );
   assert.ok(
     content.includes('Opening from the Center') ||
-      content.includes('strategy: \'center\''),
+      content.includes("strategy: 'center'"),
     'Supports natural opening from center for Psalms',
   );
 });

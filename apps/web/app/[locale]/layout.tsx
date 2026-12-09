@@ -54,7 +54,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   const dir = localeDirection[locale as Locale];
 
   return (
-    <html lang={locale} dir={dir} data-theme="light">
+    <html lang={locale} dir={dir} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('understand_bible_ui_theme');if(t==='light'||t==='glass'||t==='dark'||t==='sepia'){document.documentElement.setAttribute('data-theme',t);}var p=localStorage.getItem('understand_bible_ui_palette');if(p==='sacred'||p==='heritage'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <a href="#main-content" className="skip-link">

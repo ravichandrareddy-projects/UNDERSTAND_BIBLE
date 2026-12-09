@@ -1,18 +1,38 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '../../i18n/navigation';
 import type { Locale } from '../../i18n/config';
+import enMessages from '../../messages/en.json';
 import styles from './BottomNav.module.css';
 
+type NavKey = keyof typeof enMessages.nav;
+
 export function BottomNav({ locale }: { locale: Locale }) {
-  const tNav = useTranslations('nav');
   const pathname = usePathname();
+
+  const renderDualBottom = (key: NavKey, shortEn?: string) => {
+    const enLabel = shortEn ?? enMessages.nav[key];
+    return <span className={styles.bottomLabel}>{enLabel}</span>;
+  };
 
   const isHome = pathname === '/today' || pathname === '/';
   const isRead = pathname.startsWith('/read');
-  const isVamsavali = pathname.startsWith('/vamsavali');
-  const isExplore = pathname.startsWith('/explore');
+  const isHistory = pathname.startsWith('/history');
+  const isExplore =
+    pathname.startsWith('/explore') ||
+    pathname.startsWith('/vamsavali') ||
+    pathname.startsWith('/geography') ||
+    pathname.startsWith('/timeline') ||
+    pathname.startsWith('/people') ||
+    pathname.startsWith('/culture') ||
+    pathname.startsWith('/concordance') ||
+    pathname.startsWith('/commentaries') ||
+    pathname.startsWith('/perspectives') ||
+    pathname.startsWith('/qa') ||
+    pathname.startsWith('/library') ||
+    pathname.startsWith('/videos') ||
+    pathname.startsWith('/wallpapers') ||
+    pathname.startsWith('/search');
   const isPlans = pathname.startsWith('/plans');
   const isSettings = pathname.startsWith('/settings');
 
@@ -42,7 +62,7 @@ export function BottomNav({ locale }: { locale: Locale }) {
             <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
         </span>
-        <span>{tNav('home')}</span>
+        {renderDualBottom('home')}
       </Link>
 
       {/* Read */}
@@ -65,15 +85,15 @@ export function BottomNav({ locale }: { locale: Locale }) {
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
         </span>
-        <span>{tNav('read')}</span>
+        {renderDualBottom('read', 'Read')}
       </Link>
 
-      {/* Vamsavali — Requirement F: Dedicated visible mobile tab */}
+      {/* History (Local Storage) */}
       <Link
-        href="/vamsavali"
+        href="/history"
         locale={locale}
-        className={`${styles.navItem} ${isVamsavali ? styles.active : ''}`}
-        aria-current={isVamsavali ? 'page' : undefined}
+        className={`${styles.navItem} ${isHistory ? styles.active : ''}`}
+        aria-current={isHistory ? 'page' : undefined}
       >
         <span className={styles.navIcon} aria-hidden="true">
           <svg
@@ -84,16 +104,15 @@ export function BottomNav({ locale }: { locale: Locale }) {
             stroke="currentColor"
             strokeWidth="2"
           >
-            <circle cx="12" cy="5" r="3" />
-            <circle cx="6" cy="19" r="3" />
-            <circle cx="18" cy="19" r="3" />
-            <path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l4 2" />
           </svg>
         </span>
-        <span>{tNav('vamsavali')}</span>
+        {renderDualBottom('history')}
       </Link>
 
-      {/* Explore */}
+      {/* Discover */}
       <Link
         href="/explore"
         locale={locale}
@@ -113,7 +132,7 @@ export function BottomNav({ locale }: { locale: Locale }) {
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
         </span>
-        <span>{tNav('explore')}</span>
+        {renderDualBottom('discover')}
       </Link>
 
       {/* Plans */}
@@ -138,7 +157,7 @@ export function BottomNav({ locale }: { locale: Locale }) {
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
         </span>
-        <span>{tNav('plans')}</span>
+        {renderDualBottom('plans', 'Plans')}
       </Link>
 
       {/* Settings */}
@@ -161,7 +180,7 @@ export function BottomNav({ locale }: { locale: Locale }) {
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </span>
-        <span>{tNav('settings')}</span>
+        {renderDualBottom('settings')}
       </Link>
     </nav>
   );

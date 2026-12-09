@@ -11,12 +11,17 @@
     inset-inline-start: 0;
     width: 16rem;
     background-color: var(--color-primary);
+    border-inline-end: 1px solid transparent;
     color: var(--color-text-on-primary);
     z-index: var(--z-nav);
     padding-top: var(--space-6);
     overflow-y: auto;
     overflow-x: hidden;
     box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+    transition:
+      background-color var(--transition-theme),
+      border-color var(--transition-theme),
+      box-shadow var(--transition-theme);
   }
 
   /* Logo Area */
@@ -59,14 +64,17 @@
     gap: var(--space-1);
     padding-inline: var(--space-3);
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .navItem {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    padding: 8px var(--space-4);
     border-radius: var(--radius-md);
+    border: 1px solid transparent;
     color: rgba(247, 244, 234, 0.85);
     text-decoration: none;
     font-family: var(--font-sans);
@@ -82,6 +90,7 @@
 
   .navItemActive {
     background-color: #244b3e;
+    border: 1px solid transparent;
     color: #ffffff;
     font-weight: 600;
   }
@@ -98,31 +107,78 @@
 
   .navLabel {
     flex: 1;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    line-height: 1.25;
+  }
+
+  .navEnText {
+    font-weight: 600;
+  }
+
+  .navNativeText {
+    font-size: 0.82em;
+    opacity: 0.88;
+    font-weight: 500;
+  }
+
+  .navNativeText::before {
+    content: '· ';
+    opacity: 0.7;
+  }
+
+  .navButton {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: start;
   }
 
   .dropdownArrow {
     font-size: 0.75rem;
-    color: rgba(247, 244, 234, 0.6);
+    color: rgba(247, 244, 234, 0.7);
+    display: inline-block;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dropdownArrowOpen {
+    transform: rotate(180deg);
   }
 
   /* Sub-items */
   .subList {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     padding-inline-start: var(--space-6);
     margin-block: 2px;
+    animation: subListFade 0.2s ease-out;
+  }
+
+  @keyframes subListFade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .subItem {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: 6px var(--space-3);
+    min-height: 34px;
     border-radius: var(--radius-md);
-    color: rgba(247, 244, 234, 0.75);
+    color: rgba(247, 244, 234, 0.9);
     text-decoration: none;
-    font-size: 0.825rem;
+    font-size: 0.84rem;
     transition: all var(--transition-fast);
   }
 
@@ -142,8 +198,79 @@
     margin-top: auto;
     position: relative;
     width: 100%;
-    height: 120px;
+    height: 68px;
+    flex-shrink: 0;
     overflow: hidden;
     pointer-events: none;
+  }
+}
+
+/* ============================================================
+   LIQUID GLASS THEME SIDEBAR OVERRIDES
+   ============================================================ */
+@media (min-width: 900px) {
+  :global([data-theme='glass']) .desktopNav {
+    background-color: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border-inline-end-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      8px 0 36px rgba(0, 0, 0, 0.45),
+      inset -1px 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  :global([data-theme='glass']) .navItem {
+    color: rgba(247, 244, 234, 0.78);
+    border-color: transparent;
+  }
+
+  :global([data-theme='glass']) .navItem:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  :global([data-theme='glass']) .navItemActive {
+    background-color: rgba(212, 175, 96, 0.22);
+    border-color: rgba(244, 212, 140, 0.65);
+    color: #ffffff;
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+
+  :global([data-theme='glass']) .navIcon {
+    color: #f4d898;
+  }
+
+  :global([data-theme='glass']) .subItem {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+
+  :global([data-theme='glass']) .subItem:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  :global([data-theme='glass']) .subItemActive {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(244, 212, 140, 0.45);
+    color: #f4d898;
+  }
+
+  :global([data-theme='glass']) .sidebarFooter {
+    mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 25%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 25%,
+      transparent 100%
+    );
+    opacity: 0.75;
   }
 }

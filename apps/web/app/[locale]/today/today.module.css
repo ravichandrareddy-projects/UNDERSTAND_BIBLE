@@ -1,10 +1,16 @@
 .dashboardContainer {
-  padding: 0 var(--space-8) var(--space-8);
+  padding: 0 var(--space-4) var(--space-6);
   max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .dashboardContainer {
+    padding: 0 var(--space-8) var(--space-8);
+  }
 }
 
 /* Two-column layout: Left Main (flex: 1.8), Right Sidebar (flex: 1) */
@@ -48,19 +54,72 @@
   align-items: center;
 }
 
+.heroCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 245, 235, 0.96) 0%,
+    rgba(248, 245, 235, 0.9) 52%,
+    rgba(248, 245, 235, 0.35) 78%,
+    rgba(248, 245, 235, 0.06) 100%
+  );
+}
+
+[dir='rtl'] .heroCard::before {
+  background: linear-gradient(
+    270deg,
+    rgba(248, 245, 235, 0.96) 0%,
+    rgba(248, 245, 235, 0.9) 52%,
+    rgba(248, 245, 235, 0.35) 78%,
+    rgba(248, 245, 235, 0.06) 100%
+  );
+}
+
 .heroArtwork {
   position: absolute;
   top: 0;
   right: 0;
-  width: 48%;
+  width: 52%;
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.92) 62%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.92) 62%,
+    black 100%
+  );
 }
 
 [dir='rtl'] .heroArtwork {
   right: auto;
   left: 0;
+  mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.92) 62%,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.92) 62%,
+    black 100%
+  );
 }
 
 .heroImg {
@@ -72,53 +131,74 @@
   object-position: left center;
 }
 
-.heroArtOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    #f8f5eb 0%,
-    rgba(248, 245, 235, 0.8) 12%,
-    rgba(248, 245, 235, 0.15) 30%,
-    transparent 55%
-  );
-  pointer-events: none;
-}
-
-[dir='rtl'] .heroArtOverlay {
-  background: linear-gradient(
-    to left,
-    #f8f5eb 0%,
-    rgba(248, 245, 235, 0.8) 12%,
-    rgba(248, 245, 235, 0.15) 30%,
-    transparent 55%
-  );
-}
-
 .heroContent {
   position: relative;
-  z-index: 2;
-  max-width: 440px;
-  padding: 32px 36px;
+  z-index: 3;
+  max-width: 500px;
+  padding: 28px 34px;
 }
 
-.quoteMark {
-  font-family: var(--font-serif);
-  font-size: 3.5rem;
-  line-height: 0.75;
-  color: #c5a15a;
-  margin-bottom: 8px;
+@media (max-width: 640px) {
+  .heroCard {
+    min-height: 230px;
+  }
+  .heroArtwork {
+    width: 100%;
+    opacity: 0.32;
+  }
+  .heroContent {
+    padding: 22px 20px;
+  }
+}
+
+.dailyWordBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dailyWordBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(24, 61, 50, 0.1);
+  border: 1px solid rgba(197, 161, 90, 0.45);
+  color: #183d32;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dailyDateChip {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7d6737;
 }
 
 .quoteText {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: 600;
   font-style: italic;
   color: #292b28;
-  line-height: 1.35;
-  margin: 0 0 12px 0;
+  line-height: 1.38;
+  margin: 0 0 10px 0;
   letter-spacing: -0.01em;
+}
+
+.dailyReflection {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: #5a5d58;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
 }
 
 .quoteRefRow {
@@ -156,7 +236,7 @@
   font-weight: 600;
   text-decoration: none;
   transition: all var(--transition-fast);
-  border: none;
+  border: 1.5px solid transparent;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(24, 61, 50, 0.2);
 }
@@ -205,7 +285,7 @@
    3. CONTINUE READING CARD
    ============================================================ */
 .continueCard {
-  background: #faf8f3;
+  background-color: #faf8f3;
   border: 1px solid #ebe4d5;
   border-radius: 14px;
   padding: 14px 18px;
@@ -282,6 +362,7 @@
   gap: 6px;
   padding: 8px 18px;
   background-color: #183d32;
+  border: 1.5px solid transparent;
   color: #ffffff;
   border-radius: 8px;
   font-size: 14px;
@@ -297,7 +378,7 @@
 
 /* Empty State for Continue Reading */
 .emptyContinueCard {
-  background: #faf8f3;
+  background-color: #faf8f3;
   border: 1.5px dashed #d5cebe;
   border-radius: 14px;
   padding: 20px 24px;
@@ -425,7 +506,7 @@
 }
 
 .discoverCard {
-  background: #faf8f3;
+  background-color: #faf8f3;
   border: 1px solid #ebe4d5;
   border-radius: 12px;
   overflow: hidden;
@@ -498,7 +579,7 @@
    ============================================================ */
 .readingCard {
   position: relative;
-  background: #faf8f3;
+  background-color: #faf8f3;
   border: 1px solid #ebe4d5;
   border-radius: 16px;
   padding: 22px;
@@ -513,7 +594,10 @@
   width: 120px;
   height: 60px;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(225deg, black 15%, transparent 78%);
+  -webkit-mask-image: linear-gradient(225deg, black 15%, transparent 78%);
 }
 
 [dir='rtl'] .readingCardHeaderImg {
@@ -597,6 +681,7 @@
   width: 100%;
   padding: 11px;
   background-color: #183d32;
+  border: 1.5px solid transparent;
   color: #ffffff;
   border-radius: 8px;
   font-size: 14px;
@@ -613,7 +698,7 @@
    6. RIGHT COLUMN: READING PROGRESS
    ============================================================ */
 .progressCard {
-  background: #faf8f3;
+  background-color: #faf8f3;
   border: 1px solid #ebe4d5;
   border-radius: 16px;
   padding: 22px;
@@ -715,70 +800,286 @@
 }
 
 /* ============================================================
-   7. DESIGN COLOUR PALETTE FOOTER BAR
+   7. DARK & SEPIA THEME ADAPTATIONS
    ============================================================ */
-.paletteBar {
-  background: #faf8f3;
-  border: 1px solid #ebe4d5;
-  border-radius: 12px;
-  padding: 14px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  box-shadow: 0 2px 8px rgba(41, 43, 40, 0.03);
+:global([data-theme='dark']) .heroCard,
+:global([data-theme='dark']) .continueCard,
+:global([data-theme='dark']) .emptyContinueCard,
+:global([data-theme='dark']) .discoverCard,
+:global([data-theme='dark']) .readingCard,
+:global([data-theme='dark']) .progressCard {
+  background-color: rgba(20, 26, 22, 0.56);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.paletteTitle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
-  color: #292b28;
+:global([data-theme='dark']) .heroArtwork {
+  opacity: 0.85;
 }
 
-.swatchGroup {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+:global([data-theme='dark']) .readingCardHeaderImg {
+  opacity: 0;
 }
 
-.swatchItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+:global([data-theme='dark']) .dailyWordBadge {
+  background: rgba(197, 161, 90, 0.18);
+  border-color: rgba(235, 200, 128, 0.48);
+  color: #f4d898;
 }
 
-.swatchColor {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  flex-shrink: 0;
+:global([data-theme='dark']) .dailyDateChip {
+  color: #c5a15a;
 }
 
-.swatchText {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
+:global([data-theme='dark']) .quoteText,
+:global([data-theme='dark']) .quoteRef,
+:global([data-theme='dark']) .sectionTitle,
+:global([data-theme='dark']) .continueBook,
+:global([data-theme='dark']) .emptyContinueTitle,
+:global([data-theme='dark']) .discoverCardTitle,
+:global([data-theme='dark']) .readingHeaderRow,
+:global([data-theme='dark']) .planTitle,
+:global([data-theme='dark']) .readingDetailItem,
+:global([data-theme='dark']) .progressCardTitle,
+:global([data-theme='dark']) .progressSubtitle,
+:global([data-theme='dark']) .progressStatRow,
+:global([data-theme='dark']) .statLeft,
+:global([data-theme='dark']) .statRight {
+  color: #f2efe6;
 }
 
-.swatchName {
-  font-size: 12px;
-  font-weight: 600;
-  color: #292b28;
+:global([data-theme='dark']) .dailyReflection,
+:global([data-theme='dark']) .continueChapter,
+:global([data-theme='dark']) .emptyContinueDesc,
+:global([data-theme='dark']) .discoverCardDesc,
+:global([data-theme='dark']) .viewAllLink,
+:global([data-theme='dark']) .dayLabel,
+:global([data-theme='dark']) .progressPercent {
+  color: #b4b1a8;
 }
 
-.swatchHex {
-  font-size: 11px;
-  font-weight: 500;
-  color: #71716a;
+:global([data-theme='dark']) .readingDetailsList,
+:global([data-theme='dark']) .readingDetailItem {
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-.swatchRole {
-  font-size: 10px;
-  color: #9a988f;
+:global([data-theme='dark']) .readingBadge {
+  background-color: rgba(197, 161, 90, 0.2);
+  color: #f4d898;
+}
+
+:global([data-theme='dark']) .markCompleteBtn {
+  border-color: rgba(197, 161, 90, 0.6);
+  color: #f4d898;
+}
+
+:global([data-theme='dark']) .markCompleteBtnActive {
+  background: #c5a15a;
+  color: #0b1612;
+}
+
+:global([data-theme='dark']) .emptyContinueIcon {
+  background-color: rgba(197, 161, 90, 0.14);
+}
+
+:global([data-theme='dark']) .progressBarTrack {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+:global([data-theme='dark']) .progressBarFill {
+  background-color: #c5a15a;
+}
+
+:global([data-theme='dark']) .dayCircleEmpty {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+:global([data-theme='sepia']) .heroCard,
+:global([data-theme='sepia']) .continueCard,
+:global([data-theme='sepia']) .emptyContinueCard,
+:global([data-theme='sepia']) .discoverCard,
+:global([data-theme='sepia']) .readingCard,
+:global([data-theme='sepia']) .progressCard {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border);
+}
+
+/* ============================================================
+   8. 2ND SIGNATURE THEME: LIQUID GLASS (Frosted White Glass on Dark Smoke)
+   ============================================================ */
+:global([data-theme='glass']) .heroCard,
+:global([data-theme='glass']) .continueCard,
+:global([data-theme='glass']) .emptyContinueCard,
+:global([data-theme='glass']) .discoverCard,
+:global([data-theme='glass']) .readingCard,
+:global([data-theme='glass']) .progressCard {
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 28px 60px rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme='glass']) .emptyContinueCard {
+  border-style: solid;
+}
+
+:global([data-theme='glass']) .continueCard:hover,
+:global([data-theme='glass']) .discoverCard:hover,
+:global([data-theme='glass']) .heroCard:hover {
+  border-color: rgba(255, 255, 255, 0.54);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.52),
+    0 0 26px rgba(255, 255, 255, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+}
+
+:global([data-theme='glass']) .heroCard::before {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 19, 14, 0.9) 0%,
+    rgba(7, 19, 14, 0.78) 56%,
+    rgba(7, 19, 14, 0.25) 100%
+  );
+}
+
+:global([data-theme='glass']) [dir='rtl'] .heroCard::before {
+  background: linear-gradient(
+    270deg,
+    rgba(7, 19, 14, 0.9) 0%,
+    rgba(7, 19, 14, 0.78) 56%,
+    rgba(7, 19, 14, 0.25) 100%
+  );
+}
+
+:global([data-theme='glass']) .heroArtwork {
+  opacity: 0.52;
+}
+
+:global([data-theme='glass']) .readingCardHeaderImg {
+  opacity: 0;
+}
+
+:global([data-theme='glass']) .dailyWordBadge {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(244, 212, 140, 0.65);
+  color: #f8e4b0;
+}
+
+:global([data-theme='glass']) .dailyDateChip {
+  color: #e5c178;
+}
+
+:global([data-theme='glass']) .quoteText,
+:global([data-theme='glass']) .quoteRef,
+:global([data-theme='glass']) .sectionTitle,
+:global([data-theme='glass']) .continueBook,
+:global([data-theme='glass']) .emptyContinueTitle,
+:global([data-theme='glass']) .discoverCardTitle,
+:global([data-theme='glass']) .readingHeaderRow,
+:global([data-theme='glass']) .planTitle,
+:global([data-theme='glass']) .readingDetailItem,
+:global([data-theme='glass']) .progressCardTitle,
+:global([data-theme='glass']) .progressSubtitle,
+:global([data-theme='glass']) .progressStatRow,
+:global([data-theme='glass']) .statLeft,
+:global([data-theme='glass']) .statRight {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .dailyReflection,
+:global([data-theme='glass']) .continueChapter,
+:global([data-theme='glass']) .emptyContinueDesc,
+:global([data-theme='glass']) .discoverCardDesc,
+:global([data-theme='glass']) .viewAllLink,
+:global([data-theme='glass']) .dayLabel,
+:global([data-theme='glass']) .progressPercent {
+  color: rgba(247, 244, 234, 0.74);
+}
+
+:global([data-theme='glass']) .viewAllLink:hover,
+:global([data-theme='glass']) .readingDetailPassageLink:hover {
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .readingDetailsList,
+:global([data-theme='glass']) .readingDetailItem {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:global([data-theme='glass']) .readingBadge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f4d898;
+  border-radius: 999px;
+}
+
+:global([data-theme='glass']) .markCompleteBtn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+:global([data-theme='glass']) .markCompleteBtnActive {
+  background-color: #dfbf7b;
+  border-color: #ffffff;
+  color: #091510;
+}
+
+:global([data-theme='glass']) .heroButton,
+:global([data-theme='glass']) .continueButton,
+:global([data-theme='glass']) .startReadingBtn {
+  border-radius: 999px;
+  background-color: rgba(218, 179, 98, 0.28);
+  border-color: rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -10px 24px rgba(255, 255, 255, 0.08);
+}
+
+:global([data-theme='glass']) .heroButton:hover,
+:global([data-theme='glass']) .continueButton:hover,
+:global([data-theme='glass']) .startReadingBtn:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(229, 193, 120, 0.3),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72);
+}
+
+:global([data-theme='glass']) .emptyContinueIcon {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .progressBarTrack {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+:global([data-theme='glass']) .progressBarFill {
+  background: linear-gradient(90deg, #f4d898, #ffffff);
+}
+
+:global([data-theme='glass']) .dayCircleEmpty {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme='glass']) .dayCircleChecked {
+  background: linear-gradient(135deg, #f8e3ac 0%, #c5a15a 100%);
+}
+
+:global([data-theme='glass']) .dayCircleChecked svg {
+  stroke: #091510;
 }

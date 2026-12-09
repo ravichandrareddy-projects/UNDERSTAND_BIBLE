@@ -2,7 +2,9 @@ node_modules/
 .pnpm-store/
 .turbo/
 .next/
+out/
 dist/
+apps/desktop/
 coverage/
 *.tsbuildinfo
 next-env.d.ts

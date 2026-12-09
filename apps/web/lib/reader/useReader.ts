@@ -12,6 +12,8 @@ import type {
   ReadingPosition,
 } from '../../data/bible/types';
 import { BIBLE_BOOKS, getBook } from '../../data/bible/books';
+import { getLocaleDefaultEditionId } from '../../data/bible/dailyWords';
+import type { Locale } from '../../i18n/config';
 import {
   BIBLE_EDITIONS,
   DEFAULT_PRIMARY_EDITION,
@@ -19,6 +21,15 @@ import {
   getEdition,
 } from '../../data/bible/editions';
 import { getChapterContent } from '../../data/bible/fixtures';
+import {
+  loadCompletedChapters,
+  markChapterCompleted,
+  toggleChapterCompleted,
+  isChapterCompleted as checkChapterCompleted,
+  recordReadingHistory,
+  PROGRESS_CHANGE_EVENT,
+  type CompletedChaptersMap,
+} from '../progress/bibleProgress';
 
 const STORAGE_KEYS = {
   LAST_POSITION: 'understand_bible_last_reading_pos',
@@ -34,13 +45,19 @@ const DEFAULT_PREFERENCES: ReaderPreferences = {
   verseNumbers: 'superscript',
   linkScrolling: true,
   batchSize: 3,
+  showWholeChapter: false,
+  pageAnimationStyle: '3d-turn',
+  autoScrollWpm: 160,
 };
 
 export function useReader(
   initialBookId = 'JHN',
   initialChapter = 3,
   initialVerse = 1,
+  locale: Locale = 'en',
 ) {
+  const localeDefaultEdition = getLocaleDefaultEditionId(locale);
+
   // Navigation State
   const [bookId, setBookId] = useState<string>(initialBookId);
   const [chapterNumber, setChapterNumber] = useState<number>(initialChapter);
@@ -51,7 +68,7 @@ export function useReader(
 
   // Editions & Parallel state
   const [primaryEditionId, setPrimaryEditionId] = useState<string>(
-    DEFAULT_PRIMARY_EDITION,
+    localeDefaultEdition || DEFAULT_PRIMARY_EDITION,
   );
   const [isParallel, setIsParallel] = useState<boolean>(false);
   const [parallelEditionId, setParallelEditionId] = useState<string>(
@@ -65,9 +82,12 @@ export function useReader(
   const [preferences, setPreferences] =
     useState<ReaderPreferences>(DEFAULT_PREFERENCES);
 
-  // User Annotations
+  // User Annotations & Bible Completion Progress
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
+  const [completedChapters, setCompletedChapters] =
+    useState<CompletedChaptersMap>({});
+  const hasHydratedRef = useRef(false);
 
   // Dialog / Modal Visibility States
   const [isBookPickerOpen, setIsBookPickerOpen] = useState(false);
@@ -81,7 +101,10 @@ export function useReader(
   );
 
   // Current Book & Chapter Content
-  const currentBook: BibleBook = useMemo(() => getBook(bookId), [bookId]);
+  const currentBook: BibleBook = useMemo(
+    () => getBook(bookId, preferences.tradition || 'protestant'),
+    [bookId, preferences.tradition],
+  );
   const primaryEdition: BibleEdition = useMemo(
     () => getEdition(primaryEditionId),
     [primaryEditionId],
@@ -110,15 +133,34 @@ export function useReader(
     );
   }, [activeVerseNumber, primaryChapterContent.totalVerses]);
 
-  // Load saved state on mount
+  // Load saved state & explicit URL deep-link params on mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     try {
-      // 1. Restore preferences
+      // 1. Restore preferences (including onboarding primary/secondary edition)
       const savedPrefs = localStorage.getItem(STORAGE_KEYS.PREFERENCES);
+      let parsedPrefs: Partial<ReaderPreferences> = {};
       if (savedPrefs) {
-        setPreferences((prev) => ({ ...prev, ...JSON.parse(savedPrefs) }));
+        parsedPrefs = JSON.parse(savedPrefs) as Partial<ReaderPreferences>;
+        setPreferences((prev) => ({ ...prev, ...parsedPrefs }));
+        if (parsedPrefs.primaryEditionId) {
+          const storedEd = getEdition(parsedPrefs.primaryEditionId);
+          const matchesLocale =
+            storedEd.language === locale ||
+            (!['en', 'te', 'hi', 'ar'].includes(locale) &&
+              storedEd.language === 'en');
+          setPrimaryEditionId(
+            matchesLocale ? storedEd.id : localeDefaultEdition,
+          );
+        } else {
+          setPrimaryEditionId(localeDefaultEdition);
+        }
+        if (parsedPrefs.secondaryEditionId) {
+          setParallelEditionId(parsedPrefs.secondaryEditionId);
+        }
+      } else {
+        setPrimaryEditionId(localeDefaultEdition);
       }
 
       // 2. Restore bookmarks
@@ -127,28 +169,105 @@ export function useReader(
         setBookmarks(JSON.parse(savedBookmarks));
       }
 
-      // 3. Restore highlights
+      // 3. Restore highlights & completed chapters
       const savedHighlights = localStorage.getItem(STORAGE_KEYS.HIGHLIGHTS);
       if (savedHighlights) {
         setHighlights(JSON.parse(savedHighlights));
       }
+      setCompletedChapters(loadCompletedChapters());
 
-      // 4. Restore last reading position if no explicit URL parameters
-      const savedPosition = localStorage.getItem(STORAGE_KEYS.LAST_POSITION);
-      if (savedPosition) {
-        const pos: ReadingPosition = JSON.parse(savedPosition);
-        if (pos.bookId && pos.chapterNumber) {
-          setBookId(pos.bookId);
-          setChapterNumber(pos.chapterNumber);
-          setTargetVerseNumber(pos.verseNumber || 1);
-          setActiveVerseNumber(pos.verseNumber || 1);
-          if (pos.editionId) setPrimaryEditionId(pos.editionId);
+      // 4. Honor explicit URL query parameters first (?book=GEN&chapter=1&verse=1)
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlBook = urlParams.get('book');
+      const urlChapter = Number(urlParams.get('chapter'));
+      const urlVerse = Number(urlParams.get('verse'));
+      const urlEdition = urlParams.get('edition');
+
+      if (urlEdition) {
+        setPrimaryEditionId(urlEdition);
+      }
+
+      if (urlBook) {
+        const isDcBook = [
+          'TOB',
+          'JDT',
+          'WIS',
+          'SIR',
+          'BAR',
+          '1MA',
+          '2MA',
+        ].includes(urlBook.toUpperCase());
+        const resolvedBook = getBook(
+          urlBook,
+          isDcBook ? 'catholic' : parsedPrefs.tradition || 'protestant',
+        );
+        const validChapter =
+          Number.isFinite(urlChapter) &&
+          urlChapter >= 1 &&
+          urlChapter <= resolvedBook.chaptersCount
+            ? urlChapter
+            : 1;
+        const validVerse =
+          Number.isFinite(urlVerse) && urlVerse >= 1 ? urlVerse : 1;
+        setBookId(resolvedBook.id);
+        setChapterNumber(validChapter);
+        setTargetVerseNumber(validVerse);
+        setActiveVerseNumber(validVerse);
+        const batchSize =
+          parsedPrefs.batchSize || DEFAULT_PREFERENCES.batchSize;
+        setLoadedVersesCount(
+          Math.max(batchSize, Math.ceil(validVerse / batchSize) * batchSize),
+        );
+      } else {
+        // Otherwise restore last reading position
+        const savedPosition = localStorage.getItem(STORAGE_KEYS.LAST_POSITION);
+        if (savedPosition) {
+          const pos: ReadingPosition = JSON.parse(savedPosition);
+          if (pos.bookId && pos.chapterNumber) {
+            setBookId(pos.bookId);
+            setChapterNumber(pos.chapterNumber);
+            setTargetVerseNumber(pos.verseNumber || 1);
+            setActiveVerseNumber(pos.verseNumber || 1);
+            if (pos.editionId && !parsedPrefs.primaryEditionId) {
+              const posEd = getEdition(pos.editionId);
+              if (posEd.language === locale) {
+                setPrimaryEditionId(pos.editionId);
+              }
+            }
+          }
         }
       }
     } catch {
       // Ignore localStorage parse errors
+    } finally {
+      hasHydratedRef.current = true;
     }
   }, []);
+
+  useEffect(() => {
+    const syncCompleted = () => setCompletedChapters(loadCompletedChapters());
+    window.addEventListener(PROGRESS_CHANGE_EVENT, syncCompleted);
+    return () =>
+      window.removeEventListener(PROGRESS_CHANGE_EVENT, syncCompleted);
+  }, []);
+
+  // Automatically record reading history locally whenever active passage updates after mount
+  useEffect(() => {
+    if (!hasHydratedRef.current) return;
+    recordReadingHistory({
+      bookId,
+      chapterNumber,
+      verseNumber: activeVerseNumber,
+      editionId: primaryEditionId,
+      editionCode: primaryEdition.code,
+    });
+  }, [
+    bookId,
+    chapterNumber,
+    activeVerseNumber,
+    primaryEditionId,
+    primaryEdition.code,
+  ]);
 
   // Save reading position (debounced & on unmount/visibility change)
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -248,6 +367,31 @@ export function useReader(
       }
     }
   }, [chapterNumber, currentBook, bookId, navigateTo]);
+
+  const isCurrentChapterCompleted = useMemo(
+    () => checkChapterCompleted(completedChapters, bookId, chapterNumber),
+    [completedChapters, bookId, chapterNumber],
+  );
+
+  const toggleCurrentChapterCompleted = useCallback(() => {
+    const result = toggleChapterCompleted(
+      bookId,
+      chapterNumber,
+      primaryEditionId,
+    );
+    setCompletedChapters(result.map);
+    return result.completed;
+  }, [bookId, chapterNumber, primaryEditionId]);
+
+  const completeCurrentChapterAndAdvance = useCallback(() => {
+    const updated = markChapterCompleted(
+      bookId,
+      chapterNumber,
+      primaryEditionId,
+    );
+    setCompletedChapters(updated);
+    nextChapter();
+  }, [bookId, chapterNumber, primaryEditionId, nextChapter]);
 
   // Batching Handler: reveal next batch of verses smoothly with remainder handling
   const loadMoreVerses = useCallback(() => {
@@ -427,6 +571,10 @@ export function useReader(
 
     // Progress & Navigation
     readingProgress,
+    completedChapters,
+    isCurrentChapterCompleted,
+    toggleCurrentChapterCompleted,
+    completeCurrentChapterAndAdvance,
     navigateTo,
     nextChapter,
     prevChapter,

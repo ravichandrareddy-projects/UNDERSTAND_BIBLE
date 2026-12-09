@@ -1,0 +1,962 @@
+.pageStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.panelTitleWrap {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.panelTitle {
+  margin: 0;
+}
+
+.panelSubtitle {
+  margin: 4px 0 0;
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+
+.pillBtn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  max-width: 100%;
+}
+
+.overlayToggleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.overlayControlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.overlaySelect {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overlayMetaHint {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.showMoreRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stopSelectBtn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.stopSelectBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.journeyMetaBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mapViewportFrame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+}
+
+.inspectorCard {
+  margin-top: 14px;
+  cursor: default;
+}
+
+.inspectorCard:hover {
+  transform: none;
+}
+
+.inspectorHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inspectorTitle {
+  font-size: 18px;
+  display: block;
+}
+
+.inspectorBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.verseLinksRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.verseLinkPill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 161, 90, 0.45);
+}
+
+.filterControls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.searchInputField {
+  flex: 1 1 240px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .searchInputField {
+    max-width: 360px;
+  }
+}
+
+.placesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.placeCard {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.placeCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attributionNote {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* Semantic Archaeological Confidence Badges */
+.confBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.confHigh {
+  background-color: rgba(31, 111, 84, 0.14);
+  color: #185741;
+  border-color: rgba(31, 111, 84, 0.36);
+}
+
+.confProbable {
+  background-color: rgba(197, 161, 90, 0.18);
+  color: #6f531b;
+  border-color: rgba(197, 161, 90, 0.48);
+}
+
+.confCandidate {
+  background-color: rgba(194, 89, 27, 0.14);
+  color: #964110;
+  border-color: rgba(194, 89, 27, 0.38);
+}
+
+/* Biblical Figure Filter & Deep-Link Banner */
+.focusStripPanel {
+  margin-bottom: var(--space-4);
+}
+
+.focusStripRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.focusStripLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+.figureFilterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.personFocusBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 161, 90, 0.55);
+  background-color: rgba(197, 161, 90, 0.12);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.versePillsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.verseCitationPill,
+.verseCitationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 161, 90, 0.5);
+  background-color: rgba(197, 161, 90, 0.12);
+  color: var(--color-primary);
+  text-decoration: none;
+  cursor: default;
+  user-select: text;
+}
+
+.personPickerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.personSearchInput {
+  flex: 1 1 240px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.personSelectControl {
+  flex: 1 1 240px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.personQuickResults {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.unlocatedNoticeBox {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--color-border);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.scriptureQuoteBox {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-inline-start: 3px solid var(--color-accent);
+  background-color: rgba(247, 244, 234, 0.72);
+  font-family: var(--font-scripture);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.scriptureQuoteMeta {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #8b7038;
+  margin-bottom: 2px;
+}
+
+.activeSpotlightBox {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Biblical Journeys Explorer */
+.journeySelectorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(205px, 100%), 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.journeyPillCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: start;
+  min-width: 0;
+  max-width: 100%;
+  transition: all var(--transition-fast);
+}
+
+.journeyPillCard:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-hover);
+}
+
+.journeyPillCardActive {
+  border: 2px solid var(--color-accent);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.journeyPillTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.journeyColorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.journeyEraLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journeyPillTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.journeySummaryBox {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.journeyMetaBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.journeyOverviewTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.journeyOverviewText {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.uncertaintyBanner {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 107, 8, 0.36);
+  background-color: rgba(212, 107, 8, 0.08);
+  font-size: 12.5px;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.tourControlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  min-width: 0;
+}
+
+.tourButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.tourBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tourBtn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.tourBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tourBtnPrimary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.tourBtnPrimary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.activeLegReadout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text);
+  min-width: 0;
+}
+
+.activeLegHighlight {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.directionSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+
+.directionHeading {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.directionSubhint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.timelineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.stopCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.stopCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stopTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.stopOrderBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.roleStart {
+  background-color: #1f6f54;
+  color: #f7f4ea;
+}
+
+.roleStop {
+  background-color: #eae5d8;
+  color: #183d32;
+}
+
+.roleDestination {
+  background-color: #8f2d2d;
+  color: #f7f4ea;
+}
+
+.stopLegDirection {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: rgba(24, 61, 50, 0.08);
+  padding: 4px 9px;
+  border-radius: 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.stopFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Dark Mode Overrides */
+:global([data-theme='dark']) .confHigh {
+  background-color: rgba(76, 175, 80, 0.16);
+  color: #8be08f;
+  border-color: rgba(76, 175, 80, 0.4);
+}
+
+:global([data-theme='dark']) .confProbable {
+  background-color: rgba(212, 176, 106, 0.18);
+  color: #f0d28c;
+  border-color: rgba(212, 176, 106, 0.45);
+}
+
+:global([data-theme='dark']) .confCandidate {
+  background-color: rgba(235, 148, 60, 0.18);
+  color: #ffb870;
+  border-color: rgba(235, 148, 60, 0.45);
+}
+
+:global([data-theme='dark']) .stopLegDirection {
+  background-color: rgba(45, 107, 85, 0.28);
+  color: #a3e0c5;
+}
+
+:global([data-theme='dark']) .roleStop {
+  background-color: #2e322e;
+  color: #e8e5dc;
+}
+
+:global([data-theme='dark']) .scriptureQuoteBox,
+:global([data-theme='dark']) .activeSpotlightBox {
+  background-color: rgba(36, 42, 38, 0.85);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+:global([data-theme='dark']) .verseCitationPill,
+:global([data-theme='dark']) .verseCitationBadge {
+  background-color: rgba(197, 161, 90, 0.14);
+  color: #f0d28c;
+}
+
+:global([data-theme='dark']) .personSelectControl option {
+  background-color: #1c2420;
+  color: #eae6df;
+}
+
+/* Liquid Glass Theme Overrides */
+:global([data-theme='glass']) .overlayToggleLabel {
+  color: rgba(247, 244, 234, 0.92);
+}
+
+:global([data-theme='glass']) .overlaySelect {
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .overlaySelect option {
+  background-color: #0e1c16;
+  color: #f7f4ea;
+}
+
+:global([data-theme='dark']) .overlaySelect option {
+  background-color: #1c2420;
+  color: #eae6df;
+}
+
+:global([data-theme='glass']) .overlayMetaHint {
+  color: rgba(247, 244, 234, 0.84);
+}
+
+:global([data-theme='glass']) .mapViewportFrame {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:global([data-theme='glass']) .confHigh {
+  background-color: rgba(93, 211, 136, 0.16);
+  color: #8cf2b0;
+  border-color: rgba(93, 211, 136, 0.44);
+}
+
+:global([data-theme='glass']) .confProbable {
+  background-color: rgba(244, 216, 152, 0.18);
+  color: #f4d898;
+  border-color: rgba(244, 216, 152, 0.48);
+}
+
+:global([data-theme='glass']) .confCandidate {
+  background-color: rgba(255, 169, 77, 0.2);
+  color: #ffc880;
+  border-color: rgba(255, 169, 77, 0.5);
+}
+
+:global([data-theme='glass']) .journeyPillCard,
+:global([data-theme='glass']) .journeySummaryBox,
+:global([data-theme='glass']) .tourControlsBar {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:global([data-theme='glass']) .journeyPillCard:hover {
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+:global([data-theme='glass']) .journeyPillCardActive {
+  border: 1.5px solid rgba(244, 212, 140, 0.88);
+  background-color: rgba(212, 175, 96, 0.22);
+  box-shadow:
+    0 0 0 2px rgba(244, 212, 140, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.46),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+}
+
+:global([data-theme='glass']) .journeyEraLabel {
+  color: #e5c178;
+}
+
+:global([data-theme='glass']) .journeyPillTitle,
+:global([data-theme='glass']) .journeyOverviewTitle,
+:global([data-theme='glass']) .directionHeading,
+:global([data-theme='glass']) .activeLegHighlight {
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .journeyOverviewText,
+:global([data-theme='glass']) .directionSubhint {
+  color: rgba(247, 244, 234, 0.86);
+}
+
+:global([data-theme='glass']) .uncertaintyBanner {
+  background-color: rgba(255, 169, 77, 0.14);
+  border-color: rgba(255, 192, 105, 0.45);
+  color: #ffe2ba;
+}
+
+:global([data-theme='glass']) .tourBtn {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .tourBtn:hover:not(:disabled) {
+  border-color: rgba(244, 212, 140, 0.8);
+}
+
+:global([data-theme='glass']) .tourBtnPrimary {
+  background-color: rgba(45, 134, 100, 0.65);
+  border-color: rgba(93, 211, 136, 0.65);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .roleStart {
+  background-color: rgba(45, 134, 100, 0.72);
+  color: #ffffff;
+  border: 1px solid rgba(93, 211, 136, 0.6);
+}
+
+:global([data-theme='glass']) .roleStop {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+:global([data-theme='glass']) .roleDestination {
+  background-color: rgba(143, 45, 45, 0.82);
+  color: #fff6dc;
+  border: 1px solid rgba(244, 178, 178, 0.55);
+}
+
+:global([data-theme='glass']) .personFocusBanner {
+  background-color: rgba(212, 175, 96, 0.16);
+  border-color: rgba(244, 212, 140, 0.55);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .verseCitationPill,
+:global([data-theme='glass']) .verseCitationBadge {
+  background-color: rgba(212, 175, 96, 0.18);
+  border-color: rgba(244, 212, 140, 0.45);
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .personSelectControl {
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+:global([data-theme='glass']) .personSelectControl option {
+  background-color: #0e1c16;
+  color: #f7f4ea;
+}
+
+:global([data-theme='glass']) .unlocatedNoticeBox {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: rgba(247, 244, 234, 0.9);
+}
+
+:global([data-theme='glass']) .scriptureQuoteBox,
+:global([data-theme='glass']) .activeSpotlightBox {
+  background-color: rgba(14, 28, 22, 0.72);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(247, 244, 234, 0.94);
+}
+
+:global([data-theme='glass']) .scriptureQuoteMeta {
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .focusStripLabel {
+  color: #f4d898;
+}
+
+:global([data-theme='glass']) .stopLegDirection {
+  background-color: rgba(212, 175, 96, 0.18);
+  border: 1px solid rgba(244, 212, 140, 0.36);
+  color: #f4d898;
+}
+
+@media (max-width: 640px) {
+  .tourControlsBar {
+    padding: 10px;
+  }
+  .tourButtons {
+    width: 100%;
+  }
+  .tourBtn {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
