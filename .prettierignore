@@ -17,6 +17,7 @@ data/processed
 data/bundles
 rights
 apps/web/public/bibles
+exports
 # Preserve the original planning pack at its committed formatting.
 AGENTS.md
 CODEX_SETUP_RHEL.md

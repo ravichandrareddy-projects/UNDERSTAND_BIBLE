@@ -519,3 +519,49 @@ test('Phase 4 Plans Strict Book Filtering, 3-Step Creator, Highlight Contrast & 
     'Unapproved KJV text must never be exported under G-LIC-1',
   );
 });
+
+test('Phase 4 Curated Desktop Scenery Wallpapers & Right-Column Integration', () => {
+  const expectedScenes = [
+    '01-eagle-peaks.jpg',
+    '02-deer-forest.jpg',
+    '03-doves-olive.jpg',
+    '04-lion-savannah.jpg',
+    '05-sparrows-dawn.jpg',
+    '06-gazelle-cliffs.jpg',
+    '07-swans-lake.jpg',
+    '08-monarch-meadow.jpg',
+    '09-dolphins-sea.jpg',
+    '10-galilee-boat.jpg',
+    '11-mountain-stream.jpg',
+    '12-sage-hills.jpg',
+    '13-wheat-harvest.jpg',
+    '14-almond-blossoms.jpg',
+    '15-harbor-skyline.jpg',
+  ];
+  const sceneryDir = path.join(webRoot, 'public/wallpapers/scenery');
+  assert.ok(
+    fs.existsSync(sceneryDir),
+    'scenery wallpaper directory must exist',
+  );
+  const present = fs.readdirSync(sceneryDir).filter((f) => f.endsWith('.jpg'));
+  assert.equal(
+    present.length,
+    15,
+    'Must contain 15 deduplicated unique scenery images',
+  );
+  for (const fname of expectedScenes) {
+    assert.ok(
+      fs.existsSync(path.join(sceneryDir, fname)),
+      `Missing scenery file: ${fname}`,
+    );
+  }
+
+  const wallpaperPageSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/wallpapers/page.tsx'),
+    'utf8',
+  );
+  assert.match(wallpaperPageSrc, /SCENERY_SCENES/);
+  assert.match(wallpaperPageSrc, /drawRightColumnSceneryOverlay/);
+  assert.match(wallpaperPageSrc, /cleanQuoteText/);
+  assert.match(wallpaperPageSrc, /setOsWallpaperViaTauri/);
+});
