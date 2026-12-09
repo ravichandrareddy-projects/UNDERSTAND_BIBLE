@@ -10,6 +10,7 @@ import type {
   Bookmark,
   ReaderPreferences,
   ReadingPosition,
+  VerseContent,
 } from '../../data/bible/types';
 import { BIBLE_BOOKS, getBook } from '../../data/bible/books';
 import { getLocaleDefaultEditionId } from '../../data/bible/dailyWords';
@@ -21,6 +22,60 @@ import {
   getEdition,
 } from '../../data/bible/editions';
 import { getChapterContent } from '../../data/bible/fixtures';
+
+interface CompactBookPayload {
+  book: string;
+  edition: string;
+  chapters: Record<string, Array<{ v: number; t: string; l?: string }>>;
+}
+
+const BOOK_SCRIPTURE_CACHE = new Map<
+  string,
+  Record<string, VerseContent[]> | null
+>();
+const DEUTEROCANON_IDS = new Set([
+  'TOB',
+  'JDT',
+  'WIS',
+  'SIR',
+  'BAR',
+  '1MA',
+  '2MA',
+]);
+
+async function fetchFullBookChapters(
+  editionId: string,
+  bookId: string,
+): Promise<Record<string, VerseContent[]> | null> {
+  const canonicalId = getEdition(editionId).id;
+  const upperBook = bookId.toUpperCase();
+  const cacheKey = `${canonicalId}:${upperBook}`;
+  if (BOOK_SCRIPTURE_CACHE.has(cacheKey)) {
+    return BOOK_SCRIPTURE_CACHE.get(cacheKey) ?? null;
+  }
+
+  try {
+    const res = await fetch(`/bibles/${canonicalId}/${upperBook}.json`);
+    if (!res.ok) {
+      BOOK_SCRIPTURE_CACHE.set(cacheKey, null);
+      return null;
+    }
+    const raw = (await res.json()) as CompactBookPayload;
+    const mapped: Record<string, VerseContent[]> = {};
+    for (const [chKey, items] of Object.entries(raw.chapters ?? {})) {
+      mapped[chKey] = items.map((item) => ({
+        verseNumber: item.v,
+        text: item.t,
+        ...(item.l ? { label: item.l } : {}),
+      }));
+    }
+    BOOK_SCRIPTURE_CACHE.set(cacheKey, mapped);
+    return mapped;
+  } catch {
+    BOOK_SCRIPTURE_CACHE.set(cacheKey, null);
+    return null;
+  }
+}
 import {
   loadCompletedChapters,
   markChapterCompleted,
@@ -114,15 +169,109 @@ export function useReader(
     [parallelEditionId],
   );
 
-  const primaryChapterContent: ChapterContent = useMemo(
-    () => getChapterContent(bookId, chapterNumber, primaryEditionId),
-    [bookId, chapterNumber, primaryEditionId],
-  );
+  const [primaryLoadedVerses, setPrimaryLoadedVerses] = useState<{
+    key: string;
+    verses: VerseContent[];
+  } | null>(null);
+  const [parallelLoadedVerses, setParallelLoadedVerses] = useState<{
+    key: string;
+    verses: VerseContent[];
+  } | null>(null);
 
-  const parallelChapterContent: ChapterContent = useMemo(
-    () => getChapterContent(bookId, chapterNumber, parallelEditionId),
-    [bookId, chapterNumber, parallelEditionId],
-  );
+  // Load full verified verbatim chapters asynchronously for primary edition
+  useEffect(() => {
+    let cancelled = false;
+    const ed = getEdition(primaryEditionId);
+    const upperBook = bookId.toUpperCase();
+    const isDc = DEUTEROCANON_IDS.has(upperBook);
+    if (isDc && ed.tradition !== 'catholic') {
+      setPrimaryLoadedVerses(null);
+      return;
+    }
+    const reqKey = `${ed.id}:${upperBook}:${chapterNumber}`;
+    fetchFullBookChapters(ed.id, upperBook).then((chapters) => {
+      if (cancelled || !chapters) return;
+      const list = chapters[String(chapterNumber)];
+      if (list && list.length > 0) {
+        setPrimaryLoadedVerses({ key: reqKey, verses: list });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [bookId, chapterNumber, primaryEditionId]);
+
+  // Load full verified verbatim chapters asynchronously for parallel edition when enabled
+  useEffect(() => {
+    if (!isParallel) return;
+    let cancelled = false;
+    const ed = getEdition(parallelEditionId);
+    const upperBook = bookId.toUpperCase();
+    const isDc = DEUTEROCANON_IDS.has(upperBook);
+    if (isDc && ed.tradition !== 'catholic') {
+      setParallelLoadedVerses(null);
+      return;
+    }
+    const reqKey = `${ed.id}:${upperBook}:${chapterNumber}`;
+    fetchFullBookChapters(ed.id, upperBook).then((chapters) => {
+      if (cancelled || !chapters) return;
+      const list = chapters[String(chapterNumber)];
+      if (list && list.length > 0) {
+        setParallelLoadedVerses({ key: reqKey, verses: list });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isParallel, bookId, chapterNumber, parallelEditionId]);
+
+  const primaryChapterContent: ChapterContent = useMemo(() => {
+    const base = getChapterContent(bookId, chapterNumber, primaryEditionId);
+    const expectedKey = `${primaryEdition.id}:${bookId.toUpperCase()}:${chapterNumber}`;
+    if (
+      primaryLoadedVerses &&
+      primaryLoadedVerses.key === expectedKey &&
+      primaryLoadedVerses.verses.length > 0 &&
+      !base.unavailableReason
+    ) {
+      return {
+        ...base,
+        verses: primaryLoadedVerses.verses,
+        totalVerses: primaryLoadedVerses.verses.length,
+      };
+    }
+    return base;
+  }, [
+    bookId,
+    chapterNumber,
+    primaryEditionId,
+    primaryEdition.id,
+    primaryLoadedVerses,
+  ]);
+
+  const parallelChapterContent: ChapterContent = useMemo(() => {
+    const base = getChapterContent(bookId, chapterNumber, parallelEditionId);
+    const expectedKey = `${parallelEdition.id}:${bookId.toUpperCase()}:${chapterNumber}`;
+    if (
+      parallelLoadedVerses &&
+      parallelLoadedVerses.key === expectedKey &&
+      parallelLoadedVerses.verses.length > 0 &&
+      !base.unavailableReason
+    ) {
+      return {
+        ...base,
+        verses: parallelLoadedVerses.verses,
+        totalVerses: parallelLoadedVerses.verses.length,
+      };
+    }
+    return base;
+  }, [
+    bookId,
+    chapterNumber,
+    parallelEditionId,
+    parallelEdition.id,
+    parallelLoadedVerses,
+  ]);
 
   // Reading Progress percentage (0 - 100)
   const readingProgress = useMemo(() => {

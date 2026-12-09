@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { Link } from '../../../i18n/navigation';
 import type { Locale } from '../../../i18n/config';
+import { getBooksForTradition } from '../../../data/bible/books';
+import { getPreferredTradition } from '../../../lib/progress/bibleProgress';
 import { Button } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { Tabs } from '../../../components/ui/Tabs';
@@ -12,17 +14,32 @@ import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
 import styles from '../../../components/pages/pages.module.css';
 
+interface DayPortionRef {
+  bookId: string;
+  bookName: string;
+  chapter: number;
+}
+
+interface PlanPassage {
+  day: number;
+  label: string;
+  bookId: string;
+  chapter: number;
+  dateLabel?: string;
+  portions?: DayPortionRef[];
+}
+
 interface ReadingPlan {
   id: string;
   title: string;
   description: string;
   durationDays: number;
-  passages: Array<{
-    day: number;
-    label: string;
-    bookId: string;
-    chapter: number;
-  }>;
+  selectedBookIds?: string[];
+  totalChapters?: number;
+  chaptersPerDay?: number;
+  startDate?: string;
+  endDate?: string;
+  passages: PlanPassage[];
 }
 
 const CURATED_PLANS: ReadingPlan[] = [
@@ -90,18 +107,153 @@ const CURATED_PLANS: ReadingPlan[] = [
 
 const PLANS_STORAGE_KEY = 'understand_bible_active_plans';
 
+function toIsoDateInput(d: Date): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function addDaysToIso(isoStart: string, daysToAdd: number): string {
+  const base = new Date(`${isoStart}T00:00:00`);
+  if (Number.isNaN(base.getTime())) return isoStart;
+  base.setDate(base.getDate() + daysToAdd);
+  return toIsoDateInput(base);
+}
+
+function diffDaysInclusive(isoStart: string, isoEnd: string): number {
+  const s = new Date(`${isoStart}T00:00:00`);
+  const e = new Date(`${isoEnd}T00:00:00`);
+  if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return 0;
+  const diff = Math.round((e.getTime() - s.getTime()) / (24 * 60 * 60 * 1000));
+  return diff + 1;
+}
+
+function formatReadableDate(iso: string, locale: Locale): string {
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  try {
+    return d.toLocaleDateString(locale === 'en' ? 'en-US' : locale, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  } catch {
+    return iso;
+  }
+}
+
+function formatPortionGroupLabel(items: DayPortionRef[]): string {
+  if (items.length === 0) return '';
+  const spans: Array<{ bookName: string; start: number; end: number }> = [];
+  for (const item of items) {
+    const prev = spans[spans.length - 1];
+    if (
+      prev &&
+      prev.bookName === item.bookName &&
+      item.chapter === prev.end + 1
+    ) {
+      prev.end = item.chapter;
+    } else {
+      spans.push({
+        bookName: item.bookName,
+        start: item.chapter,
+        end: item.chapter,
+      });
+    }
+  }
+  return spans
+    .map((s) =>
+      s.start === s.end
+        ? `${s.bookName} ${s.start}`
+        : `${s.bookName} ${s.start}–${s.end}`,
+    )
+    .join(', ');
+}
+
+/**
+ * Generates a strict sequential day-by-day schedule from ONLY the selected books.
+ * Never introduces unselected, sample, or fallback books.
+ */
+function buildSequentialSchedule(
+  selectedBooks: Array<{ id: string; name: string; chaptersCount: number }>,
+  chaptersPerDay: number,
+  startIsoDate: string,
+): PlanPassage[] {
+  if (selectedBooks.length === 0 || chaptersPerDay < 1) return [];
+
+  const flatChapters: DayPortionRef[] = [];
+  for (const b of selectedBooks) {
+    for (let ch = 1; ch <= b.chaptersCount; ch += 1) {
+      flatChapters.push({ bookId: b.id, bookName: b.name, chapter: ch });
+    }
+  }
+
+  const schedule: PlanPassage[] = [];
+  let dayNum = 1;
+  for (let i = 0; i < flatChapters.length; i += chaptersPerDay) {
+    const slice = flatChapters.slice(i, i + chaptersPerDay);
+    const first = slice[0]!;
+    schedule.push({
+      day: dayNum,
+      label: formatPortionGroupLabel(slice),
+      bookId: first.bookId,
+      chapter: first.chapter,
+      dateLabel: addDaysToIso(startIsoDate, dayNum - 1),
+      portions: slice,
+    });
+    dayNum += 1;
+  }
+  return schedule;
+}
+
 export default function PlansPage() {
   const t = useTranslations('plans');
   const tStudyUi = useTranslations('studyUi');
   const params = useParams();
   const locale = (params?.locale as Locale) ?? 'en';
 
+  const tradition = useMemo(() => getPreferredTradition(), []);
+  const availableBooks = useMemo(
+    () => getBooksForTradition(tradition),
+    [tradition],
+  );
+
   const [enrolledIds, setEnrolledIds] = useState<string[]>([]);
   const [completedPortions, setCompletedPortions] = useState<
     Record<string, boolean>
   >({});
-  const [customTitle, setCustomTitle] = useState('');
   const [customPlans, setCustomPlans] = useState<ReadingPlan[]>([]);
+
+  // Search filters for Browse Plans & My Plans
+  const [browseSearchQuery, setBrowseSearchQuery] = useState('');
+  const [myPlansSearchQuery, setMyPlansSearchQuery] = useState('');
+  const [activeTabOverride, setActiveTabOverride] = useState<
+    string | undefined
+  >(undefined);
+
+  // 3-Step Custom Plan Creator State
+  const [creatorStep, setCreatorStep] = useState<1 | 2 | 3>(1);
+  const [bookSearchQuery, setBookSearchQuery] = useState('');
+  const [bookTestamentFilter, setBookTestamentFilter] = useState<
+    'ALL' | 'OT' | 'NT'
+  >('ALL');
+  const [selectedBookIds, setSelectedBookIds] = useState<string[]>([]);
+  const [pacingMode, setPacingMode] = useState<'chapters' | 'duration'>(
+    'chapters',
+  );
+  const [chaptersPerDayInput, setChaptersPerDayInput] = useState<string>('3');
+  const [durationMethod, setDurationMethod] = useState<'days' | 'endDate'>(
+    'days',
+  );
+  const [targetDaysInput, setTargetDaysInput] = useState<string>('30');
+  const [startDateIso] = useState<string>(() => toIsoDateInput(new Date()));
+  const [targetEndDateIso, setTargetEndDateIso] = useState<string>(() =>
+    addDaysToIso(toIsoDateInput(new Date()), 29),
+  );
+  const [customTitle, setCustomTitle] = useState('');
+  const [creatorError, setCreatorError] = useState<string | null>(null);
+  const [createdBanner, setCreatedBanner] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -154,182 +306,915 @@ export default function PlansPage() {
     persistPlans(enrolledIds, next, customPlans);
   };
 
-  const allPlans = [...CURATED_PLANS, ...customPlans];
-  const activePlans = allPlans.filter((p) => enrolledIds.includes(p.id));
+  // Canonical order strictly matching only selected book IDs
+  const selectedBookDetails = useMemo(() => {
+    const selectedSet = new Set(selectedBookIds);
+    return availableBooks
+      .filter((b) => selectedSet.has(b.id))
+      .map((b) => ({
+        id: b.id,
+        name: b.names[locale] || b.names.en,
+        englishName: b.names.en,
+        chaptersCount: b.chaptersCount,
+      }));
+  }, [availableBooks, selectedBookIds, locale]);
 
-  const myPlansContent =
-    activePlans.length === 0 ? (
-      <EmptyState
-        icon="📋"
-        title={t('noPlans')}
-        description="Start a calm reading plan from the Browse Plans tab whenever you want optional structure."
-      />
-    ) : (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {activePlans.map((plan) => {
-          const doneCount = plan.passages.filter(
-            (p) => completedPortions[`${plan.id}_${p.day}`],
-          ).length;
-          return (
-            <div key={plan.id} className={styles.featurePanel}>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                }}
-              >
-                <div>
-                  <h3 className={styles.featurePanelTitle}>{plan.title}</h3>
-                  <div className={styles.featureMeta}>
-                    {doneCount} / {plan.passages.length} readings completed
-                  </div>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="small"
-                  onClick={() => toggleEnroll(plan.id)}
+  const totalSelectedChapters = useMemo(
+    () =>
+      selectedBookDetails.reduce((acc, item) => acc + item.chaptersCount, 0),
+    [selectedBookDetails],
+  );
+
+  const visibleSelectableBooks = useMemo(() => {
+    const q = bookSearchQuery.trim().toLowerCase();
+    return availableBooks.filter((b) => {
+      if (
+        bookTestamentFilter !== 'ALL' &&
+        b.testament !== bookTestamentFilter
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      const localName = (b.names[locale] || b.names.en).toLowerCase();
+      return (
+        localName.includes(q) ||
+        b.names.en.toLowerCase().includes(q) ||
+        b.id.toLowerCase().includes(q)
+      );
+    });
+  }, [availableBooks, bookSearchQuery, bookTestamentFilter, locale]);
+
+  // Live pacing calculation across Mode A (Chapters/day) and Mode B (Target Days or Target End Date)
+  const parsedChaptersPerDay = Number(chaptersPerDayInput);
+  const parsedTargetDays =
+    durationMethod === 'days'
+      ? Number(targetDaysInput)
+      : diffDaysInclusive(startDateIso, targetEndDateIso);
+
+  const effectiveDailyPace = useMemo(() => {
+    if (totalSelectedChapters <= 0) return 0;
+    if (pacingMode === 'chapters') {
+      if (!Number.isFinite(parsedChaptersPerDay) || parsedChaptersPerDay < 1) {
+        return 0;
+      }
+      return Math.floor(parsedChaptersPerDay);
+    }
+    if (!Number.isFinite(parsedTargetDays) || parsedTargetDays < 1) {
+      return 0;
+    }
+    return Math.max(
+      1,
+      Math.ceil(totalSelectedChapters / Math.floor(parsedTargetDays)),
+    );
+  }, [
+    totalSelectedChapters,
+    pacingMode,
+    parsedChaptersPerDay,
+    parsedTargetDays,
+  ]);
+
+  const previewSchedule = useMemo(() => {
+    if (selectedBookDetails.length === 0 || effectiveDailyPace < 1) return [];
+    return buildSequentialSchedule(
+      selectedBookDetails,
+      effectiveDailyPace,
+      startDateIso,
+    );
+  }, [selectedBookDetails, effectiveDailyPace, startDateIso]);
+
+  const estimatedTotalDays = previewSchedule.length;
+  const estimatedEndDateIso = useMemo(() => {
+    if (estimatedTotalDays <= 0) return startDateIso;
+    return addDaysToIso(startDateIso, estimatedTotalDays - 1);
+  }, [startDateIso, estimatedTotalDays]);
+
+  const isStep1Valid =
+    selectedBookDetails.length > 0 && totalSelectedChapters > 0;
+  const isStep2Valid =
+    pacingMode === 'chapters'
+      ? Number.isFinite(parsedChaptersPerDay) && parsedChaptersPerDay >= 1
+      : Number.isFinite(parsedTargetDays) && parsedTargetDays >= 1;
+  const canCreatePlan =
+    isStep1Valid && isStep2Valid && previewSchedule.length > 0;
+
+  const toggleBookSelection = (bookId: string) => {
+    setCreatorError(null);
+    setCreatedBanner(null);
+    setSelectedBookIds((prev) =>
+      prev.includes(bookId)
+        ? prev.filter((id) => id !== bookId)
+        : [...prev, bookId],
+    );
+  };
+
+  const handleCreateCustomPlan = () => {
+    if (!isStep1Valid) {
+      setCreatorError(
+        'Please select at least 1 Bible book before creating a plan.',
+      );
+      setCreatorStep(1);
+      return;
+    }
+    if (
+      !isStep2Valid ||
+      effectiveDailyPace < 1 ||
+      previewSchedule.length === 0
+    ) {
+      setCreatorError(
+        pacingMode === 'chapters'
+          ? 'Chapters per day must be at least 1.'
+          : 'Target duration must be at least 1 day.',
+      );
+      setCreatorStep(2);
+      return;
+    }
+
+    const defaultPlanName =
+      selectedBookDetails.length === 1
+        ? `${selectedBookDetails[0]!.name} (${estimatedTotalDays}-Day Plan)`
+        : `${selectedBookDetails
+            .map((b) => b.name)
+            .slice(0, 2)
+            .join(' & ')}${
+            selectedBookDetails.length > 2
+              ? ` +${selectedBookDetails.length - 2}`
+              : ''
+          } (${estimatedTotalDays}-Day Plan)`;
+
+    const finalTitle = customTitle.trim() || defaultPlanName;
+    const bookNamesSummary = selectedBookDetails.map((b) => b.name).join(', ');
+
+    const created: ReadingPlan = {
+      id: `custom-${Date.now()}`,
+      title: finalTitle,
+      description: `Sequential reading across ${bookNamesSummary} (${totalSelectedChapters} chapters · ~${effectiveDailyPace} ch/day).`,
+      durationDays: estimatedTotalDays,
+      selectedBookIds: selectedBookDetails.map((b) => b.id),
+      totalChapters: totalSelectedChapters,
+      chaptersPerDay: effectiveDailyPace,
+      startDate: startDateIso,
+      endDate: estimatedEndDateIso,
+      passages: previewSchedule,
+    };
+
+    const nextCustom = [...customPlans, created];
+    const nextEnrolled = [...enrolledIds, created.id];
+    setCustomPlans(nextCustom);
+    setEnrolledIds(nextEnrolled);
+    persistPlans(nextEnrolled, completedPortions, nextCustom);
+
+    // Reset creator cleanly and show confirmation
+    setCustomTitle('');
+    setSelectedBookIds([]);
+    setCreatorStep(1);
+    setCreatorError(null);
+    setCreatedBanner(
+      `Created & enrolled "${created.title}" (${created.durationDays} days).`,
+    );
+    setActiveTabOverride('my');
+  };
+
+  const allPlans = useMemo(
+    () => [...CURATED_PLANS, ...customPlans],
+    [customPlans],
+  );
+  const activePlans = useMemo(
+    () => allPlans.filter((p) => enrolledIds.includes(p.id)),
+    [allPlans, enrolledIds],
+  );
+
+  const filteredActivePlans = useMemo(() => {
+    const q = myPlansSearchQuery.trim().toLowerCase();
+    if (!q) return activePlans;
+    return activePlans.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.passages.some((item) => item.label.toLowerCase().includes(q)),
+    );
+  }, [activePlans, myPlansSearchQuery]);
+
+  const filteredBrowsePlans = useMemo(() => {
+    const q = browseSearchQuery.trim().toLowerCase();
+    if (!q) return allPlans;
+    return allPlans.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.passages.some((item) => item.label.toLowerCase().includes(q)),
+    );
+  }, [allPlans, browseSearchQuery]);
+
+  const myPlansContent = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {createdBanner && (
+        <div
+          className={styles.featurePanel}
+          role="status"
+          style={{ borderColor: '#c5a15a' }}
+        >
+          <strong>✓ {createdBanner}</strong>
+        </div>
+      )}
+
+      {activePlans.length > 0 && (
+        <div style={{ position: 'relative', maxWidth: '420px' }}>
+          <input
+            type="search"
+            className={styles.searchInput}
+            style={{ paddingInlineStart: '16px' }}
+            value={myPlansSearchQuery}
+            onChange={(e) => setMyPlansSearchQuery(e.target.value)}
+            placeholder="Search my plans by title or book..."
+            aria-label="Search my active plans"
+            data-testid="plans-my-search"
+          />
+        </div>
+      )}
+
+      {activePlans.length === 0 ? (
+        <EmptyState
+          icon="📋"
+          title={t('noPlans')}
+          description="Start a calm reading plan from the Browse Plans tab or create your own custom book plan."
+        />
+      ) : filteredActivePlans.length === 0 ? (
+        <div className={styles.placeholderBox}>
+          No active plans matched &ldquo;{myPlansSearchQuery}&rdquo;.
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {filteredActivePlans.map((plan) => {
+            const doneCount = plan.passages.filter(
+              (p) => completedPortions[`${plan.id}_${p.day}`],
+            ).length;
+            return (
+              <div key={plan.id} className={styles.featurePanel}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                  }}
                 >
-                  Leave Plan
-                </Button>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  marginTop: '12px',
-                }}
-              >
-                {plan.passages.map((p) => {
-                  const checked = Boolean(
-                    completedPortions[`${plan.id}_${p.day}`],
-                  );
-                  return (
-                    <div
-                      key={p.day}
-                      className={styles.featureCard}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '10px',
-                        flexWrap: 'wrap',
-                      }}
-                    >
-                      <label
+                  <div>
+                    <h3 className={styles.featurePanelTitle}>{plan.title}</h3>
+                    <div className={styles.featureMeta}>
+                      {doneCount} / {plan.passages.length} days completed
+                      {plan.startDate && plan.endDate
+                        ? ` · ${formatReadableDate(plan.startDate, locale)} → ${formatReadableDate(plan.endDate, locale)}`
+                        : ''}
+                    </div>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="small"
+                    onClick={() => toggleEnroll(plan.id)}
+                  >
+                    Leave Plan
+                  </Button>
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    marginTop: '12px',
+                    maxHeight: '420px',
+                    overflowY: 'auto',
+                    paddingInlineEnd: '4px',
+                  }}
+                >
+                  {plan.passages.map((p) => {
+                    const checked = Boolean(
+                      completedPortions[`${plan.id}_${p.day}`],
+                    );
+                    return (
+                      <div
+                        key={p.day}
+                        className={styles.featureCard}
                         style={{
                           display: 'flex',
+                          justifyContent: 'space-between',
                           alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer',
+                          gap: '10px',
+                          flexWrap: 'wrap',
                         }}
                       >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => togglePortion(plan.id, p.day)}
-                        />
-                        <strong>
-                          Day {p.day}: {p.label}
-                        </strong>
-                      </label>
-                      <Link
-                        href={`/read?book=${p.bookId}&chapter=${p.chapter}&verse=1`}
-                        locale={locale}
-                        className={styles.featureLink}
-                      >
-                        Open Reading ↗
-                      </Link>
-                    </div>
-                  );
-                })}
+                        <label
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => togglePortion(plan.id, p.day)}
+                          />
+                          <strong>
+                            Day {p.day}: {p.label}
+                          </strong>
+                        </label>
+                        <Link
+                          href={`/read?book=${p.bookId}&chapter=${p.chapter}&verse=1`}
+                          locale={locale}
+                          className={styles.featureLink}
+                        >
+                          Open Reading ↗
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-    );
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 
   const browseContent = (
-    <div className={`${styles.grid} ${styles.grid2}`}>
-      {allPlans.map((plan) => {
-        const isEnrolled = enrolledIds.includes(plan.id);
-        return (
-          <div key={plan.id} className={styles.featurePanel}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <span className={styles.featureBadge}>
-                {plan.durationDays} Days · Unforced Pace
-              </span>
-            </div>
-            <h3
-              className={styles.featurePanelTitle}
-              style={{ marginTop: '8px' }}
-            >
-              {plan.title}
-            </h3>
-            <p className={styles.featurePanelDesc}>{plan.description}</p>
-            <Button
-              variant={isEnrolled ? 'secondary' : 'primary'}
-              onClick={() => toggleEnroll(plan.id)}
-            >
-              {isEnrolled ? '✓ Enrolled (Active in My Plans)' : t('startPlan')}
-            </Button>
-          </div>
-        );
-      })}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ position: 'relative', maxWidth: '460px' }}>
+        <input
+          type="search"
+          className={styles.searchInput}
+          style={{ paddingInlineStart: '16px' }}
+          value={browseSearchQuery}
+          onChange={(e) => setBrowseSearchQuery(e.target.value)}
+          placeholder="Search reading plans by title, topic, or book..."
+          aria-label="Search reading plans"
+          data-testid="plans-browse-search"
+        />
+      </div>
+
+      {filteredBrowsePlans.length === 0 ? (
+        <div className={styles.placeholderBox}>
+          No reading plans matched &ldquo;{browseSearchQuery}&rdquo;.
+        </div>
+      ) : (
+        <div className={`${styles.grid} ${styles.grid2}`}>
+          {filteredBrowsePlans.map((plan) => {
+            const isEnrolled = enrolledIds.includes(plan.id);
+            return (
+              <div key={plan.id} className={styles.featurePanel}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '6px',
+                  }}
+                >
+                  <span className={styles.featureBadge}>
+                    {plan.durationDays} Days
+                    {plan.totalChapters
+                      ? ` · ${plan.totalChapters} Chapters`
+                      : ' · Unforced Pace'}
+                  </span>
+                </div>
+                <h3
+                  className={styles.featurePanelTitle}
+                  style={{ marginTop: '8px' }}
+                >
+                  {plan.title}
+                </h3>
+                <p className={styles.featurePanelDesc}>{plan.description}</p>
+                <Button
+                  variant={isEnrolled ? 'secondary' : 'primary'}
+                  onClick={() => toggleEnroll(plan.id)}
+                >
+                  {isEnrolled
+                    ? '✓ Enrolled (Active in My Plans)'
+                    : t('startPlan')}
+                </Button>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 
   const customContent = (
-    <div className={styles.featurePanel}>
-      <h3 className={styles.featurePanelTitle}>Create Personal Reading Plan</h3>
-      <p className={styles.featurePanelDesc}>
-        Build a custom calm reading plan saved directly to your device.
-      </p>
-      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-        <input
-          type="text"
-          className={styles.searchInput}
-          style={{ maxWidth: '340px', paddingInlineStart: '16px' }}
-          value={customTitle}
-          onChange={(e) => setCustomTitle(e.target.value)}
-          placeholder="Plan title (e.g., Psalms & Proverbs Study)"
-        />
-        <Button
-          variant="primary"
-          onClick={() => {
-            const clean = customTitle.trim();
-            if (!clean) return;
-            const created: ReadingPlan = {
-              id: `custom-${Date.now()}`,
-              title: clean,
-              description: 'Personal locally saved reading plan.',
-              durationDays: 3,
-              passages: [
-                { day: 1, label: 'Psalm 1', bookId: 'PSA', chapter: 1 },
-                { day: 2, label: 'Psalm 23', bookId: 'PSA', chapter: 23 },
-                { day: 3, label: 'John 1', bookId: 'JHN', chapter: 1 },
-              ],
-            };
-            const nextCustom = [...customPlans, created];
-            const nextEnrolled = [...enrolledIds, created.id];
-            setCustomPlans(nextCustom);
-            setEnrolledIds(nextEnrolled);
-            setCustomTitle('');
-            persistPlans(nextEnrolled, completedPortions, nextCustom);
+    <div className={styles.featurePanel} data-testid="plans-custom-wizard">
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '10px',
+          marginBottom: '12px',
+        }}
+      >
+        <div>
+          <h3 className={styles.featurePanelTitle}>
+            Create Personal Reading Plan
+          </h3>
+          <p className={styles.featurePanelDesc} style={{ marginBottom: 0 }}>
+            Build a custom sequential schedule generated strictly from the exact
+            books you choose.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {[
+            { num: 1 as const, label: '1. Select Books' },
+            { num: 2 as const, label: '2. Choose Pacing' },
+            { num: 3 as const, label: '3. Preview & Create' },
+          ].map((s) => (
+            <button
+              key={s.num}
+              type="button"
+              className={`${styles.tab} ${creatorStep === s.num ? styles.tabActive : ''}`}
+              disabled={
+                (s.num > 1 && !isStep1Valid) || (s.num === 3 && !isStep2Valid)
+              }
+              onClick={() => {
+                setCreatorError(null);
+                setCreatorStep(s.num);
+              }}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {creatorError && (
+        <div
+          role="alert"
+          style={{
+            padding: '10px 14px',
+            borderRadius: '10px',
+            marginBottom: '12px',
+            backgroundColor: 'rgba(185, 28, 28, 0.1)',
+            border: '1px solid rgba(185, 28, 28, 0.45)',
+            color: '#991b1b',
+            fontSize: '13px',
+            fontWeight: 700,
           }}
         >
-          Create &amp; Enroll
-        </Button>
-      </div>
+          {creatorError}
+        </div>
+      )}
+
+      {/* STEP 1: MULTI-SELECT BOOKS WITH LIVE CHAPTER TOTAL */}
+      {creatorStep === 1 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div
+            className={styles.featureCard}
+            data-testid="plans-selected-summary"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
+            <div>
+              <strong>
+                {selectedBookDetails.length === 0
+                  ? 'No books selected yet'
+                  : `Selected: ${selectedBookDetails.map((b) => b.name).join(', ')} — ${totalSelectedChapters} chapters`}
+              </strong>
+            </div>
+            {selectedBookDetails.length > 0 && (
+              <Button
+                variant="ghost"
+                size="small"
+                onClick={() => setSelectedBookIds([])}
+              >
+                Clear Selected
+              </Button>
+            )}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '8px',
+              alignItems: 'center',
+            }}
+          >
+            <input
+              type="search"
+              className={styles.searchInput}
+              style={{ maxWidth: '300px', paddingInlineStart: '16px' }}
+              value={bookSearchQuery}
+              onChange={(e) => setBookSearchQuery(e.target.value)}
+              placeholder="Search books (e.g. Psalms, John, Romans)..."
+              aria-label="Filter Bible books for plan"
+              data-testid="plans-book-search"
+            />
+            {(['ALL', 'OT', 'NT'] as const).map((tf) => (
+              <button
+                key={tf}
+                type="button"
+                className={`${styles.tab} ${bookTestamentFilter === tf ? styles.tabActive : ''}`}
+                onClick={() => setBookTestamentFilter(tf)}
+              >
+                {tf === 'ALL'
+                  ? 'All Books'
+                  : tf === 'OT'
+                    ? 'Old Testament'
+                    : 'New Testament'}
+              </button>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))',
+              gap: '8px',
+              maxHeight: '360px',
+              overflowY: 'auto',
+              paddingInlineEnd: '4px',
+            }}
+          >
+            {visibleSelectableBooks.map((book) => {
+              const checked = selectedBookIds.includes(book.id);
+              const label = book.names[locale] || book.names.en;
+              return (
+                <label
+                  key={book.id}
+                  data-testid={`plan-book-option-${book.id}`}
+                  className={`${styles.featureCard} ${checked ? styles.featureCardActive : ''}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    padding: '10px 12px',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleBookSelection(book.id)}
+                  />
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span style={{ fontWeight: 700, fontSize: '13.5px' }}>
+                      {label}
+                    </span>
+                    <span className={styles.featureMeta}>
+                      {book.chaptersCount}{' '}
+                      {book.chaptersCount === 1 ? 'chapter' : 'chapters'}
+                    </span>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              marginTop: '6px',
+            }}
+          >
+            <Button
+              variant="primary"
+              disabled={!isStep1Valid}
+              onClick={() => {
+                if (!isStep1Valid) {
+                  setCreatorError('Select at least one book to continue.');
+                  return;
+                }
+                setCreatorError(null);
+                setCreatorStep(2);
+              }}
+            >
+              Continue to Pacing →
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 2: CHOOSE PACING (CHAPTERS/DAY OR TARGET DURATION) */}
+      {creatorStep === 2 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className={styles.featureMeta}>
+            Selected:{' '}
+            <strong>
+              {selectedBookDetails.map((b) => b.name).join(', ')} (
+              {totalSelectedChapters} chapters)
+            </strong>
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              data-testid="pacing-mode-chapters"
+              className={`${styles.tab} ${pacingMode === 'chapters' ? styles.tabActive : ''}`}
+              onClick={() => {
+                setCreatorError(null);
+                setPacingMode('chapters');
+              }}
+            >
+              Mode A — Chapters per Day
+            </button>
+            <button
+              type="button"
+              data-testid="pacing-mode-duration"
+              className={`${styles.tab} ${pacingMode === 'duration' ? styles.tabActive : ''}`}
+              onClick={() => {
+                setCreatorError(null);
+                setPacingMode('duration');
+              }}
+            >
+              Mode B — Target Duration
+            </button>
+          </div>
+
+          {pacingMode === 'chapters' ? (
+            <div className={styles.featureCard}>
+              <label
+                htmlFor="chapters-per-day-input"
+                style={{
+                  fontWeight: 700,
+                  display: 'block',
+                  marginBottom: '6px',
+                }}
+              >
+                Chapters per Day
+              </label>
+              <input
+                id="chapters-per-day-input"
+                type="number"
+                min={1}
+                step={1}
+                className={styles.searchInput}
+                style={{ maxWidth: '200px', paddingInlineStart: '14px' }}
+                value={chaptersPerDayInput}
+                onChange={(e) => {
+                  setCreatorError(null);
+                  setChaptersPerDayInput(e.target.value);
+                }}
+              />
+              <div className={styles.featureMeta} style={{ marginTop: '10px' }}>
+                {isStep2Valid ? (
+                  <>
+                    Estimated schedule:{' '}
+                    <strong>{estimatedTotalDays} days</strong> · Est.
+                    completion:{' '}
+                    <strong>
+                      {formatReadableDate(estimatedEndDateIso, locale)}
+                    </strong>
+                  </>
+                ) : (
+                  <span style={{ color: '#b91c1c' }}>
+                    Enter at least 1 chapter per day.
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div
+              className={styles.featureCard}
+              style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
+            >
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={`${styles.tab} ${durationMethod === 'days' ? styles.tabActive : ''}`}
+                  onClick={() => setDurationMethod('days')}
+                >
+                  Enter Number of Days
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.tab} ${durationMethod === 'endDate' ? styles.tabActive : ''}`}
+                  onClick={() => setDurationMethod('endDate')}
+                >
+                  Pick Target End Date
+                </button>
+              </div>
+
+              {durationMethod === 'days' ? (
+                <div>
+                  <label
+                    htmlFor="target-days-input"
+                    style={{
+                      fontWeight: 700,
+                      display: 'block',
+                      marginBottom: '6px',
+                    }}
+                  >
+                    Target Number of Days
+                  </label>
+                  <input
+                    id="target-days-input"
+                    type="number"
+                    min={1}
+                    step={1}
+                    className={styles.searchInput}
+                    style={{ maxWidth: '200px', paddingInlineStart: '14px' }}
+                    value={targetDaysInput}
+                    onChange={(e) => {
+                      setCreatorError(null);
+                      setTargetDaysInput(e.target.value);
+                    }}
+                  />
+                </div>
+              ) : (
+                <div>
+                  <label
+                    htmlFor="target-end-date-input"
+                    style={{
+                      fontWeight: 700,
+                      display: 'block',
+                      marginBottom: '6px',
+                    }}
+                  >
+                    Target Completion Date (Start:{' '}
+                    {formatReadableDate(startDateIso, locale)})
+                  </label>
+                  <input
+                    id="target-end-date-input"
+                    type="date"
+                    min={startDateIso}
+                    className={styles.searchInput}
+                    style={{ maxWidth: '240px', paddingInlineStart: '14px' }}
+                    value={targetEndDateIso}
+                    onChange={(e) => {
+                      setCreatorError(null);
+                      setTargetEndDateIso(e.target.value);
+                    }}
+                  />
+                </div>
+              )}
+
+              <div className={styles.featureMeta}>
+                {isStep2Valid ? (
+                  <>
+                    Required daily pace:{' '}
+                    <strong>{effectiveDailyPace} chapters / day</strong> ·
+                    Finishes in <strong>{estimatedTotalDays} days</strong> (
+                    {formatReadableDate(estimatedEndDateIso, locale)})
+                  </>
+                ) : (
+                  <span style={{ color: '#b91c1c' }}>
+                    Duration must be at least 1 day from start date.
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
+            <Button variant="ghost" onClick={() => setCreatorStep(1)}>
+              ← Back to Books
+            </Button>
+            <Button
+              variant="primary"
+              disabled={!isStep2Valid}
+              onClick={() => {
+                if (!isStep2Valid) {
+                  setCreatorError(
+                    'Please enter a valid pace or duration (>= 1).',
+                  );
+                  return;
+                }
+                setCreatorError(null);
+                setCreatorStep(3);
+              }}
+            >
+              Preview Plan →
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 3: PREVIEW & CONFIRMATION */}
+      {creatorStep === 3 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div>
+            <label
+              htmlFor="plan-title-input"
+              style={{ fontWeight: 700, display: 'block', marginBottom: '6px' }}
+            >
+              Plan Name (optional)
+            </label>
+            <input
+              id="plan-title-input"
+              type="text"
+              className={styles.searchInput}
+              style={{ maxWidth: '380px', paddingInlineStart: '16px' }}
+              value={customTitle}
+              onChange={(e) => setCustomTitle(e.target.value)}
+              placeholder={`${selectedBookDetails[0]?.name || 'Custom'} (${estimatedTotalDays}-Day Plan)`}
+            />
+          </div>
+
+          <div
+            className={styles.featureCard}
+            data-testid="plans-preview-summary"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+              gap: '10px',
+            }}
+          >
+            <div>
+              <div className={styles.featureMeta}>Selected Books</div>
+              <strong>
+                {selectedBookDetails.map((b) => b.name).join(', ')}
+              </strong>
+            </div>
+            <div>
+              <div className={styles.featureMeta}>Total Chapters</div>
+              <strong>{totalSelectedChapters} chapters</strong>
+            </div>
+            <div>
+              <div className={styles.featureMeta}>Daily Pace</div>
+              <strong>
+                {effectiveDailyPace} chapters / day ({estimatedTotalDays} days)
+              </strong>
+            </div>
+            <div>
+              <div className={styles.featureMeta}>Start → End Date</div>
+              <strong>
+                {formatReadableDate(startDateIso, locale)} →{' '}
+                {formatReadableDate(estimatedEndDateIso, locale)}
+              </strong>
+            </div>
+          </div>
+
+          <div>
+            <div
+              className={styles.featureMeta}
+              style={{ marginBottom: '6px', fontWeight: 700 }}
+            >
+              Schedule Preview ({previewSchedule.length} days total):
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+                maxHeight: '220px',
+                overflowY: 'auto',
+                paddingInlineEnd: '4px',
+              }}
+            >
+              {previewSchedule.slice(0, 12).map((dayItem) => (
+                <div
+                  key={dayItem.day}
+                  className={styles.featureCard}
+                  style={{ padding: '8px 12px' }}
+                >
+                  <strong>Day {dayItem.day}:</strong> {dayItem.label}
+                </div>
+              ))}
+              {previewSchedule.length > 12 && (
+                <div className={styles.featureMeta}>
+                  … plus {previewSchedule.length - 12} more days through Day{' '}
+                  {previewSchedule.length}:{' '}
+                  {previewSchedule[previewSchedule.length - 1]?.label}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
+            <Button variant="ghost" onClick={() => setCreatorStep(2)}>
+              ← Back to Pacing
+            </Button>
+            <Button
+              variant="primary"
+              disabled={!canCreatePlan}
+              onClick={handleCreateCustomPlan}
+            >
+              Create Plan
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -338,6 +1223,8 @@ export default function PlansPage() {
       <PageHeader title={t('title')} subtitle={tStudyUi('plansSubtitle')} />
       <PageContent>
         <Tabs
+          activeTabId={activeTabOverride}
+          onTabChange={(id) => setActiveTabOverride(id)}
           tabs={[
             {
               id: 'my',

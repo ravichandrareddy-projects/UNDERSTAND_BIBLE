@@ -12,10 +12,24 @@ interface Tab {
 interface TabsProps {
   tabs: Tab[];
   defaultTab?: string;
+  activeTabId?: string | undefined;
+  onTabChange?: ((tabId: string) => void) | undefined;
 }
 
-export function Tabs({ tabs, defaultTab }: TabsProps) {
-  const [activeTab, setActiveTab] = useState(defaultTab ?? tabs[0]?.id ?? '');
+export function Tabs({
+  tabs,
+  defaultTab,
+  activeTabId,
+  onTabChange,
+}: TabsProps) {
+  const [internalTab, setInternalTab] = useState(
+    defaultTab ?? tabs[0]?.id ?? '',
+  );
+  const activeTab = activeTabId ?? internalTab;
+  const selectTab = (id: string) => {
+    setInternalTab(id);
+    onTabChange?.(id);
+  };
 
   const handleKeyDown = (e: KeyboardEvent, index: number) => {
     let next: number | undefined;
@@ -32,7 +46,7 @@ export function Tabs({ tabs, defaultTab }: TabsProps) {
       e.preventDefault();
       const tab = tabs[next];
       if (tab) {
-        setActiveTab(tab.id);
+        selectTab(tab.id);
         const el = document.getElementById(`tab-${tab.id}`);
         el?.focus();
       }
@@ -50,7 +64,7 @@ export function Tabs({ tabs, defaultTab }: TabsProps) {
             aria-selected={activeTab === tab.id}
             aria-controls={`panel-${tab.id}`}
             className={styles.tab}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => selectTab(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, i)}
             tabIndex={activeTab === tab.id ? 0 : -1}
           >

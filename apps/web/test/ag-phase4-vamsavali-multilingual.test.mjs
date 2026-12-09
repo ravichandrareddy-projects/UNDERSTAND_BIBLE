@@ -475,3 +475,47 @@ test('Phase 4 Onboarding Search, Denomination Labels, No License Clutter & Paral
     'History page must not allow bluffing chapter completion manually',
   );
 });
+
+test('Phase 4 Plans Strict Book Filtering, 3-Step Creator, Highlight Contrast & Full Verified Bibles', () => {
+  const plansSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/plans/page.tsx'),
+    'utf8',
+  );
+  assert.match(plansSrc, /buildSequentialSchedule/);
+  assert.match(plansSrc, /data-testid="plans-custom-wizard"/);
+  assert.match(plansSrc, /data-testid="plans-browse-search"/);
+  assert.match(plansSrc, /data-testid="plans-my-search"/);
+  assert.match(plansSrc, /data-testid="pacing-mode-chapters"/);
+  assert.match(plansSrc, /data-testid="pacing-mode-duration"/);
+  assert.ok(
+    !plansSrc.includes("title: 'Personal locally saved reading plan.'"),
+    'Hardcoded fallback sample plan creator must be removed',
+  );
+
+  const readerCss = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleReader.module.css'),
+    'utf8',
+  );
+  assert.match(readerCss, /\.highlight_gold[\s\S]*#111311/);
+
+  const useReaderSrc = fs.readFileSync(
+    path.join(webRoot, 'lib/reader/useReader.ts'),
+    'utf8',
+  );
+  assert.match(useReaderSrc, /fetchFullBookChapters/);
+
+  for (const ed of ['eng-web', 'eng-bsb', 'eng-dra', 'hin-irv', 'tel-irv']) {
+    const genPath = path.join(webRoot, 'public/bibles', ed, 'GEN.json');
+    assert.ok(fs.existsSync(genPath), `${ed}/GEN.json must exist`);
+    const genJson = JSON.parse(fs.readFileSync(genPath, 'utf8'));
+    assert.ok(
+      Array.isArray(genJson.chapters?.['8']) &&
+        genJson.chapters['8'].length >= 20,
+      `${ed} Genesis 8 must contain full verified verses`,
+    );
+  }
+  assert.ok(
+    !fs.existsSync(path.join(webRoot, 'public/bibles/eng-kjv')),
+    'Unapproved KJV text must never be exported under G-LIC-1',
+  );
+});

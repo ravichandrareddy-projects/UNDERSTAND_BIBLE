@@ -377,23 +377,32 @@
   margin-right: 6px;
 }
 
-/* Highlight Colors */
+/* Highlight Colors (explicit dark black ink for crisp legibility across Normal, Dark & Glass themes) */
 .highlight_gold {
   background-color: #fce8a6;
-  border-radius: 3px;
-  padding: 2px 0;
+  color: #111311 !important;
+  border-radius: 4px;
+  padding: 2px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .highlight_mint {
   background-color: #c7edd9;
-  border-radius: 3px;
-  padding: 2px 0;
+  color: #111311 !important;
+  border-radius: 4px;
+  padding: 2px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .highlight_coral {
   background-color: #fcd2c7;
-  border-radius: 3px;
-  padding: 2px 0;
+  color: #111311 !important;
+  border-radius: 4px;
+  padding: 2px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .highlight_sky {
@@ -950,6 +959,15 @@
 :global([data-theme='glass']) .verseBlock,
 :global([data-theme='glass']) .verseText {
   color: rgba(255, 255, 255, 0.92);
+}
+
+:global([data-theme='dark']) .verseText.highlight_gold,
+:global([data-theme='dark']) .verseText.highlight_mint,
+:global([data-theme='dark']) .verseText.highlight_coral,
+:global([data-theme='glass']) .verseText.highlight_gold,
+:global([data-theme='glass']) .verseText.highlight_mint,
+:global([data-theme='glass']) .verseText.highlight_coral {
+  color: #111311 !important;
 }
 
 :global([data-theme='dark']) .verseBlock:hover,
