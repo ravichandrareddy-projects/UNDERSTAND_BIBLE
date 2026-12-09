@@ -23,6 +23,7 @@ import { WordStudySheet } from './WordStudySheet';
 import { getCrossRefsForChapter } from '../../data/study/concordanceAndRefs';
 import { useRouter } from '../../i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { formatTraditionLabel } from '../../data/bible/editions';
 import type { HighlightColor, VerseContent } from '../../data/bible/types';
 import type { Locale } from '../../i18n/config';
 import styles from './BibleReader.module.css';
@@ -92,6 +93,12 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   const [isWordStudyOpen, setIsWordStudyOpen] = useState(false);
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const [isReaderFullscreen, setIsReaderFullscreen] = useState(false);
+  const [activeCompareSide, setActiveCompareSide] = useState<
+    'primary' | 'parallel' | null
+  >(null);
+  const [selectedCompareWord, setSelectedCompareWord] = useState<string | null>(
+    null,
+  );
   const [pendingScrollVerse, setPendingScrollVerse] = useState<number | null>(
     null,
   );
@@ -780,81 +787,254 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             PARALLEL TRANSLATION VIEW (Side-by-side desktop, stacked mobile)
             ------------------------------------------------------------ */}
         {isParallel && (
-          <div className={styles.parallelDesktopGrid}>
-            {/* Left Column: Primary Edition */}
-            <div className={styles.parallelColumn}>
-              <div className={styles.parallelColHeader}>
-                <span className={styles.colEditionTitle}>
-                  {primaryEdition.name} ({primaryEdition.code})
+          <>
+            {selectedVerseNumber && (
+              <div
+                className={styles.compareLinkBar}
+                role="status"
+                data-testid="parallel-compare-banner"
+              >
+                <span className={styles.compareLinkText}>
+                  Linked Comparison:{' '}
+                  <strong>
+                    {currentBook.names[locale] || currentBook.names.en}{' '}
+                    {chapterNumber}:{selectedVerseNumber}
+                  </strong>{' '}
+                  ({primaryEdition.code} ↔ {parallelEdition.code})
+                  {selectedCompareWord && (
+                    <>
+                      {' · '}Word:{' '}
+                      <strong className={styles.compareWordPill}>
+                        &ldquo;{selectedCompareWord}&rdquo;
+                      </strong>
+                    </>
+                  )}
                 </span>
-                <span style={{ fontSize: '12px', color: '#8b7038' }}>
-                  {primaryEdition.licenseLabel}
-                </span>
-              </div>
-              {visiblePrimaryVerses.map((v) => {
-                const isSelected = selectedVerseNumber === v.verseNumber;
-                const isAdaptiveFocused =
-                  focusState.enabled &&
-                  focusState.focusedVerse === v.verseNumber;
-                return (
-                  <div
-                    key={`p1_${v.verseNumber}`}
-                    className={`${styles.verseBlock} ${isSelected ? styles.verseBlockSelected : ''} ${isAdaptiveFocused ? styles.verseFocusActive : ''}`}
-                    data-focus={isAdaptiveFocused ? 'active' : undefined}
+                <div className={styles.compareLinkActions}>
+                  {selectedCompareWord && (
+                    <button
+                      type="button"
+                      className={styles.compareLinkActionBtn}
+                      onClick={() => setIsWordStudyOpen(true)}
+                    >
+                      Word Study
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.compareLinkActionBtn}
                     onClick={() => {
-                      setSelectedVerseNumber(v.verseNumber);
-                      setActiveVerseNumber(v.verseNumber);
+                      setSelectedVerseNumber(null);
+                      setActiveCompareSide(null);
+                      setSelectedCompareWord(null);
                     }}
-                    style={dynamicTextStyle}
                   >
-                    {preferences.verseNumbers !== 'hidden' && (
-                      <sup className={styles.verseSuperscript}>
-                        {v.verseNumber}
-                      </sup>
-                    )}
-                    <span>{v.text}</span>
-                  </div>
-                );
-              })}
-            </div>
+                    Clear
+                  </button>
+                </div>
+              </div>
+            )}
 
-            {/* Right Column: Comparison Edition */}
-            <div className={styles.parallelColumn}>
-              <div className={styles.parallelColHeader}>
-                <span className={styles.colEditionTitle}>
-                  {parallelEdition.name} ({parallelEdition.code})
-                </span>
-                <span style={{ fontSize: '12px', color: '#8b7038' }}>
-                  {parallelEdition.licenseLabel}
-                </span>
-              </div>
-              {visibleParallelVerses.map((v) => {
-                const isSelected = selectedVerseNumber === v.verseNumber;
-                const isAdaptiveFocused =
-                  focusState.enabled &&
-                  focusState.focusedVerse === v.verseNumber;
-                return (
-                  <div
-                    key={`p2_${v.verseNumber}`}
-                    className={`${styles.verseBlock} ${isSelected ? styles.verseBlockSelected : ''} ${isAdaptiveFocused ? styles.verseFocusActive : ''}`}
-                    data-focus={isAdaptiveFocused ? 'active' : undefined}
-                    onClick={() => {
-                      setSelectedVerseNumber(v.verseNumber);
-                      setActiveVerseNumber(v.verseNumber);
+            <div className={styles.parallelDesktopGrid}>
+              {/* Left Column: Primary Edition */}
+              <div className={styles.parallelColumn}>
+                <div className={styles.parallelColHeader}>
+                  <span className={styles.colEditionTitle}>
+                    {primaryEdition.name} ({primaryEdition.code})
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      color: '#8b7038',
+                      fontWeight: 700,
                     }}
-                    style={dynamicTextStyle}
                   >
-                    {preferences.verseNumbers !== 'hidden' && (
-                      <sup className={styles.verseSuperscript}>
-                        {v.verseNumber}
-                      </sup>
-                    )}
-                    <span>{v.text}</span>
-                  </div>
-                );
-              })}
+                    {formatTraditionLabel(primaryEdition.tradition)}
+                  </span>
+                </div>
+                {visiblePrimaryVerses.map((v) => {
+                  const isVerseActive = selectedVerseNumber === v.verseNumber;
+                  const isPrimarySource =
+                    isVerseActive && activeCompareSide !== 'parallel';
+                  const isLinkedCompanion =
+                    isVerseActive && activeCompareSide === 'parallel';
+                  const isAdaptiveFocused =
+                    focusState.enabled &&
+                    focusState.focusedVerse === v.verseNumber;
+
+                  const handleSelectPrimary = (word?: string) => {
+                    setSelectedVerseNumber(v.verseNumber);
+                    setActiveVerseNumber(v.verseNumber);
+                    setActiveCompareSide('primary');
+                    setSelectedCompareWord((prev) =>
+                      word
+                        ? prev === word && isVerseActive
+                          ? null
+                          : word
+                        : null,
+                    );
+                    requestAnimationFrame(() => {
+                      document
+                        .getElementById(`compare-parallel-${v.verseNumber}`)
+                        ?.scrollIntoView({
+                          block: 'nearest',
+                          behavior: 'smooth',
+                        });
+                    });
+                  };
+
+                  return (
+                    <div
+                      key={`p1_${v.verseNumber}`}
+                      id={`compare-primary-${v.verseNumber}`}
+                      data-compare-side="primary"
+                      data-verse-number={v.verseNumber}
+                      data-linked={isLinkedCompanion ? 'true' : undefined}
+                      className={`${styles.verseBlock} ${isPrimarySource ? styles.verseBlockSelected : ''} ${isLinkedCompanion ? styles.verseBlockLinked : ''} ${isAdaptiveFocused ? styles.verseFocusActive : ''}`}
+                      data-focus={isAdaptiveFocused ? 'active' : undefined}
+                      onClick={() => handleSelectPrimary()}
+                      style={dynamicTextStyle}
+                    >
+                      {preferences.verseNumbers !== 'hidden' && (
+                        <sup className={styles.verseSuperscript}>
+                          {v.verseNumber}
+                        </sup>
+                      )}
+                      {isLinkedCompanion && (
+                        <span className={styles.linkedVerseTag}>
+                          Linked · v.{v.verseNumber}
+                        </span>
+                      )}
+                      <span>
+                        {v.text.split(/(\s+)/).map((tok, tokIdx) => {
+                          if (!tok.trim()) return tok;
+                          const clean = tok
+                            .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+                            .toLowerCase();
+                          const isWordMatch =
+                            Boolean(clean) &&
+                            isVerseActive &&
+                            selectedCompareWord === clean;
+                          return (
+                            <span
+                              key={`${v.verseNumber}_p1_${tokIdx}`}
+                              className={`${styles.compareToken} ${isWordMatch ? (isPrimarySource ? styles.compareWordActive : styles.compareWordLinked) : ''}`}
+                              onClick={(e) => {
+                                if (!clean) return;
+                                e.stopPropagation();
+                                handleSelectPrimary(clean);
+                              }}
+                            >
+                              {tok}
+                            </span>
+                          );
+                        })}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right Column: Comparison Edition */}
+              <div className={styles.parallelColumn}>
+                <div className={styles.parallelColHeader}>
+                  <span className={styles.colEditionTitle}>
+                    {parallelEdition.name} ({parallelEdition.code})
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      color: '#8b7038',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {formatTraditionLabel(parallelEdition.tradition)}
+                  </span>
+                </div>
+                {visibleParallelVerses.map((v) => {
+                  const isVerseActive = selectedVerseNumber === v.verseNumber;
+                  const isParallelSource =
+                    isVerseActive && activeCompareSide === 'parallel';
+                  const isLinkedCompanion =
+                    isVerseActive && activeCompareSide !== 'parallel';
+                  const isAdaptiveFocused =
+                    focusState.enabled &&
+                    focusState.focusedVerse === v.verseNumber;
+
+                  const handleSelectParallel = (word?: string) => {
+                    setSelectedVerseNumber(v.verseNumber);
+                    setActiveVerseNumber(v.verseNumber);
+                    setActiveCompareSide('parallel');
+                    setSelectedCompareWord((prev) =>
+                      word
+                        ? prev === word && isVerseActive
+                          ? null
+                          : word
+                        : null,
+                    );
+                    requestAnimationFrame(() => {
+                      document
+                        .getElementById(`compare-primary-${v.verseNumber}`)
+                        ?.scrollIntoView({
+                          block: 'nearest',
+                          behavior: 'smooth',
+                        });
+                    });
+                  };
+
+                  return (
+                    <div
+                      key={`p2_${v.verseNumber}`}
+                      id={`compare-parallel-${v.verseNumber}`}
+                      data-compare-side="parallel"
+                      data-verse-number={v.verseNumber}
+                      data-linked={isLinkedCompanion ? 'true' : undefined}
+                      className={`${styles.verseBlock} ${isParallelSource ? styles.verseBlockSelected : ''} ${isLinkedCompanion ? styles.verseBlockLinked : ''} ${isAdaptiveFocused ? styles.verseFocusActive : ''}`}
+                      data-focus={isAdaptiveFocused ? 'active' : undefined}
+                      onClick={() => handleSelectParallel()}
+                      style={dynamicTextStyle}
+                    >
+                      {preferences.verseNumbers !== 'hidden' && (
+                        <sup className={styles.verseSuperscript}>
+                          {v.verseNumber}
+                        </sup>
+                      )}
+                      {isLinkedCompanion && (
+                        <span className={styles.linkedVerseTag}>
+                          Linked · v.{v.verseNumber}
+                        </span>
+                      )}
+                      <span>
+                        {v.text.split(/(\s+)/).map((tok, tokIdx) => {
+                          if (!tok.trim()) return tok;
+                          const clean = tok
+                            .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+                            .toLowerCase();
+                          const isWordMatch =
+                            Boolean(clean) &&
+                            isVerseActive &&
+                            selectedCompareWord === clean;
+                          return (
+                            <span
+                              key={`${v.verseNumber}_p2_${tokIdx}`}
+                              className={`${styles.compareToken} ${isWordMatch ? (isParallelSource ? styles.compareWordActive : styles.compareWordLinked) : ''}`}
+                              onClick={(e) => {
+                                if (!clean) return;
+                                e.stopPropagation();
+                                handleSelectParallel(clean);
+                              }}
+                            >
+                              {tok}
+                            </span>
+                          );
+                        })}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </>
         )}
 
         {/* ============================================================

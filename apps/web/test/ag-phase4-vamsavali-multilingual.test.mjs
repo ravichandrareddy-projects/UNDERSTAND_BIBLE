@@ -415,3 +415,41 @@ test('Phase 4 Geography Fullscreen, Stop Verse Labels & Clean Reader Mode withou
   assert.match(readerSettingsSrc, /Word Study/);
   assert.match(readerSettingsSrc, /Audio Bible/);
 });
+
+test('Phase 4 Onboarding Search, Denomination Labels, No License Clutter & Parallel Cross-Highlighting', () => {
+  const editionsSrc = fs.readFileSync(
+    path.join(webRoot, 'data/bible/editions.ts'),
+    'utf8',
+  );
+  assert.match(editionsSrc, /export function formatTraditionLabel/);
+
+  const onboardingSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/onboarding/page.tsx'),
+    'utf8',
+  );
+  assert.match(onboardingSrc, /data-testid="onboarding-language-search"/);
+  assert.match(onboardingSrc, /data-testid="onboarding-tradition-search"/);
+  assert.match(onboardingSrc, /data-testid="onboarding-primary-search"/);
+  assert.match(onboardingSrc, /data-testid="onboarding-comparison-search"/);
+  assert.match(onboardingSrc, /formatTraditionLabel/);
+  assert.ok(
+    !onboardingSrc.includes('edition.booksCount'),
+    'Onboarding edition cards should not display book-count / license clutter',
+  );
+
+  const pickerSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/EditionPicker.tsx'),
+    'utf8',
+  );
+  assert.match(pickerSrc, /data-testid="edition-picker-search"/);
+  assert.match(pickerSrc, /formatTraditionLabel/);
+
+  const readerSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleReader.tsx'),
+    'utf8',
+  );
+  assert.match(readerSrc, /verseBlockLinked/);
+  assert.match(readerSrc, /compare-primary-/);
+  assert.match(readerSrc, /compare-parallel-/);
+  assert.match(readerSrc, /parallel-compare-banner/);
+});

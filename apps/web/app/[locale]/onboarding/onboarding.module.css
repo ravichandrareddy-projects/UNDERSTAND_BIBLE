@@ -757,7 +757,87 @@
   line-height: 1.65;
 }
 
-/* ---- Option Grids ---- */
+/* ---- Option Grids & Search Bars ---- */
+.searchBarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.searchInputWrap {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.72rem 2.2rem 0.72rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.9rem;
+  outline: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: rgba(247, 244, 234, 0.62);
+}
+
+.searchInput:focus {
+  border-color: rgba(244, 212, 140, 0.85);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(244, 212, 140, 0.2);
+}
+
+.searchClearBtn {
+  position: absolute;
+  right: 0.65rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.searchToggleAllBtn {
+  appearance: none;
+  padding: 0.62rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 212, 140, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4d898;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+
+.searchToggleAllBtn:hover {
+  background: rgba(244, 212, 140, 0.2);
+}
+
+.searchEmptyNote {
+  text-align: center;
+  color: rgba(247, 244, 234, 0.75);
+  font-size: 0.9rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
 .optionGrid {
   display: grid;
   grid-template-columns: 1fr;

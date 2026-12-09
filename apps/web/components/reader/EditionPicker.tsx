@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { BibleEdition } from '../../data/bible/types';
-import { BIBLE_EDITIONS } from '../../data/bible/editions';
+import {
+  BIBLE_EDITIONS,
+  formatTraditionLabel,
+} from '../../data/bible/editions';
 import styles from './EditionPicker.module.css';
 
 interface EditionPickerProps {
@@ -20,6 +23,14 @@ export function EditionPicker({
   onSelect,
   title = 'Select Bible Edition',
 }: EditionPickerProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSearchQuery('');
+    }
+  }, [isOpen]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -29,6 +40,21 @@ export function EditionPicker({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  const filteredEditions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return BIBLE_EDITIONS;
+    return BIBLE_EDITIONS.filter((ed) => {
+      const trad = formatTraditionLabel(ed.tradition).toLowerCase();
+      return (
+        ed.name.toLowerCase().includes(q) ||
+        ed.code.toLowerCase().includes(q) ||
+        ed.languageName.toLowerCase().includes(q) ||
+        ed.language.toLowerCase().includes(q) ||
+        trad.includes(q)
+      );
+    });
+  }, [searchQuery]);
 
   if (!isOpen) return null;
 
@@ -77,10 +103,33 @@ export function EditionPicker({
           </button>
         </div>
 
+        <div className={styles.searchBoxWrap}>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search Bible edition, language, or denomination..."
+            aria-label="Search Bible editions"
+            data-testid="edition-picker-search"
+            className={styles.searchInput}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              className={styles.searchClearBtn}
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear edition search"
+            >
+              &times;
+            </button>
+          )}
+        </div>
+
         <div className={styles.list}>
-          {BIBLE_EDITIONS.map((ed: BibleEdition) => {
+          {filteredEditions.map((ed: BibleEdition) => {
             const isSelected = ed.id === selectedEditionId;
             const isAvailable = ed.available !== false;
+            const traditionLabel = formatTraditionLabel(ed.tradition);
             return (
               <button
                 key={ed.id}
@@ -101,13 +150,13 @@ export function EditionPicker({
                   >
                     {!isAvailable
                       ? 'Rights Review Pending (G-LIC-1)'
-                      : ed.licenseLabel}
+                      : traditionLabel}
                   </span>
                 </div>
                 <div className={styles.editionMeta}>
-                  <span>Code: {ed.code}</span> ·{' '}
-                  <span>Lang: {ed.language.toUpperCase()}</span> ·{' '}
-                  <span>{ed.year ? `Year ${ed.year}` : 'Historical'}</span>
+                  <span>{ed.code}</span> · <span>{ed.languageName}</span> ·{' '}
+                  <span>{traditionLabel}</span>
+                  {ed.year ? ` · ${ed.year}` : ''}
                 </div>
                 {ed.rightsNote && !isAvailable && (
                   <div
@@ -121,18 +170,14 @@ export function EditionPicker({
                     🔒 {ed.rightsNote}
                   </div>
                 )}
-                <div
-                  style={{
-                    fontSize: '11px',
-                    color: '#88857c',
-                    marginTop: '2px',
-                  }}
-                >
-                  {ed.copyright}
-                </div>
               </button>
             );
           })}
+          {filteredEditions.length === 0 && (
+            <div className={styles.emptySearch}>
+              No translations matched &ldquo;{searchQuery}&rdquo;.
+            </div>
+          )}
         </div>
 
         <div className={styles.noticeBox}>

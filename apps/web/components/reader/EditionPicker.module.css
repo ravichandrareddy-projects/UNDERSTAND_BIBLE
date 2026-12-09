@@ -17,11 +17,63 @@
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
+  max-height: min(88dvh, 680px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-shadow: 0 12px 36px rgba(41, 43, 40, 0.15);
   animation: scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.searchBoxWrap {
+  padding: 10px 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid #d9d0bd;
+  background-color: #ffffff;
+  color: #292b28;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: #183d32;
+  box-shadow: 0 0 0 2px rgba(24, 61, 50, 0.12);
+}
+
+.searchClearBtn {
+  appearance: none;
+  border: 1px solid #d9d0bd;
+  background: #ffffff;
+  color: #5a5d58;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.emptySearch {
+  text-align: center;
+  padding: 18px 12px;
+  font-size: 13px;
+  opacity: 0.72;
+}
+
+:global([data-theme='dark']) .searchInput,
+:global([data-theme='glass']) .searchInput,
+:global([data-theme='dark']) .searchClearBtn,
+:global([data-theme='glass']) .searchClearBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .header {

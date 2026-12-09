@@ -9,6 +9,7 @@ import {
   getApprovedEditions,
   DEFAULT_PRIMARY_EDITION,
   DEFAULT_PARALLEL_EDITION,
+  formatTraditionLabel,
 } from '../../../data/bible/editions';
 import type { BibleTradition } from '../../../data/bible/types';
 import styles from './onboarding.module.css';
@@ -53,6 +54,12 @@ export default function OnboardingPage() {
     DEFAULT_PARALLEL_EDITION,
   );
   const [comparisonEnabled, setComparisonEnabled] = useState<boolean>(true);
+  const [languageQuery, setLanguageQuery] = useState<string>('');
+  const [showAllLanguages, setShowAllLanguages] = useState<boolean>(false);
+  const [traditionQuery, setTraditionQuery] = useState<string>('');
+  const [primaryEditionQuery, setPrimaryEditionQuery] = useState<string>('');
+  const [comparisonEditionQuery, setComparisonEditionQuery] =
+    useState<string>('');
 
   useEffect(() => {
     try {
@@ -77,6 +84,72 @@ export default function OnboardingPage() {
   const approvedSecondaryEditions = useMemo(() => {
     return getApprovedEditions().filter((e) => e.id !== primaryEditionId);
   }, [primaryEditionId]);
+
+  const filteredLanguages = useMemo(() => {
+    const q = languageQuery.trim().toLowerCase();
+    if (q) {
+      return ONBOARDING_LANGUAGES.filter(
+        (lang) =>
+          lang.name.toLowerCase().includes(q) ||
+          lang.nativeName.toLowerCase().includes(q) ||
+          lang.code.toLowerCase().includes(q) ||
+          lang.script.toLowerCase().includes(q),
+      );
+    }
+    if (showAllLanguages) {
+      return ONBOARDING_LANGUAGES;
+    }
+    const featuredCodes = new Set(['en', 'te', 'hi', 'ta', selectedLanguage]);
+    return ONBOARDING_LANGUAGES.filter((l) => featuredCodes.has(l.code));
+  }, [languageQuery, showAllLanguages, selectedLanguage]);
+
+  const filteredPrimaryEditions = useMemo(() => {
+    const q = primaryEditionQuery.trim().toLowerCase();
+    if (!q) return approvedPrimaryEditions;
+    return approvedPrimaryEditions.filter((ed) => {
+      const trad = formatTraditionLabel(ed.tradition).toLowerCase();
+      return (
+        ed.name.toLowerCase().includes(q) ||
+        ed.code.toLowerCase().includes(q) ||
+        ed.languageName.toLowerCase().includes(q) ||
+        ed.language.toLowerCase().includes(q) ||
+        trad.includes(q)
+      );
+    });
+  }, [approvedPrimaryEditions, primaryEditionQuery]);
+
+  const filteredSecondaryEditions = useMemo(() => {
+    const q = comparisonEditionQuery.trim().toLowerCase();
+    if (!q) return approvedSecondaryEditions;
+    return approvedSecondaryEditions.filter((ed) => {
+      const trad = formatTraditionLabel(ed.tradition).toLowerCase();
+      return (
+        ed.name.toLowerCase().includes(q) ||
+        ed.code.toLowerCase().includes(q) ||
+        ed.languageName.toLowerCase().includes(q) ||
+        ed.language.toLowerCase().includes(q) ||
+        trad.includes(q)
+      );
+    });
+  }, [approvedSecondaryEditions, comparisonEditionQuery]);
+
+  const traditionMatches = useMemo(() => {
+    const q = traditionQuery.trim().toLowerCase();
+    const match = (terms: string[]) =>
+      !q || terms.some((t) => t.toLowerCase().includes(q));
+    return {
+      protestant: match([
+        'protestant',
+        '66 books',
+        'masoretic',
+        'web',
+        'bsb',
+        'irv',
+      ]),
+      catholic: match(['catholic', '73 books', 'deuterocanon', 'douay', 'dra']),
+      orthodox: match(['eastern orthodox', 'orthodox', 'septuagint']),
+    };
+  }, [traditionQuery]);
 
   const handleLanguageSelect = useCallback(
     (langCode: string) => {
@@ -364,8 +437,43 @@ export default function OnboardingPage() {
                   </p>
                 </div>
 
+                <div className={styles.searchBarRow}>
+                  <div className={styles.searchInputWrap}>
+                    <input
+                      type="search"
+                      value={languageQuery}
+                      onChange={(e) => setLanguageQuery(e.target.value)}
+                      placeholder="Search language (e.g. Telugu, English, Hindi, Spanish)..."
+                      aria-label="Search interface language"
+                      data-testid="onboarding-language-search"
+                      className={styles.searchInput}
+                    />
+                    {languageQuery && (
+                      <button
+                        type="button"
+                        className={styles.searchClearBtn}
+                        onClick={() => setLanguageQuery('')}
+                        aria-label="Clear language search"
+                      >
+                        &times;
+                      </button>
+                    )}
+                  </div>
+                  {!languageQuery && (
+                    <button
+                      type="button"
+                      className={styles.searchToggleAllBtn}
+                      onClick={() => setShowAllLanguages((v) => !v)}
+                    >
+                      {showAllLanguages
+                        ? 'Show Featured'
+                        : `Show All (${ONBOARDING_LANGUAGES.length})`}
+                    </button>
+                  )}
+                </div>
+
                 <div className={`${styles.optionGrid} ${styles.optionGrid4}`}>
-                  {ONBOARDING_LANGUAGES.map((lang) => {
+                  {filteredLanguages.map((lang) => {
                     const isSelected = selectedLanguage === lang.code;
                     return (
                       <div
@@ -405,6 +513,11 @@ export default function OnboardingPage() {
                     );
                   })}
                 </div>
+                {filteredLanguages.length === 0 && (
+                  <p className={styles.searchEmptyNote}>
+                    No languages matched &ldquo;{languageQuery}&rdquo;.
+                  </p>
+                )}
               </section>
             )}
 
@@ -431,104 +544,130 @@ export default function OnboardingPage() {
                   Settings.
                 </div>
 
+                <div className={styles.searchBarRow}>
+                  <div className={styles.searchInputWrap}>
+                    <input
+                      type="search"
+                      value={traditionQuery}
+                      onChange={(e) => setTraditionQuery(e.target.value)}
+                      placeholder="Search tradition (Protestant, Catholic, Eastern Orthodox)..."
+                      aria-label="Search Bible tradition"
+                      data-testid="onboarding-tradition-search"
+                      className={styles.searchInput}
+                    />
+                    {traditionQuery && (
+                      <button
+                        type="button"
+                        className={styles.searchClearBtn}
+                        onClick={() => setTraditionQuery('')}
+                        aria-label="Clear tradition search"
+                      >
+                        &times;
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 <div className={`${styles.optionGrid} ${styles.optionGrid3}`}>
-                  <div
-                    className={`${styles.optionCard} ${selectedTradition === 'protestant' ? styles.optionCardActive : ''}`}
-                    onClick={() => handleTraditionSelect('protestant')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleTraditionSelect('protestant');
-                      }
-                    }}
-                    aria-pressed={selectedTradition === 'protestant'}
-                  >
-                    <div className={styles.optionCardHeader}>
-                      <span className={styles.optionName}>
-                        Protestant Tradition
+                  {traditionMatches.protestant && (
+                    <div
+                      className={`${styles.optionCard} ${selectedTradition === 'protestant' ? styles.optionCardActive : ''}`}
+                      onClick={() => handleTraditionSelect('protestant')}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleTraditionSelect('protestant');
+                        }
+                      }}
+                      aria-pressed={selectedTradition === 'protestant'}
+                    >
+                      <div className={styles.optionCardHeader}>
+                        <span className={styles.optionName}>
+                          Protestant Tradition
+                        </span>
+                        {selectedTradition === 'protestant' && (
+                          <span className={styles.checkIndicator}>✓</span>
+                        )}
+                      </div>
+                      <span className={styles.optionSubname}>
+                        Masoretic Old &amp; New Testament
                       </span>
-                      {selectedTradition === 'protestant' && (
-                        <span className={styles.checkIndicator}>✓</span>
-                      )}
+                      <p className={styles.optionDesc}>
+                        Includes World English Bible, Berean Standard Bible, and
+                        IRV regional editions.
+                      </p>
+                      <span className={styles.badgePill}>Protestant</span>
                     </div>
-                    <span className={styles.optionSubname}>
-                      66 Canonical Books
-                    </span>
-                    <p className={styles.optionDesc}>
-                      39 Old Testament books based on the Masoretic Hebrew text
-                      and 27 New Testament books. Includes World English Bible,
-                      Berean Standard Bible, and IRV editions.
-                    </p>
-                    <span className={styles.badgePill}>66 Books</span>
-                  </div>
+                  )}
 
-                  <div
-                    className={`${styles.optionCard} ${selectedTradition === 'catholic' ? styles.optionCardActive : ''}`}
-                    onClick={() => handleTraditionSelect('catholic')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleTraditionSelect('catholic');
-                      }
-                    }}
-                    aria-pressed={selectedTradition === 'catholic'}
-                  >
-                    <div className={styles.optionCardHeader}>
-                      <span className={styles.optionName}>
-                        Catholic Tradition
+                  {traditionMatches.catholic && (
+                    <div
+                      className={`${styles.optionCard} ${selectedTradition === 'catholic' ? styles.optionCardActive : ''}`}
+                      onClick={() => handleTraditionSelect('catholic')}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleTraditionSelect('catholic');
+                        }
+                      }}
+                      aria-pressed={selectedTradition === 'catholic'}
+                    >
+                      <div className={styles.optionCardHeader}>
+                        <span className={styles.optionName}>
+                          Catholic Tradition
+                        </span>
+                        {selectedTradition === 'catholic' && (
+                          <span className={styles.checkIndicator}>✓</span>
+                        )}
+                      </div>
+                      <span className={styles.optionSubname}>
+                        Includes Deuterocanonical Books
                       </span>
-                      {selectedTradition === 'catholic' && (
-                        <span className={styles.checkIndicator}>✓</span>
-                      )}
+                      <p className={styles.optionDesc}>
+                        Includes Tobit, Judith, Wisdom, Sirach, Baruch, and 1
+                        &amp; 2 Maccabees (Douay-Rheims American 1899).
+                      </p>
+                      <span className={styles.badgePill}>Catholic</span>
                     </div>
-                    <span className={styles.optionSubname}>
-                      73 Canonical Books
-                    </span>
-                    <p className={styles.optionDesc}>
-                      Includes 7 Deuterocanonical books (Tobit, Judith, Wisdom,
-                      Sirach, Baruch, 1 & 2 Maccabees). Backed by verified
-                      public domain Douay-Rheims American 1899 edition.
-                    </p>
-                    <span className={styles.badgePill}>
-                      73 Books (Deuterocanon)
-                    </span>
-                  </div>
+                  )}
 
-                  <div
-                    className={`${styles.optionCard} ${selectedTradition === 'orthodox' ? styles.optionCardActive : ''}`}
-                    onClick={() => handleTraditionSelect('orthodox')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleTraditionSelect('orthodox');
-                      }
-                    }}
-                    aria-pressed={selectedTradition === 'orthodox'}
-                  >
-                    <div className={styles.optionCardHeader}>
-                      <span className={styles.optionName}>
-                        Eastern Orthodox
+                  {traditionMatches.orthodox && (
+                    <div
+                      className={`${styles.optionCard} ${selectedTradition === 'orthodox' ? styles.optionCardActive : ''}`}
+                      onClick={() => handleTraditionSelect('orthodox')}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleTraditionSelect('orthodox');
+                        }
+                      }}
+                      aria-pressed={selectedTradition === 'orthodox'}
+                    >
+                      <div className={styles.optionCardHeader}>
+                        <span className={styles.optionName}>
+                          Eastern Orthodox
+                        </span>
+                        {selectedTradition === 'orthodox' && (
+                          <span className={styles.checkIndicator}>✓</span>
+                        )}
+                      </div>
+                      <span className={styles.optionSubname}>
+                        Septuagint Canon Profile
                       </span>
-                      {selectedTradition === 'orthodox' && (
-                        <span className={styles.checkIndicator}>✓</span>
-                      )}
+                      <p className={styles.optionDesc}>
+                        Historical Eastern Christian biblical canon
+                        incorporating Septuagint texts (3 Maccabees, Psalm 151,
+                        Prayer of Manasseh).
+                      </p>
+                      <span className={styles.badgePill}>Eastern Orthodox</span>
                     </div>
-                    <span className={styles.optionSubname}>
-                      Septuagint Canon Profile
-                    </span>
-                    <p className={styles.optionDesc}>
-                      Historical Eastern Christian biblical canon incorporating
-                      additional Septuagint texts (such as 3 Maccabees, Psalm
-                      151, and Prayer of Manasseh).
-                    </p>
-                    <span className={styles.badgePill}>Septuagint Canon</span>
-                  </div>
+                  )}
                 </div>
               </section>
             )}
@@ -555,9 +694,36 @@ export default function OnboardingPage() {
                   and is not displayed as available for initial selection.
                 </div>
 
+                <div className={styles.searchBarRow}>
+                  <div className={styles.searchInputWrap}>
+                    <input
+                      type="search"
+                      value={primaryEditionQuery}
+                      onChange={(e) => setPrimaryEditionQuery(e.target.value)}
+                      placeholder="Search primary Bible edition, language, or denomination..."
+                      aria-label="Search primary Bible edition"
+                      data-testid="onboarding-primary-search"
+                      className={styles.searchInput}
+                    />
+                    {primaryEditionQuery && (
+                      <button
+                        type="button"
+                        className={styles.searchClearBtn}
+                        onClick={() => setPrimaryEditionQuery('')}
+                        aria-label="Clear primary edition search"
+                      >
+                        &times;
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
-                  {approvedPrimaryEditions.map((edition) => {
+                  {filteredPrimaryEditions.map((edition) => {
                     const isSelected = primaryEditionId === edition.id;
+                    const traditionLabel = formatTraditionLabel(
+                      edition.tradition,
+                    );
                     return (
                       <div
                         key={edition.id}
@@ -584,14 +750,23 @@ export default function OnboardingPage() {
                         <span className={styles.optionSubname}>
                           {edition.code} · {edition.languageName}
                         </span>
-                        <p className={styles.optionDesc}>{edition.copyright}</p>
+                        <p className={styles.optionDesc}>
+                          {traditionLabel} Tradition
+                          {edition.year ? ` · ${edition.year}` : ''}
+                        </p>
                         <span className={styles.badgePill}>
-                          {edition.licenseLabel} · {edition.booksCount} Books
+                          {traditionLabel}
                         </span>
                       </div>
                     );
                   })}
                 </div>
+                {filteredPrimaryEditions.length === 0 && (
+                  <p className={styles.searchEmptyNote}>
+                    No Bible editions matched &ldquo;{primaryEditionQuery}
+                    &rdquo;.
+                  </p>
+                )}
               </section>
             )}
 
@@ -627,45 +802,85 @@ export default function OnboardingPage() {
                 </div>
 
                 {comparisonEnabled && (
-                  <div className={`${styles.optionGrid} ${styles.optionGrid2}`}>
-                    {approvedSecondaryEditions.map((edition) => {
-                      const isSelected = secondaryEditionId === edition.id;
-                      return (
-                        <div
-                          key={edition.id}
-                          className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
-                          onClick={() => setSecondaryEditionId(edition.id)}
-                          role="button"
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setSecondaryEditionId(edition.id);
-                            }
-                          }}
-                          aria-pressed={isSelected}
-                        >
-                          <div className={styles.optionCardHeader}>
-                            <span className={styles.optionName}>
-                              {edition.name}
+                  <>
+                    <div className={styles.searchBarRow}>
+                      <div className={styles.searchInputWrap}>
+                        <input
+                          type="search"
+                          value={comparisonEditionQuery}
+                          onChange={(e) =>
+                            setComparisonEditionQuery(e.target.value)
+                          }
+                          placeholder="Search comparison Bible edition, language, or denomination..."
+                          aria-label="Search comparison Bible edition"
+                          data-testid="onboarding-comparison-search"
+                          className={styles.searchInput}
+                        />
+                        {comparisonEditionQuery && (
+                          <button
+                            type="button"
+                            className={styles.searchClearBtn}
+                            onClick={() => setComparisonEditionQuery('')}
+                            aria-label="Clear comparison edition search"
+                          >
+                            &times;
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div
+                      className={`${styles.optionGrid} ${styles.optionGrid2}`}
+                    >
+                      {filteredSecondaryEditions.map((edition) => {
+                        const isSelected = secondaryEditionId === edition.id;
+                        const traditionLabel = formatTraditionLabel(
+                          edition.tradition,
+                        );
+                        return (
+                          <div
+                            key={edition.id}
+                            className={`${styles.optionCard} ${isSelected ? styles.optionCardActive : ''}`}
+                            onClick={() => setSecondaryEditionId(edition.id)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setSecondaryEditionId(edition.id);
+                              }
+                            }}
+                            aria-pressed={isSelected}
+                          >
+                            <div className={styles.optionCardHeader}>
+                              <span className={styles.optionName}>
+                                {edition.name}
+                              </span>
+                              {isSelected && (
+                                <span className={styles.checkIndicator}>✓</span>
+                              )}
+                            </div>
+                            <span className={styles.optionSubname}>
+                              {edition.code} · {edition.languageName}
                             </span>
-                            {isSelected && (
-                              <span className={styles.checkIndicator}>✓</span>
-                            )}
+                            <p className={styles.optionDesc}>
+                              {traditionLabel} Tradition
+                              {edition.year ? ` · ${edition.year}` : ''}
+                            </p>
+                            <span className={styles.badgePill}>
+                              {traditionLabel} · Comparative
+                            </span>
                           </div>
-                          <span className={styles.optionSubname}>
-                            {edition.code} · {edition.languageName}
-                          </span>
-                          <p className={styles.optionDesc}>
-                            {edition.copyright}
-                          </p>
-                          <span className={styles.badgePill}>
-                            {edition.licenseLabel} · Comparative Mode
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                    {filteredSecondaryEditions.length === 0 && (
+                      <p className={styles.searchEmptyNote}>
+                        No comparison editions matched &ldquo;
+                        {comparisonEditionQuery}&rdquo;.
+                      </p>
+                    )}
+                  </>
                 )}
               </section>
             )}
@@ -710,15 +925,8 @@ export default function OnboardingPage() {
                       <div className={styles.summaryItemLabel}>
                         Bible Tradition
                       </div>
-                      <div
-                        className={styles.summaryItemValue}
-                        style={{ textTransform: 'capitalize' }}
-                      >
-                        {selectedTradition} (
-                        {selectedTradition === 'catholic'
-                          ? '73 Books'
-                          : '66 Books'}
-                        )
+                      <div className={styles.summaryItemValue}>
+                        {formatTraditionLabel(selectedTradition)}
                       </div>
                     </div>
 

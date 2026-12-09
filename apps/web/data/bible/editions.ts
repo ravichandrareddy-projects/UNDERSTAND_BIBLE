@@ -156,3 +156,12 @@ export function getEdition(id: string): BibleEdition {
   );
   return found ?? BIBLE_EDITIONS[0]!;
 }
+
+/**
+ * Formats denomination / canon tradition for clean display across onboarding and edition pickers.
+ */
+export function formatTraditionLabel(tradition: BibleTradition): string {
+  if (tradition === 'catholic') return 'Catholic';
+  if (tradition === 'orthodox') return 'Eastern Orthodox';
+  return 'Protestant';
+}
