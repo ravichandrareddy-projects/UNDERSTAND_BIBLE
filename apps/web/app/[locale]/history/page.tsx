@@ -13,7 +13,6 @@ import {
   loadReadingHistory,
   computeBibleProgress,
   getPreferredTradition,
-  toggleChapterCompleted,
   removeReadingHistoryEntry,
   clearReadingHistory,
   exportLocalStudyBackup,
@@ -190,16 +189,6 @@ export default function HistoryPage() {
       next[g.dateKey] = nextState;
     }
     setExpandedDates(next);
-  };
-
-  const handleToggleComplete = (entry: ReadingHistoryEntry) => {
-    const res = toggleChapterCompleted(
-      entry.bookId,
-      entry.chapterNumber,
-      entry.editionId,
-    );
-    setCompletedMap(res.map);
-    setHistory(loadReadingHistory());
   };
 
   const handleRemoveEntry = (id: string) => {
@@ -612,16 +601,13 @@ export default function HistoryPage() {
                                 </span>
 
                                 <span className={histStyles.cellStatus}>
-                                  <button
-                                    type="button"
+                                  <span
                                     className={`${histStyles.statusBtn} ${completed ? histStyles.statusBtnDone : ''}`}
-                                    onClick={() => handleToggleComplete(entry)}
-                                    aria-pressed={completed}
                                   >
                                     {completed
                                       ? tHistory('statusCompleted')
-                                      : tHistory('markCompleteBtn')}
-                                  </button>
+                                      : 'In Progress'}
+                                  </span>
                                 </span>
 
                                 <span className={histStyles.cellAction}>

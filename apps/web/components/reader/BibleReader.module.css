@@ -493,6 +493,79 @@
   transform: translateY(-1px);
 }
 
+.strictVerifyStatus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(24, 61, 50, 0.08);
+  border: 1px solid rgba(197, 161, 90, 0.4);
+  font-size: 12px;
+  font-weight: 700;
+  color: #183d32;
+}
+
+.strictCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.strictNextBtnLocked {
+  background-color: rgba(120, 120, 114, 0.28);
+  color: #5a5d58;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.strictNextBtnLocked:hover {
+  background-color: rgba(120, 120, 114, 0.28);
+  transform: none;
+}
+
+.skipChapterBtn {
+  appearance: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #d5cbb6;
+  background-color: transparent;
+  color: #5a5d58;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.skipChapterBtn:hover {
+  border-color: #c5a15a;
+  color: #183d32;
+}
+
+:global([data-theme='dark']) .strictVerifyStatus,
+:global([data-theme='glass']) .strictVerifyStatus {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(244, 212, 140, 0.45);
+  color: #f4d898;
+}
+
+:global([data-theme='dark']) .strictNextBtnLocked,
+:global([data-theme='glass']) .strictNextBtnLocked {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+:global([data-theme='dark']) .skipChapterBtn,
+:global([data-theme='glass']) .skipChapterBtn {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: rgba(247, 244, 234, 0.85);
+}
+
 /* ============================================================
    PARALLEL TRANSLATION VIEW
    ============================================================ */

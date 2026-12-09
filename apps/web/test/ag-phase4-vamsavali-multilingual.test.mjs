@@ -452,4 +452,26 @@ test('Phase 4 Onboarding Search, Denomination Labels, No License Clutter & Paral
   assert.match(readerSrc, /compare-primary-/);
   assert.match(readerSrc, /compare-parallel-/);
   assert.match(readerSrc, /parallel-compare-banner/);
+  assert.match(readerSrc, /reader-strict-done-btn/);
+  assert.match(readerSrc, /reader-strict-done-locked/);
+  assert.match(readerSrc, /hasScrolledThroughChapter/);
+  assert.match(readerSrc, /hasMetReadingDwell/);
+
+  const settingsModalSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/ReaderSettingsModal.tsx'),
+    'utf8',
+  );
+  assert.ok(
+    !settingsModalSrc.includes('onToggleCompleted'),
+    'ReaderSettingsModal must not allow bypassing strict completion checks',
+  );
+
+  const historyPageSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/history/page.tsx'),
+    'utf8',
+  );
+  assert.ok(
+    !historyPageSrc.includes('toggleChapterCompleted'),
+    'History page must not allow bluffing chapter completion manually',
+  );
 });

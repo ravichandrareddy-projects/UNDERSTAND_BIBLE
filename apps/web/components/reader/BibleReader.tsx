@@ -65,7 +65,6 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     setSelectedVerseNumber,
     readingProgress,
     isCurrentChapterCompleted,
-    toggleCurrentChapterCompleted,
     completeCurrentChapterAndAdvance,
     navigateTo,
     nextChapter,
@@ -99,6 +98,28 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   const [selectedCompareWord, setSelectedCompareWord] = useState<string | null>(
     null,
   );
+  const seenVersesRef = useRef<Set<number>>(new Set());
+  const [seenVersesCount, setSeenVersesCount] = useState(0);
+  const [seenFinalVerse, setSeenFinalVerse] = useState(false);
+  const [readingDwellSeconds, setReadingDwellSeconds] = useState(0);
+
+  // Reset strict reading verification whenever passage changes
+  useEffect(() => {
+    seenVersesRef.current = new Set();
+    setSeenVersesCount(0);
+    setSeenFinalVerse(false);
+    setReadingDwellSeconds(0);
+  }, [bookId, chapterNumber]);
+
+  // Active reading dwell timer (ticks only while tab is visible)
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        setReadingDwellSeconds((prev) => prev + 1);
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [bookId, chapterNumber]);
   const [pendingScrollVerse, setPendingScrollVerse] = useState<number | null>(
     null,
   );
@@ -398,6 +419,64 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   const visibleParallelVerses = useMemo(() => {
     return parallelChapterContent.verses.slice(0, effectiveLoadedCount);
   }, [parallelChapterContent.verses, effectiveLoadedCount]);
+
+  // Strict scroll monitoring: track every verse entering viewport before allowing "Done"
+  useEffect(() => {
+    const total = primaryChapterContent.totalVerses;
+    if (total <= 0) return;
+
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-strict-verse]'),
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let updated = false;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const vNum = Number(entry.target.getAttribute('data-strict-verse'));
+          if (Number.isFinite(vNum) && !seenVersesRef.current.has(vNum)) {
+            seenVersesRef.current.add(vNum);
+            updated = true;
+          }
+        }
+        if (updated) {
+          setSeenVersesCount(seenVersesRef.current.size);
+          if (seenVersesRef.current.has(total)) {
+            setSeenFinalVerse(true);
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [
+    bookId,
+    chapterNumber,
+    visiblePrimaryVerses.length,
+    isParallel,
+    primaryChapterContent.totalVerses,
+  ]);
+
+  const totalChapterVerses = primaryChapterContent.totalVerses;
+  const allBatchesLoaded =
+    !hasMoreVerses ||
+    Boolean(preferences.showWholeChapter) ||
+    preferences.batchSize === 999;
+  const minRequiredDwellSeconds = Math.min(
+    45,
+    Math.max(6, Math.round(totalChapterVerses * 0.85)),
+  );
+  const requiredSeenVerses = Math.max(1, Math.ceil(totalChapterVerses * 0.85));
+  const hasScrolledThroughChapter =
+    allBatchesLoaded && seenVersesCount >= requiredSeenVerses && seenFinalVerse;
+  const hasMetReadingDwell = readingDwellSeconds >= minRequiredDwellSeconds;
+  const canMarkChapterDone = hasScrolledThroughChapter && hasMetReadingDwell;
 
   useEffect(() => {
     if (pendingScrollVerse === null) return;
@@ -719,6 +798,7 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
                   )}
                   <div
                     id={`verse-${verse.verseNumber}`}
+                    data-strict-verse={verse.verseNumber}
                     className={`${styles.verseBlock} ${isSelected ? styles.verseBlockSelected : ''} ${isAdaptiveFocused ? styles.verseFocusActive : ''}`}
                     data-focus={isAdaptiveFocused ? 'active' : undefined}
                     onClick={() => {
@@ -887,6 +967,7 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
                     <div
                       key={`p1_${v.verseNumber}`}
                       id={`compare-primary-${v.verseNumber}`}
+                      data-strict-verse={v.verseNumber}
                       data-compare-side="primary"
                       data-verse-number={v.verseNumber}
                       data-linked={isLinkedCompanion ? 'true' : undefined}
@@ -1077,36 +1158,88 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
             </div>
           )}
 
-        {/* End of Chapter Continuation Card */}
-        {(!hasMoreVerses ||
-          preferences.showWholeChapter ||
-          preferences.batchSize === 999) &&
-          primaryChapterContent.verses.length > 0 && (
-            <div className={styles.nextChapterCard}>
-              <div
-                style={{ fontSize: '13px', color: '#8B7038', fontWeight: 600 }}
-              >
-                End of Chapter {chapterNumber}
-              </div>
-              <div className={styles.nextChapterTitle}>
-                Continue reading{' '}
-                {currentBook.names[locale] || currentBook.names.en}{' '}
-                {chapterNumber + 1}?
-              </div>
-              <button
-                type="button"
-                className={styles.nextChapterBtn}
-                onClick={completeCurrentChapterAndAdvance}
-                aria-label="Mark completed and advance to next chapter"
-              >
-                <span>
-                  {isCurrentChapterCompleted
-                    ? 'Next Chapter →'
-                    : 'Complete & Next Chapter →'}
-                </span>
-              </button>
+        {/* Strict End-of-Chapter Reading Verification & Continuation Card */}
+        {allBatchesLoaded && primaryChapterContent.verses.length > 0 && (
+          <div
+            className={styles.nextChapterCard}
+            data-testid="chapter-done-card"
+          >
+            <div
+              style={{ fontSize: '13px', color: '#8B7038', fontWeight: 700 }}
+            >
+              {isCurrentChapterCompleted
+                ? `✓ Chapter ${chapterNumber} Verified Completed`
+                : `End of Chapter ${chapterNumber}`}
             </div>
-          )}
+            <div className={styles.nextChapterTitle}>
+              {isCurrentChapterCompleted
+                ? `Continue to ${currentBook.names[locale] || currentBook.names.en} ${chapterNumber + 1}?`
+                : canMarkChapterDone
+                  ? `Finished reading ${currentBook.names[locale] || currentBook.names.en} ${chapterNumber}?`
+                  : `Read through ${currentBook.names[locale] || currentBook.names.en} ${chapterNumber} to mark Done`}
+            </div>
+
+            {!isCurrentChapterCompleted && (
+              <div className={styles.strictVerifyStatus}>
+                <span>
+                  Verses viewed: {Math.min(seenVersesCount, totalChapterVerses)}
+                  /{totalChapterVerses}
+                </span>
+                <span>·</span>
+                <span>
+                  Reading pace:{' '}
+                  {Math.min(readingDwellSeconds, minRequiredDwellSeconds)}s /{' '}
+                  {minRequiredDwellSeconds}s
+                </span>
+              </div>
+            )}
+
+            <div className={styles.strictCardActions}>
+              {isCurrentChapterCompleted ? (
+                <button
+                  type="button"
+                  className={styles.nextChapterBtn}
+                  onClick={nextChapter}
+                  aria-label="Advance to next chapter"
+                >
+                  <span>Next Chapter →</span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    data-testid={
+                      canMarkChapterDone
+                        ? 'reader-strict-done-btn'
+                        : 'reader-strict-done-locked'
+                    }
+                    className={`${styles.nextChapterBtn} ${!canMarkChapterDone ? styles.strictNextBtnLocked : ''}`}
+                    disabled={!canMarkChapterDone}
+                    onClick={() => {
+                      if (!canMarkChapterDone) return;
+                      completeCurrentChapterAndAdvance();
+                    }}
+                    aria-label="Mark chapter read and advance to next chapter"
+                  >
+                    <span>
+                      {canMarkChapterDone
+                        ? '✓ Done · Complete & Next Chapter →'
+                        : '🔒 Done (Scroll All Verses & Read Steadily)'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.skipChapterBtn}
+                    onClick={nextChapter}
+                    aria-label="Go to next chapter without marking complete"
+                  >
+                    <span>Next Chapter (Skip Done) →</span>
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Edition Attribution & Licensing Credit */}
         <footer className={styles.creditLine}>
@@ -1260,16 +1393,6 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         tools={{
           isFullscreen: isReaderFullscreen,
           onToggleFullscreen: () => setIsReaderFullscreen((v) => !v),
-          isCurrentChapterCompleted,
-          onToggleCompleted: () => {
-            const nowDone = toggleCurrentChapterCompleted();
-            const label = `${currentBook.names[locale] || currentBook.names.en} ${chapterNumber}`;
-            setToastMessage(
-              nowDone
-                ? `Marked ${label} completed`
-                : `Removed ${label} completion`,
-            );
-          },
           isParallel,
           onToggleParallel: toggleParallel,
           isAudioOpen,

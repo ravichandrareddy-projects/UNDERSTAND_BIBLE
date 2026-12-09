@@ -9,8 +9,6 @@ import styles from './ReaderSettingsModal.module.css';
 export interface ReaderSettingsToolActions {
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
-  isCurrentChapterCompleted: boolean;
-  onToggleCompleted: () => void;
   isParallel: boolean;
   onToggleParallel: () => void;
   isAudioOpen: boolean;
@@ -146,20 +144,6 @@ export function ReaderSettingsModal({
                 </button>
               </div>
               <div className={styles.toolsGrid}>
-                <button
-                  type="button"
-                  className={`${styles.toolGridBtn} ${tools.isCurrentChapterCompleted ? styles.toolGridBtnActive : ''}`}
-                  onClick={() => {
-                    tools.onToggleCompleted();
-                    onClose();
-                  }}
-                >
-                  <span>
-                    {tools.isCurrentChapterCompleted
-                      ? '✓ Completed'
-                      : '○ Complete'}
-                  </span>
-                </button>
                 <button
                   type="button"
                   className={`${styles.toolGridBtn} ${tools.isParallel ? styles.toolGridBtnActive : ''}`}
