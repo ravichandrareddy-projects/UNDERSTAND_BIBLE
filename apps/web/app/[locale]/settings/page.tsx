@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
 import { Link } from '../../../i18n/navigation';
 import { locales, localeNames } from '../../../i18n/config';
@@ -13,15 +12,12 @@ import { PageContent } from '../../../components/layout/PageContent';
 import {
   applyPaletteWithTransition,
   applyThemeWithTransition,
+  UI_THEME_CATALOG,
   type AppThemeMode,
 } from '../../../lib/theme/themeTransition';
 import styles from '../../../components/pages/pages.module.css';
 
 export default function SettingsPage() {
-  const t = useTranslations('settings');
-  const tStudyUi = useTranslations('studyUi');
-  const tNav = useTranslations('nav');
-  const tStudyPages = useTranslations('studyPages');
   const params = useParams();
   const router = useRouter();
   const currentLocale = (params?.locale as Locale) ?? 'en';
@@ -46,14 +42,12 @@ export default function SettingsPage() {
         const savedTheme =
           localStorage.getItem('understand_bible_ui_theme') ||
           document.documentElement.getAttribute('data-theme');
-        if (
-          savedTheme === 'light' ||
-          savedTheme === 'glass' ||
-          savedTheme === 'dark' ||
-          savedTheme === 'sepia'
-        ) {
-          setActiveTheme(savedTheme);
-          document.documentElement.setAttribute('data-theme', savedTheme);
+        if (UI_THEME_CATALOG.some((item) => item.id === savedTheme)) {
+          setActiveTheme(savedTheme as AppThemeMode);
+          document.documentElement.setAttribute(
+            'data-theme',
+            savedTheme as AppThemeMode,
+          );
         }
 
         const savedPalette = localStorage.getItem(
@@ -155,12 +149,12 @@ export default function SettingsPage() {
 
   return (
     <>
-      <PageHeader title={t('title')} />
+      <PageHeader title="Settings" />
       <PageContent>
         <div style={{ maxWidth: '34rem' }}>
           {/* Language Selection */}
           <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>{t('language')}</div>
+            <div className={styles.settingLabel}>Language</div>
             <div
               style={{
                 display: 'flex',
@@ -188,9 +182,7 @@ export default function SettingsPage() {
 
           {/* Color Palette Switcher */}
           <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>
-              {tStudyUi('colorPaletteLabel')}
-            </div>
+            <div className={styles.settingLabel}>Color Palette</div>
             <p
               style={{
                 fontSize: 'var(--text-xs)',
@@ -198,7 +190,7 @@ export default function SettingsPage() {
                 marginBlockEnd: 'var(--space-2)',
               }}
             >
-              {tStudyUi('colorPaletteDesc')}
+              Choose your overall interface warmth &amp; typographic heritage.
             </p>
             <div className={styles.themeButtons}>
               <button
@@ -206,30 +198,32 @@ export default function SettingsPage() {
                 className={`${styles.themeBtn} ${activePalette === 'sacred' ? styles.themeBtnActive : ''}`}
                 onClick={() => handlePaletteChange('sacred')}
               >
-                {tStudyUi('sacredLabel')}
+                Sacred &amp; Elegant
               </button>
               <button
                 type="button"
                 className={`${styles.themeBtn} ${activePalette === 'heritage' ? styles.themeBtnActive : ''}`}
                 onClick={() => handlePaletteChange('heritage')}
               >
-                {tStudyUi('heritageLabel')}
+                Heritage
               </button>
             </div>
           </div>
 
-          {/* Theme Mode (Default Light / 2nd Signature Liquid Glass / Dark / Sepia) */}
+          {/* Theme Modes (Curated Flagship Themes + Liquid Glass) */}
           <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>{t('theme')}</div>
+            <div className={styles.settingLabel}>Theme</div>
             <div className={styles.themeButtons} style={{ flexWrap: 'wrap' }}>
-              {(['light', 'glass', 'dark', 'sepia'] as const).map((theme) => (
+              {UI_THEME_CATALOG.map((themeDef) => (
                 <button
                   type="button"
-                  key={theme}
-                  className={`${styles.themeBtn} ${activeTheme === theme ? styles.themeBtnActive : ''}`}
-                  onClick={() => handleThemeChange(theme)}
+                  key={themeDef.id}
+                  className={`${styles.themeBtn} ${activeTheme === themeDef.id ? styles.themeBtnActive : ''}`}
+                  onClick={() => handleThemeChange(themeDef.id)}
                 >
-                  {theme === 'glass' ? `✦ ${t(theme)}` : t(theme)}
+                  {themeDef.isGlassSurface
+                    ? `✦ ${themeDef.label}`
+                    : themeDef.label}
                 </button>
               ))}
             </div>
@@ -237,21 +231,21 @@ export default function SettingsPage() {
 
           {/* Font Selection */}
           <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>{t('font')}</div>
+            <div className={styles.settingLabel}>Font</div>
             <div className={styles.themeButtons}>
               <button
                 type="button"
                 className={`${styles.themeBtn} ${fontFamily === 'serif' ? styles.themeBtnActive : ''}`}
                 onClick={() => handleFontChange('serif')}
               >
-                {t('serif')}
+                Serif
               </button>
               <button
                 type="button"
                 className={`${styles.themeBtn} ${fontFamily === 'sans' ? styles.themeBtnActive : ''}`}
                 onClick={() => handleFontChange('sans')}
               >
-                {t('sansSerif')}
+                Sans Serif
               </button>
             </div>
           </div>
@@ -300,30 +294,28 @@ export default function SettingsPage() {
                 locale={currentLocale}
                 style={{ textDecoration: 'none' }}
               >
-                <div className={styles.themeBtn}>🖼 {tNav('wallpapers')}</div>
+                <div className={styles.themeBtn}>🖼 Wallpapers</div>
               </Link>
               <Link
                 href="/widget"
                 locale={currentLocale}
                 style={{ textDecoration: 'none' }}
               >
-                <div className={styles.themeBtn}>
-                  🧩 {tStudyPages('widgetTitle')}
-                </div>
+                <div className={styles.themeBtn}>🧩 Daily Verse Widget</div>
               </Link>
               <Link
                 href="/library"
                 locale={currentLocale}
                 style={{ textDecoration: 'none' }}
               >
-                <div className={styles.themeBtn}>🏛 {tNav('library')}</div>
+                <div className={styles.themeBtn}>🏛 Licensed Library</div>
               </Link>
             </div>
           </div>
 
           {/* Tradition & Primary Edition from Onboarding */}
           <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>{t('tradition')}</div>
+            <div className={styles.settingLabel}>Tradition</div>
             <div className={styles.settingValue}>{traditionLabel}</div>
           </div>
 
@@ -353,7 +345,7 @@ export default function SettingsPage() {
               }}
             >
               <Link
-                href="/onboarding"
+                href="/onboarding?rerun=1"
                 locale={currentLocale}
                 style={{ textDecoration: 'none' }}
               >

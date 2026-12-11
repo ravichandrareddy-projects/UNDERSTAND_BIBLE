@@ -1,3 +1,13 @@
+export interface FlowchartElement {
+  id: string;
+  label: string;
+  referenceLabel: string;
+  bookId: string;
+  chapter: number;
+  verse: number;
+  detail: string;
+}
+
 export interface TimelineEra {
   id: string;
   order: number;
@@ -229,6 +239,336 @@ export const TIMELINE_CLARITY_ERAS: TimelineEra[] = [
     dominantEmpire: 'Roman Empire (Claudius to Domitian)',
   },
 ];
+
+export const TIMELINE_FLOWCHART_ELEMENTS: Record<string, FlowchartElement[]> = {
+  primeval: [
+    {
+      id: 'el-creation',
+      label: 'Creation & Humanity in God’s Image',
+      referenceLabel: 'Genesis 1:1–27',
+      bookId: 'GEN',
+      chapter: 1,
+      verse: 27,
+      detail: 'God speaks cosmos into order and appoints humanity as stewards.',
+    },
+    {
+      id: 'el-flood',
+      label: 'Noah’s Ark & Covenant Rainbow',
+      referenceLabel: 'Genesis 8:1–9:17',
+      bookId: 'GEN',
+      chapter: 8,
+      verse: 1,
+      detail:
+        'Waters subside across creation and God establishes a covenant with every creature.',
+    },
+    {
+      id: 'el-babel',
+      label: 'Tower of Babel & Table of Nations',
+      referenceLabel: 'Genesis 11:1–9',
+      bookId: 'GEN',
+      chapter: 11,
+      verse: 9,
+      detail: 'Languages scattered across the earth ahead of Abraham’s call.',
+    },
+  ],
+  patriarchs: [
+    {
+      id: 'el-abraham-call',
+      label: 'Abram Called from Ur & Haran',
+      referenceLabel: 'Genesis 12:1–3',
+      bookId: 'GEN',
+      chapter: 12,
+      verse: 1,
+      detail:
+        'Promise of land, descendants, and blessing to all families of earth.',
+    },
+    {
+      id: 'el-moriah',
+      label: 'Binding & Provision on Mount Moriah',
+      referenceLabel: 'Genesis 22:8–14',
+      bookId: 'GEN',
+      chapter: 22,
+      verse: 8,
+      detail: 'God provides the ram; covenant oath confirmed to Abraham.',
+    },
+    {
+      id: 'el-judah-blessing',
+      label: 'Jacob’s Scepter Prophecy to Judah',
+      referenceLabel: 'Genesis 49:10',
+      bookId: 'GEN',
+      chapter: 49,
+      verse: 10,
+      detail: 'Twelve tribes in Egypt under Joseph’s preservation.',
+    },
+  ],
+  exodus: [
+    {
+      id: 'el-burning-bush',
+      label: 'Call of Moses at Sinai / Horeb',
+      referenceLabel: 'Exodus 3:10–14',
+      bookId: 'EXO',
+      chapter: 3,
+      verse: 14,
+      detail: 'God reveals His covenant name “I AM” to deliver Israel.',
+    },
+    {
+      id: 'el-red-sea',
+      label: 'Red Sea Deliverance & Song',
+      referenceLabel: 'Exodus 14:21–31',
+      bookId: 'EXO',
+      chapter: 14,
+      verse: 21,
+      detail: 'Israel crosses safely through the parted waters out of Egypt.',
+    },
+    {
+      id: 'el-1kgs-anchor',
+      label: 'Chronological Anchor (480 Years)',
+      referenceLabel: '1 Kings 6:1',
+      bookId: '1KI',
+      chapter: 6,
+      verse: 1,
+      detail:
+        'Anchor text used in Early Exodus (c. 1446 BC) vs Late Ramesses calculation.',
+    },
+  ],
+  'wilderness-conquest': [
+    {
+      id: 'el-sinai-covenant',
+      label: 'Ten Commandments at Mount Sinai',
+      referenceLabel: 'Exodus 20:1–17',
+      bookId: 'EXO',
+      chapter: 20,
+      verse: 1,
+      detail: 'Torah law given to shape Israel as a kingdom of priests.',
+    },
+    {
+      id: 'el-jordan-entry',
+      label: 'Crossing the Jordan into Canaan',
+      referenceLabel: 'Joshua 3:14–17',
+      bookId: 'JOS',
+      chapter: 3,
+      verse: 14,
+      detail:
+        'Priests carry the Ark across on dry ground into the promised land.',
+    },
+  ],
+  judges: [
+    {
+      id: 'el-deborah-song',
+      label: 'Deborah & Barak Deliverance',
+      referenceLabel: 'Judges 4:4–16',
+      bookId: 'JDG',
+      chapter: 4,
+      verse: 4,
+      detail:
+        'Overlapping tribal judgeships guide Israel through cycles of repentance.',
+    },
+    {
+      id: 'el-ruth-boaz',
+      label: 'Ruth & Boaz at Bethlehem Gate',
+      referenceLabel: 'Ruth 4:9–17',
+      bookId: 'RUT',
+      chapter: 4,
+      verse: 13,
+      detail: 'Kinsman-redeemer marriage becomes David’s ancestral root.',
+    },
+  ],
+  'united-monarchy': [
+    {
+      id: 'el-david-covenant',
+      label: 'Eternal Throne Covenant to David',
+      referenceLabel: '2 Samuel 7:12–16',
+      bookId: '2SA',
+      chapter: 7,
+      verse: 16,
+      detail:
+        'God promises David an enduring house, kingdom, and Messiah heir.',
+    },
+    {
+      id: 'el-shepherd-psalm',
+      label: 'Shepherd & Zion Psalms',
+      referenceLabel: 'Psalm 23:1–6',
+      bookId: 'PSA',
+      chapter: 23,
+      verse: 1,
+      detail: 'Worship songs of Jerusalem under David & Solomon.',
+    },
+    {
+      id: 'el-solomon-temple',
+      label: 'Temple Dedicated in Jerusalem',
+      referenceLabel: '1 Kings 8:22–30',
+      bookId: '1KI',
+      chapter: 8,
+      verse: 27,
+      detail: 'Solomon consecrates the first stone Temple on Mount Moriah.',
+    },
+  ],
+  'divided-kingdom': [
+    {
+      id: 'el-kingdom-split',
+      label: 'Israel & Judah Split Under Rehoboam',
+      referenceLabel: '1 Kings 12:16–20',
+      bookId: '1KI',
+      chapter: 12,
+      verse: 16,
+      detail:
+        'Northern ten tribes follow Jeroboam; Davidic dynasty continues in Judah.',
+    },
+    {
+      id: 'el-jehu-purge',
+      label: 'Jehu Purges Omride Baalism',
+      referenceLabel: '2 Kings 10:15–30',
+      bookId: '2KI',
+      chapter: 10,
+      verse: 15,
+      detail:
+        'Synchronized externally with Shalmaneser III’s Black Obelisk tribute.',
+    },
+  ],
+  'fall-of-samaria': [
+    {
+      id: 'el-samaria-siege',
+      label: 'Assyrian Siege of Samaria (722/721 BC)',
+      referenceLabel: '2 Kings 17:5–8',
+      bookId: '2KI',
+      chapter: 17,
+      verse: 6,
+      detail: 'Shalmaneser & Sargon conquer northern Israel.',
+    },
+    {
+      id: 'el-hezekiah-deliverance',
+      label: 'Hezekiah & Isaiah Seek the LORD',
+      referenceLabel: 'Isaiah 37:14–36',
+      bookId: 'ISA',
+      chapter: 37,
+      verse: 14,
+      detail: 'Jerusalem spared during Sennacherib’s Judean campaign.',
+    },
+  ],
+  'fall-of-jerusalem-exile': [
+    {
+      id: 'el-babylon-capture',
+      label: 'Nebuchadnezzar Destroys Temple (587/586 BC)',
+      referenceLabel: '2 Kings 25:8–12',
+      bookId: '2KI',
+      chapter: 25,
+      verse: 8,
+      detail: 'Exile to Babylon fulfilling Jeremiah’s warning and hope.',
+    },
+    {
+      id: 'el-suffering-servant',
+      label: 'Suffering Servant Comfort Prophecy',
+      referenceLabel: 'Isaiah 53:4–6',
+      bookId: 'ISA',
+      chapter: 53,
+      verse: 5,
+      detail: 'Exilic promise of vicarious atonement and restoration.',
+    },
+  ],
+  'return-second-temple': [
+    {
+      id: 'el-cyrus-edict',
+      label: 'Cyrus Decree of Return (538 BC)',
+      referenceLabel: 'Ezra 1:1–4',
+      bookId: 'EZR',
+      chapter: 1,
+      verse: 1,
+      detail: 'Persian emperor authorizes Jewish return to rebuild the Temple.',
+    },
+    {
+      id: 'el-nehemiah-wall',
+      label: 'Jerusalem Walls Rebuilt',
+      referenceLabel: 'Nehemiah 6:15–16',
+      bookId: 'NEH',
+      chapter: 6,
+      verse: 15,
+      detail:
+        'City restored in 52 days under Nehemiah and Ezra’s Torah renewal.',
+    },
+  ],
+  intertestamental: [
+    {
+      id: 'el-tobit-diaspora',
+      label: 'Diaspora Faithfulness (Catholic/Orthodox Canon)',
+      referenceLabel: 'Tobit 1:1–17',
+      bookId: 'TOB',
+      chapter: 1,
+      verse: 1,
+      detail: 'Preserves Jewish piety during Hellenistic & diaspora centuries.',
+    },
+    {
+      id: 'el-daniel-kingdoms',
+      label: 'Sequence of Four Empires Prophecy',
+      referenceLabel: 'Daniel 2:31–44',
+      bookId: 'DAN',
+      chapter: 2,
+      verse: 44,
+      detail:
+        'Points toward God’s unshakable kingdom arising in the Roman era.',
+    },
+  ],
+  'jesus-ministry': [
+    {
+      id: 'el-nativity',
+      label: 'Bethlehem Nativity & Royal Genealogies',
+      referenceLabel: 'Luke 2:4–14',
+      bookId: 'LUK',
+      chapter: 2,
+      verse: 11,
+      detail:
+        'Word becomes flesh during Caesar Augustus and Herod’s closing reign.',
+    },
+    {
+      id: 'el-nicodemus-john3',
+      label: 'Dialogue on New Birth & God’s Love',
+      referenceLabel: 'John 3:14–16',
+      bookId: 'JHN',
+      chapter: 3,
+      verse: 16,
+      detail: 'Core Gospel declaration in Jerusalem.',
+    },
+    {
+      id: 'el-great-commission',
+      label: 'Resurrection & Great Commission',
+      referenceLabel: 'Matthew 28:18–20',
+      bookId: 'MAT',
+      chapter: 28,
+      verse: 19,
+      detail: 'Risen Christ commissions disciples to all nations.',
+    },
+  ],
+  'early-church': [
+    {
+      id: 'el-pentecost',
+      label: 'Outpouring of the Holy Spirit at Pentecost',
+      referenceLabel: 'Acts 2:1–12',
+      bookId: 'ACT',
+      chapter: 2,
+      verse: 4,
+      detail: 'Gospel proclaimed in the languages of every gathered nation.',
+    },
+    {
+      id: 'el-areopagus',
+      label: 'Paul Addresses the Athenian Areopagus',
+      referenceLabel: 'Acts 17:22–31',
+      bookId: 'ACT',
+      chapter: 17,
+      verse: 24,
+      detail:
+        'Mediterranean expansion bridging Jewish scrolls and Greek philosophy.',
+    },
+    {
+      id: 'el-new-jerusalem',
+      label: 'New Heaven & New Earth Vision',
+      referenceLabel: 'Revelation 21:1–5',
+      bookId: 'REV',
+      chapter: 21,
+      verse: 1,
+      detail:
+        'Culmination of biblical history with God dwelling with humanity.',
+    },
+  ],
+};
 
 export const MATTHEW_1_ACCOUNT: GenealogicalAccountNode[] = [
   {

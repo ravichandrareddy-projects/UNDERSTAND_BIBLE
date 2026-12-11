@@ -90,12 +90,48 @@
   transition: opacity 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95);
 }
 
-:global([data-theme='glass']) .shell {
-  background-color: #020403;
+:global([data-theme='glass']) .shell,
+:global([data-theme='royal']) .shell,
+:global([data-theme='candlelight']) .shell,
+:global([data-theme='velvet']) .shell {
+  background-color: var(--color-bg);
 }
 
-:global([data-theme='glass']) .glassSmokeBackdrop {
+:global([data-theme='glass']) .glassSmokeBackdrop,
+:global([data-theme='royal']) .glassSmokeBackdrop,
+:global([data-theme='candlelight']) .glassSmokeBackdrop,
+:global([data-theme='velvet']) .glassSmokeBackdrop {
   opacity: 1;
+}
+
+:global([data-theme='royal']) .glassSmokeBackdrop {
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 15%,
+    #14244a 0%,
+    #091124 46%,
+    #040814 82%,
+    #02040a 100%
+  );
+}
+
+:global([data-theme='candlelight']) .glassSmokeBackdrop {
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 15%,
+    #2e1e0f 0%,
+    #160e07 48%,
+    #0a0704 84%,
+    #050302 100%
+  );
+}
+
+:global([data-theme='velvet']) .glassSmokeBackdrop {
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 15%,
+    #31162a 0%,
+    #1a0c16 48%,
+    #0d050b 84%,
+    #070206 100%
+  );
 }
 
 .smokePlumeWhite {

@@ -565,3 +565,80 @@ test('Phase 4 Curated Desktop Scenery Wallpapers & Right-Column Integration', ()
   assert.match(wallpaperPageSrc, /cleanQuoteText/);
   assert.match(wallpaperPageSrc, /setOsWallpaperViaTauri/);
 });
+
+test('Phase 4 Post-Testing UX: Compare Button, Startup Splash, 8 Themes, Bookmarks, Flowchart, Expanded Plans, Multi-Channel Videos & Profile', () => {
+  const readerSrc = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleReader.tsx'),
+    'utf8',
+  );
+  assert.match(readerSrc, /data-testid="reader-compare-btn"/);
+
+  const splashPath = path.join(webRoot, 'components/layout/StartupSplash.tsx');
+  assert.ok(fs.existsSync(splashPath), 'StartupSplash.tsx must exist');
+  const shellSrc = fs.readFileSync(
+    path.join(webRoot, 'components/layout/AppShell.tsx'),
+    'utf8',
+  );
+  assert.match(shellSrc, /<StartupSplash \/>/);
+
+  const themeTransitionSrc = fs.readFileSync(
+    path.join(webRoot, 'lib/theme/themeTransition.ts'),
+    'utf8',
+  );
+  for (const mode of ['royal', 'dawn', 'candlelight', 'velvet', 'glass']) {
+    assert.ok(
+      themeTransitionSrc.includes(`'${mode}'`),
+      `Theme catalog must define ${mode}`,
+    );
+  }
+
+  const desktopNav = fs.readFileSync(
+    path.join(webRoot, 'components/layout/DesktopNav.tsx'),
+    'utf8',
+  );
+  assert.match(desktopNav, /href="\/bookmarks"/);
+
+  const enCatalog = JSON.parse(
+    fs.readFileSync(path.join(webRoot, 'messages/en.json'), 'utf8'),
+  );
+  assert.equal(enCatalog.nav.vamsavali, 'Genealogy');
+
+  const bookmarksPagePath = path.join(
+    webRoot,
+    'app/[locale]/bookmarks/page.tsx',
+  );
+  assert.ok(fs.existsSync(bookmarksPagePath), 'bookmarks/page.tsx must exist');
+
+  const timelineSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/timeline/page.tsx'),
+    'utf8',
+  );
+  assert.match(timelineSrc, /timeline-flowchart/);
+  assert.match(timelineSrc, /TIMELINE_FLOWCHART_ELEMENTS/);
+  assert.match(timelineSrc, /data-testid="timeline-reference-jump"/);
+
+  const plansSrc = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/plans/page.tsx'),
+    'utf8',
+  );
+  assert.match(plansSrc, /plans-select-all-visible/);
+  assert.match(plansSrc, /plans-category-filters/);
+  assert.match(plansSrc, /expandedBrowsePlanId/);
+
+  const videosDataSrc = fs.readFileSync(
+    path.join(webRoot, 'data/study/cultureHistoryQaVideos.ts'),
+    'utf8',
+  );
+  assert.match(videosDataSrc, /Dallas Theological Seminary/);
+
+  const topBarSrc = fs.readFileSync(
+    path.join(webRoot, 'components/layout/TopBar.tsx'),
+    'utf8',
+  );
+  assert.match(topBarSrc, /href="\/profile"/);
+  const profilePagePath = path.join(webRoot, 'app/[locale]/profile/page.tsx');
+  assert.ok(fs.existsSync(profilePagePath), 'profile/page.tsx must exist');
+  const profileSrc = fs.readFileSync(profilePagePath, 'utf8');
+  assert.match(profileSrc, /isSafeDesktopLoopbackUrl/);
+  assert.match(profileSrc, /startDesktopBrowserLoginViaTauri/);
+});

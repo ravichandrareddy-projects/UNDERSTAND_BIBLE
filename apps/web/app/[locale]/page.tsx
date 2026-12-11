@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import type { Locale } from '../../i18n/config';
 
 const STORAGE_KEY_ONBOARDING = 'understand_bible_user_onboarding';
+const STORAGE_KEY_PREFS = 'understand_bible_reader_prefs';
 
 export default function LocaleRoot() {
   const router = useRouter();
@@ -20,6 +21,18 @@ export default function LocaleRoot() {
         if (parsed && typeof parsed.primaryEditionId === 'string') {
           hasOnboarded = true;
         }
+      }
+      if (!hasOnboarded) {
+        const prefs = localStorage.getItem(STORAGE_KEY_PREFS);
+        if (prefs) {
+          const parsedPrefs = JSON.parse(prefs);
+          if (parsedPrefs && typeof parsedPrefs.primaryEditionId === 'string') {
+            hasOnboarded = true;
+          }
+        }
+      }
+      if (!hasOnboarded && document.cookie.includes('ub_onboarded=1')) {
+        hasOnboarded = true;
       }
     } catch {
       hasOnboarded = false;
@@ -40,17 +53,20 @@ export default function LocaleRoot() {
         minHeight: '100dvh',
         width: '100%',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
+        gap: '10px',
         background:
-          'radial-gradient(ellipse 80% 60% at 50% 40%, #0f2a20 0%, #070d0b 55%, #030504 100%)',
-        color: '#c5a15a',
+          'radial-gradient(ellipse 80% 60% at 50% 40%, #133429 0%, #070d0b 55%, #030504 100%)',
+        color: '#f4d898',
         fontFamily: 'var(--font-serif)',
-        fontSize: '1.15rem',
-        letterSpacing: '0.12em',
+        fontSize: '1.25rem',
+        fontWeight: 700,
+        letterSpacing: '0.16em',
       }}
     >
-      UNDERSTAND BIBLE
+      <div>UNDERSTAND BIBLE</div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { ONBOARDING_LANGUAGES } from '../../../i18n/config';
+import { ONBOARDING_LANGUAGES, locales } from '../../../i18n/config';
 import type { Locale } from '../../../i18n/config';
 import {
   BIBLE_EDITIONS,
@@ -63,17 +63,22 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     try {
+      const isRerun =
+        new URLSearchParams(window.location.search).get('rerun') === '1';
       const existing = localStorage.getItem(STORAGE_KEY_ONBOARDING);
       if (existing) {
         const parsed = JSON.parse(existing) as Partial<OnboardingState>;
         if (parsed.primaryEditionId) {
           setHasExistingProfile(true);
+          if (!isRerun) {
+            router.replace(`/${currentLocale}/today`);
+          }
         }
       }
     } catch {
       // Ignore storage errors
     }
-  }, []);
+  }, [currentLocale, router]);
 
   const approvedPrimaryEditions = useMemo(() => {
     const list = getApprovedEditions(selectedTradition);
@@ -217,6 +222,8 @@ export default function OnboardingPage() {
         STORAGE_KEY_ONBOARDING,
         JSON.stringify(finalPreferences),
       );
+      document.cookie =
+        'ub_onboarded=1; path=/; max-age=31536000; SameSite=Lax';
 
       const existingPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
       const parsed = existingPrefs ? JSON.parse(existingPrefs) : {};
@@ -234,12 +241,13 @@ export default function OnboardingPage() {
       // Ignore localStorage errors
     }
 
-    const targetLocale =
-      selectedLanguage === 'te' || selectedLanguage === 'ar'
-        ? selectedLanguage
-        : 'en';
+    const supportedTarget = (locales as readonly string[]).includes(
+      selectedLanguage,
+    )
+      ? selectedLanguage
+      : 'en';
     router.push(
-      `/${targetLocale}/read?openWithAnimation=true&book=GEN&chapter=1&verse=1`,
+      `/${supportedTarget}/read?openWithAnimation=true&book=GEN&chapter=1&verse=1`,
     );
   }, [
     selectedLanguage,
@@ -249,6 +257,10 @@ export default function OnboardingPage() {
     comparisonEnabled,
     router,
   ]);
+
+  const handleSkipQuickStart = useCallback(() => {
+    handleFinish();
+  }, [handleFinish]);
 
   return (
     <div className={styles.pageShell}>
@@ -334,14 +346,30 @@ export default function OnboardingPage() {
               </div>
             </div>
 
-            <button
-              type="button"
-              className={styles.introBeginBtn}
-              onClick={handleBeginSetup}
+            <div
+              style={{
+                display: 'flex',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+              }}
             >
-              <span>Begin Setup</span>
-              <span aria-hidden="true">→</span>
-            </button>
+              <button
+                type="button"
+                className={styles.introBeginBtn}
+                onClick={handleSkipQuickStart}
+              >
+                <span>Open Bible Immediately</span>
+                <span aria-hidden="true">📖</span>
+              </button>
+              <button
+                type="button"
+                className={styles.glassBtnGhost}
+                onClick={handleBeginSetup}
+              >
+                <span>Customize Setup (5 Steps) →</span>
+              </button>
+            </div>
           </div>
         </div>
       ) : (
@@ -368,15 +396,26 @@ export default function OnboardingPage() {
               <span>UNDERSTAND BIBLE</span>
             </div>
 
-            {hasExistingProfile && (
+            <div
+              style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}
+            >
               <button
                 type="button"
                 className={styles.returnHomeBtn}
-                onClick={() => router.push(`/${currentLocale}/today`)}
+                onClick={handleSkipQuickStart}
               >
-                Back to Home →
+                Skip Setup · Open Bible →
               </button>
-            )}
+              {hasExistingProfile && (
+                <button
+                  type="button"
+                  className={styles.returnHomeBtn}
+                  onClick={() => router.push(`/${currentLocale}/today`)}
+                >
+                  Back to Home →
+                </button>
+              )}
+            </div>
           </div>
 
           {/* 5-Step Progress Bar */}

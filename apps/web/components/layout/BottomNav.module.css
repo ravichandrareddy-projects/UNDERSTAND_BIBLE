@@ -68,8 +68,11 @@
   }
 }
 
-:global([data-theme='glass']) .bottomNav {
-  background-color: rgba(8, 19, 14, 0.92);
+:global([data-theme='glass']) .bottomNav,
+:global([data-theme='royal']) .bottomNav,
+:global([data-theme='candlelight']) .bottomNav,
+:global([data-theme='velvet']) .bottomNav {
+  background-color: rgba(8, 12, 18, 0.92);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
   border-block-start: 1px solid rgba(255, 255, 255, 0.24);
@@ -78,10 +81,16 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-:global([data-theme='glass']) .navItem {
+:global([data-theme='glass']) .navItem,
+:global([data-theme='royal']) .navItem,
+:global([data-theme='candlelight']) .navItem,
+:global([data-theme='velvet']) .navItem {
   color: rgba(247, 244, 234, 0.68);
 }
 
-:global([data-theme='glass']) .active {
+:global([data-theme='glass']) .active,
+:global([data-theme='royal']) .active,
+:global([data-theme='candlelight']) .active,
+:global([data-theme='velvet']) .active {
   color: #f4d898;
 }

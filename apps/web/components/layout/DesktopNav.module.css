@@ -209,7 +209,10 @@
    LIQUID GLASS THEME SIDEBAR OVERRIDES
    ============================================================ */
 @media (min-width: 900px) {
-  :global([data-theme='glass']) .desktopNav {
+  :global([data-theme='glass']) .desktopNav,
+  :global([data-theme='royal']) .desktopNav,
+  :global([data-theme='candlelight']) .desktopNav,
+  :global([data-theme='velvet']) .desktopNav {
     background-color: rgba(255, 255, 255, 0.07);
     backdrop-filter: blur(22px) saturate(155%);
     -webkit-backdrop-filter: blur(22px) saturate(155%);
@@ -219,18 +222,27 @@
       inset -1px 0 1px rgba(255, 255, 255, 0.2);
   }
 
-  :global([data-theme='glass']) .navItem {
+  :global([data-theme='glass']) .navItem,
+  :global([data-theme='royal']) .navItem,
+  :global([data-theme='candlelight']) .navItem,
+  :global([data-theme='velvet']) .navItem {
     color: rgba(247, 244, 234, 0.78);
     border-color: transparent;
   }
 
-  :global([data-theme='glass']) .navItem:hover {
+  :global([data-theme='glass']) .navItem:hover,
+  :global([data-theme='royal']) .navItem:hover,
+  :global([data-theme='candlelight']) .navItem:hover,
+  :global([data-theme='velvet']) .navItem:hover {
     background-color: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.22);
     color: #ffffff;
   }
 
-  :global([data-theme='glass']) .navItemActive {
+  :global([data-theme='glass']) .navItemActive,
+  :global([data-theme='royal']) .navItemActive,
+  :global([data-theme='candlelight']) .navItemActive,
+  :global([data-theme='velvet']) .navItemActive {
     background-color: rgba(212, 175, 96, 0.22);
     border-color: rgba(244, 212, 140, 0.65);
     color: #ffffff;
@@ -239,22 +251,34 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.48);
   }
 
-  :global([data-theme='glass']) .navIcon {
+  :global([data-theme='glass']) .navIcon,
+  :global([data-theme='royal']) .navIcon,
+  :global([data-theme='candlelight']) .navIcon,
+  :global([data-theme='velvet']) .navIcon {
     color: #f4d898;
   }
 
-  :global([data-theme='glass']) .subItem {
+  :global([data-theme='glass']) .subItem,
+  :global([data-theme='royal']) .subItem,
+  :global([data-theme='candlelight']) .subItem,
+  :global([data-theme='velvet']) .subItem {
     color: rgba(255, 255, 255, 0.92);
     font-weight: 500;
     border: 1px solid transparent;
   }
 
-  :global([data-theme='glass']) .subItem:hover {
+  :global([data-theme='glass']) .subItem:hover,
+  :global([data-theme='royal']) .subItem:hover,
+  :global([data-theme='candlelight']) .subItem:hover,
+  :global([data-theme='velvet']) .subItem:hover {
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
   }
 
-  :global([data-theme='glass']) .subItemActive {
+  :global([data-theme='glass']) .subItemActive,
+  :global([data-theme='royal']) .subItemActive,
+  :global([data-theme='candlelight']) .subItemActive,
+  :global([data-theme='velvet']) .subItemActive {
     background: rgba(255, 255, 255, 0.14);
     border-color: rgba(244, 212, 140, 0.45);
     color: #f4d898;

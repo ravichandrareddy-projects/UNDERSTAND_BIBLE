@@ -32,6 +32,7 @@ interface PlanPassage {
 interface ReadingPlan {
   id: string;
   title: string;
+  category?: string;
   description: string;
   durationDays: number;
   selectedBookIds?: string[];
@@ -46,6 +47,7 @@ const CURATED_PLANS: ReadingPlan[] = [
   {
     id: 'creation-to-covenant',
     title: '7-Day Foundations: Creation, Shepherd & Messiah',
+    category: 'Foundations',
     description:
       'Walk gently through key Old and New Testament anchors at your own pace.',
     durationDays: 7,
@@ -77,6 +79,7 @@ const CURATED_PLANS: ReadingPlan[] = [
   {
     id: 'gospels-and-love',
     title: '5-Day Life of Jesus & Love Chapter',
+    category: 'Gospels',
     description:
       'Short daily portions centering on the Incarnation, Sermon on the Mount, and 1 Cor 13.',
     durationDays: 5,
@@ -103,7 +106,382 @@ const CURATED_PLANS: ReadingPlan[] = [
       },
     ],
   },
+  {
+    id: 'psalms-of-comfort',
+    title: '10-Day Psalms of Worship & Refuge',
+    category: 'Psalms & Proverbs',
+    description:
+      'Anchor each day in praise, honest lament, and quiet trust in the Shepherd King.',
+    durationDays: 10,
+    passages: [
+      { day: 1, label: 'Psalm 1 — Two Ways', bookId: 'PSA', chapter: 1 },
+      {
+        day: 2,
+        label: 'Psalm 8 — Majesty of Creation',
+        bookId: 'PSA',
+        chapter: 8,
+      },
+      {
+        day: 3,
+        label: 'Psalm 19 — Heavens Declare',
+        bookId: 'PSA',
+        chapter: 19,
+      },
+      { day: 4, label: 'Psalm 23 — Good Shepherd', bookId: 'PSA', chapter: 23 },
+      {
+        day: 5,
+        label: 'Psalm 27 — Light & Salvation',
+        bookId: 'PSA',
+        chapter: 27,
+      },
+      {
+        day: 6,
+        label: 'Psalm 46 — Mighty Fortress',
+        bookId: 'PSA',
+        chapter: 46,
+      },
+      { day: 7, label: 'Psalm 51 — Clean Heart', bookId: 'PSA', chapter: 51 },
+      {
+        day: 8,
+        label: 'Psalm 91 — Shelter Most High',
+        bookId: 'PSA',
+        chapter: 91,
+      },
+      {
+        day: 9,
+        label: 'Psalm 103 — Bless the LORD',
+        bookId: 'PSA',
+        chapter: 103,
+      },
+      {
+        day: 10,
+        label: 'Psalm 139 — Searched & Known',
+        bookId: 'PSA',
+        chapter: 139,
+      },
+    ],
+  },
+  {
+    id: 'proverbs-wisdom',
+    title: '8-Day Proverbs: Everyday Wisdom & Integrity',
+    category: 'Psalms & Proverbs',
+    description:
+      'Practical wisdom for speech, work, humility, friendship, and reverent discernment.',
+    durationDays: 8,
+    passages: [
+      {
+        day: 1,
+        label: 'Proverbs 1 — Beginning of Knowledge',
+        bookId: 'PRO',
+        chapter: 1,
+      },
+      {
+        day: 2,
+        label: 'Proverbs 3 — Trust With All Your Heart',
+        bookId: 'PRO',
+        chapter: 3,
+      },
+      {
+        day: 3,
+        label: 'Proverbs 4 — Guard Your Heart',
+        bookId: 'PRO',
+        chapter: 4,
+      },
+      {
+        day: 4,
+        label: 'Proverbs 8 — Wisdom’s Call',
+        bookId: 'PRO',
+        chapter: 8,
+      },
+      {
+        day: 5,
+        label: 'Proverbs 11 — Integrity & Generosity',
+        bookId: 'PRO',
+        chapter: 11,
+      },
+      {
+        day: 6,
+        label: 'Proverbs 15 — Gentle Answer',
+        bookId: 'PRO',
+        chapter: 15,
+      },
+      {
+        day: 7,
+        label: 'Proverbs 22 — Good Name & Diligence',
+        bookId: 'PRO',
+        chapter: 22,
+      },
+      {
+        day: 8,
+        label: 'Proverbs 31 — Noble Character',
+        bookId: 'PRO',
+        chapter: 31,
+      },
+    ],
+  },
+  {
+    id: 'pentateuch-pillars',
+    title: '10-Day Pentateuch: Torah & Covenant Journey',
+    category: 'Pentateuch',
+    description:
+      'Trace the Five Books of Moses from Eden and Abraham through Sinai to the Jordan.',
+    durationDays: 10,
+    passages: [
+      { day: 1, label: 'Genesis 1 — Creation', bookId: 'GEN', chapter: 1 },
+      {
+        day: 2,
+        label: 'Genesis 15 — Covenant by Faith',
+        bookId: 'GEN',
+        chapter: 15,
+      },
+      { day: 3, label: 'Exodus 3 — Burning Bush', bookId: 'EXO', chapter: 3 },
+      {
+        day: 4,
+        label: 'Exodus 14 — Crossing the Sea',
+        bookId: 'EXO',
+        chapter: 14,
+      },
+      {
+        day: 5,
+        label: 'Exodus 20 — Ten Commandments',
+        bookId: 'EXO',
+        chapter: 20,
+      },
+      {
+        day: 6,
+        label: 'Leviticus 16 — Day of Atonement',
+        bookId: 'LEV',
+        chapter: 16,
+      },
+      {
+        day: 7,
+        label: 'Leviticus 19 — Love Your Neighbor',
+        bookId: 'LEV',
+        chapter: 19,
+      },
+      {
+        day: 8,
+        label: 'Numbers 6 — Aaronic Blessing',
+        bookId: 'NUM',
+        chapter: 6,
+      },
+      { day: 9, label: 'Deuteronomy 6 — The Shema', bookId: 'DEU', chapter: 6 },
+      {
+        day: 10,
+        label: 'Deuteronomy 30 — Choose Life',
+        bookId: 'DEU',
+        chapter: 30,
+      },
+    ],
+  },
+  {
+    id: 'four-gospels-parables',
+    title: '8-Day Signs, Parables & Cross in the Four Gospels',
+    category: 'Gospels',
+    description:
+      'Walk through signature teachings and miracles across Matthew, Mark, Luke, and John.',
+    durationDays: 8,
+    passages: [
+      {
+        day: 1,
+        label: 'Matthew 6 — Lord’s Prayer & Trust',
+        bookId: 'MAT',
+        chapter: 6,
+      },
+      {
+        day: 2,
+        label: 'Mark 4 — Parables & Stilled Storm',
+        bookId: 'MRK',
+        chapter: 4,
+      },
+      { day: 3, label: 'Luke 10 — Good Samaritan', bookId: 'LUK', chapter: 10 },
+      { day: 4, label: 'Luke 15 — Prodigal Son', bookId: 'LUK', chapter: 15 },
+      { day: 5, label: 'John 6 — Bread of Life', bookId: 'JHN', chapter: 6 },
+      { day: 6, label: 'John 15 — True Vine', bookId: 'JHN', chapter: 15 },
+      {
+        day: 7,
+        label: 'John 19 — The Crucifixion',
+        bookId: 'JHN',
+        chapter: 19,
+      },
+      { day: 8, label: 'John 20 — Empty Tomb', bookId: 'JHN', chapter: 20 },
+    ],
+  },
+  {
+    id: 'acts-early-church',
+    title: '7-Day Acts: Jerusalem to Rome',
+    category: 'Early Church',
+    description:
+      'Follow Pentecost, Stephen’s witness, Cornelius’ household, Athens, and Paul’s voyage.',
+    durationDays: 7,
+    passages: [
+      {
+        day: 1,
+        label: 'Acts 2 — Pentecost Outpouring',
+        bookId: 'ACT',
+        chapter: 2,
+      },
+      {
+        day: 2,
+        label: 'Acts 7 — Stephen’s Testimony',
+        bookId: 'ACT',
+        chapter: 7,
+      },
+      { day: 3, label: 'Acts 9 — Damascus Road', bookId: 'ACT', chapter: 9 },
+      {
+        day: 4,
+        label: 'Acts 10 — Door to the Nations',
+        bookId: 'ACT',
+        chapter: 10,
+      },
+      {
+        day: 5,
+        label: 'Acts 15 — Jerusalem Council',
+        bookId: 'ACT',
+        chapter: 15,
+      },
+      {
+        day: 6,
+        label: 'Acts 17 — Mars Hill in Athens',
+        bookId: 'ACT',
+        chapter: 17,
+      },
+      {
+        day: 7,
+        label: 'Acts 28 — Preaching in Rome',
+        bookId: 'ACT',
+        chapter: 28,
+      },
+    ],
+  },
+  {
+    id: 'epistles-grace-hope',
+    title: '7-Day Letters of Grace & Renewal',
+    category: 'Epistles',
+    description:
+      'Key chapters from Romans, Galatians, Ephesians, Philippians, Hebrews, and James.',
+    durationDays: 7,
+    passages: [
+      { day: 1, label: 'Romans 5 — Peace With God', bookId: 'ROM', chapter: 5 },
+      {
+        day: 2,
+        label: 'Romans 12 — Living Sacrifice',
+        bookId: 'ROM',
+        chapter: 12,
+      },
+      {
+        day: 3,
+        label: 'Galatians 5 — Fruit of the Spirit',
+        bookId: 'GAL',
+        chapter: 5,
+      },
+      {
+        day: 4,
+        label: 'Ephesians 2 — Grace Through Faith',
+        bookId: 'EPH',
+        chapter: 2,
+      },
+      {
+        day: 5,
+        label: 'Philippians 2 — Mind of Christ',
+        bookId: 'PHP',
+        chapter: 2,
+      },
+      {
+        day: 6,
+        label: 'Hebrews 11 — Hall of Faith',
+        bookId: 'HEB',
+        chapter: 11,
+      },
+      { day: 7, label: 'James 1 — Hearers & Doers', bookId: 'JAS', chapter: 1 },
+    ],
+  },
+  {
+    id: 'prophets-hope',
+    title: '6-Day Major & Minor Prophets: Justice & Restoration',
+    category: 'Prophets',
+    description:
+      'Hear Isaiah, Jeremiah, Ezekiel, Micah, and Habakkuk proclaim hope beyond exile.',
+    durationDays: 6,
+    passages: [
+      {
+        day: 1,
+        label: 'Isaiah 6 — Holy, Holy, Holy',
+        bookId: 'ISA',
+        chapter: 6,
+      },
+      {
+        day: 2,
+        label: 'Isaiah 40 — Comfort My People',
+        bookId: 'ISA',
+        chapter: 40,
+      },
+      {
+        day: 3,
+        label: 'Jeremiah 31 — New Covenant',
+        bookId: 'JER',
+        chapter: 31,
+      },
+      {
+        day: 4,
+        label: 'Ezekiel 37 — Valley of Dry Bones',
+        bookId: 'EZK',
+        chapter: 37,
+      },
+      {
+        day: 5,
+        label: 'Micah 6 — Act Justly, Love Mercy',
+        bookId: 'MIC',
+        chapter: 6,
+      },
+      {
+        day: 6,
+        label: 'Habakkuk 3 — Rejoice in the LORD',
+        bookId: 'HAB',
+        chapter: 3,
+      },
+    ],
+  },
 ];
+
+type CustomBookCategoryFilter =
+  | 'ALL'
+  | 'law'
+  | 'history'
+  | 'wisdom'
+  | 'prophets'
+  | 'gospels_acts'
+  | 'epistles_rev';
+
+const BOOK_SECTION_CATEGORIES: Array<{
+  id: CustomBookCategoryFilter;
+  label: string;
+}> = [
+  { id: 'ALL', label: 'All Genres' },
+  { id: 'law', label: 'Pentateuch (Law)' },
+  { id: 'history', label: 'Historical Books' },
+  { id: 'wisdom', label: 'Psalms & Proverbs (Wisdom)' },
+  { id: 'prophets', label: 'Prophets' },
+  { id: 'gospels_acts', label: 'Gospels & Acts' },
+  { id: 'epistles_rev', label: 'Epistles & Revelation' },
+];
+
+function matchesBookCategory(
+  section: string,
+  filter: CustomBookCategoryFilter,
+): boolean {
+  if (filter === 'ALL') return true;
+  if (filter === 'prophets') {
+    return section === 'major_prophets' || section === 'minor_prophets';
+  }
+  if (filter === 'gospels_acts') {
+    return section === 'gospels' || section === 'acts';
+  }
+  if (filter === 'epistles_rev') {
+    return section === 'epistles' || section === 'revelation';
+  }
+  return section === filter;
+}
 
 const PLANS_STORAGE_KEY = 'understand_bible_active_plans';
 
@@ -227,6 +605,10 @@ export default function PlansPage() {
 
   // Search filters for Browse Plans & My Plans
   const [browseSearchQuery, setBrowseSearchQuery] = useState('');
+  const [browseCategoryFilter, setBrowseCategoryFilter] = useState('All');
+  const [expandedBrowsePlanId, setExpandedBrowsePlanId] = useState<
+    string | null
+  >(null);
   const [myPlansSearchQuery, setMyPlansSearchQuery] = useState('');
   const [activeTabOverride, setActiveTabOverride] = useState<
     string | undefined
@@ -238,6 +620,8 @@ export default function PlansPage() {
   const [bookTestamentFilter, setBookTestamentFilter] = useState<
     'ALL' | 'OT' | 'NT'
   >('ALL');
+  const [bookSectionFilter, setBookSectionFilter] =
+    useState<CustomBookCategoryFilter>('ALL');
   const [selectedBookIds, setSelectedBookIds] = useState<string[]>([]);
   const [pacingMode, setPacingMode] = useState<'chapters' | 'duration'>(
     'chapters',
@@ -334,6 +718,9 @@ export default function PlansPage() {
       ) {
         return false;
       }
+      if (!matchesBookCategory(b.section, bookSectionFilter)) {
+        return false;
+      }
       if (!q) return true;
       const localName = (b.names[locale] || b.names.en).toLowerCase();
       return (
@@ -342,7 +729,13 @@ export default function PlansPage() {
         b.id.toLowerCase().includes(q)
       );
     });
-  }, [availableBooks, bookSearchQuery, bookTestamentFilter, locale]);
+  }, [
+    availableBooks,
+    bookSearchQuery,
+    bookTestamentFilter,
+    bookSectionFilter,
+    locale,
+  ]);
 
   // Live pacing calculation across Mode A (Chapters/day) and Mode B (Target Days or Target End Date)
   const parsedChaptersPerDay = Number(chaptersPerDayInput);
@@ -494,16 +887,30 @@ export default function PlansPage() {
     );
   }, [activePlans, myPlansSearchQuery]);
 
+  const browseCategories = useMemo(
+    () => [
+      'All',
+      ...Array.from(new Set(allPlans.map((p) => p.category || 'Custom Plans'))),
+    ],
+    [allPlans],
+  );
+
   const filteredBrowsePlans = useMemo(() => {
     const q = browseSearchQuery.trim().toLowerCase();
-    if (!q) return allPlans;
-    return allPlans.filter(
-      (p) =>
+    return allPlans.filter((p) => {
+      const cat = p.category || 'Custom Plans';
+      if (browseCategoryFilter !== 'All' && cat !== browseCategoryFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         p.title.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
-        p.passages.some((item) => item.label.toLowerCase().includes(q)),
-    );
-  }, [allPlans, browseSearchQuery]);
+        cat.toLowerCase().includes(q) ||
+        p.passages.some((item) => item.label.toLowerCase().includes(q))
+      );
+    });
+  }, [allPlans, browseSearchQuery, browseCategoryFilter]);
 
   const myPlansContent = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -640,17 +1047,46 @@ export default function PlansPage() {
 
   const browseContent = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ position: 'relative', maxWidth: '460px' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '10px',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
         <input
           type="search"
           className={styles.searchInput}
-          style={{ paddingInlineStart: '16px' }}
+          style={{
+            paddingInlineStart: '16px',
+            maxWidth: '420px',
+            flex: '1 1 260px',
+          }}
           value={browseSearchQuery}
           onChange={(e) => setBrowseSearchQuery(e.target.value)}
           placeholder="Search reading plans by title, topic, or book..."
           aria-label="Search reading plans"
           data-testid="plans-browse-search"
         />
+        <span className={styles.featureMeta}>
+          Showing {filteredBrowsePlans.length} of {allPlans.length} curated
+          plans · Click any plan to expand daily schedule
+        </span>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {browseCategories.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={`${styles.tab} ${browseCategoryFilter === cat ? styles.tabActive : ''}`}
+            onClick={() => setBrowseCategoryFilter(cat)}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       {filteredBrowsePlans.length === 0 ? (
@@ -661,8 +1097,19 @@ export default function PlansPage() {
         <div className={`${styles.grid} ${styles.grid2}`}>
           {filteredBrowsePlans.map((plan) => {
             const isEnrolled = enrolledIds.includes(plan.id);
+            const isExpanded = expandedBrowsePlanId === plan.id;
             return (
-              <div key={plan.id} className={styles.featurePanel}>
+              <div
+                key={plan.id}
+                className={styles.featurePanel}
+                data-testid={`browse-plan-card-${plan.id}`}
+                style={{ cursor: 'pointer' }}
+                onClick={() =>
+                  setExpandedBrowsePlanId((prev) =>
+                    prev === plan.id ? null : plan.id,
+                  )
+                }
+              >
                 <div
                   style={{
                     display: 'flex',
@@ -673,10 +1120,14 @@ export default function PlansPage() {
                   }}
                 >
                   <span className={styles.featureBadge}>
+                    {plan.category ? `${plan.category} · ` : ''}
                     {plan.durationDays} Days
                     {plan.totalChapters
                       ? ` · ${plan.totalChapters} Chapters`
-                      : ' · Unforced Pace'}
+                      : ''}
+                  </span>
+                  <span className={styles.featureMeta}>
+                    {isExpanded ? 'Hide Schedule ▴' : 'Expand Schedule ▾'}
                   </span>
                 </div>
                 <h3
@@ -686,14 +1137,74 @@ export default function PlansPage() {
                   {plan.title}
                 </h3>
                 <p className={styles.featurePanelDesc}>{plan.description}</p>
-                <Button
-                  variant={isEnrolled ? 'secondary' : 'primary'}
-                  onClick={() => toggleEnroll(plan.id)}
+
+                {isExpanded && (
+                  <div
+                    data-testid={`browse-plan-expanded-${plan.id}`}
+                    style={{
+                      marginBottom: '12px',
+                      padding: '10px 12px',
+                      borderRadius: '10px',
+                      background: 'var(--color-surface-hover)',
+                      border: '1px solid var(--color-border-subtle)',
+                      maxHeight: '220px',
+                      overflowY: 'auto',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {plan.passages.map((p) => (
+                      <div
+                        key={p.day}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          fontSize: '12.5px',
+                          gap: '8px',
+                        }}
+                      >
+                        <span>
+                          <strong>Day {p.day}:</strong> {p.label}
+                        </span>
+                        <Link
+                          href={`/read?book=${p.bookId}&chapter=${p.chapter}&verse=1`}
+                          locale={locale}
+                          className={styles.featureLink}
+                        >
+                          Preview ↗
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div
+                  style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  {isEnrolled
-                    ? '✓ Enrolled (Active in My Plans)'
-                    : t('startPlan')}
-                </Button>
+                  <Button
+                    variant={isEnrolled ? 'secondary' : 'primary'}
+                    onClick={() => toggleEnroll(plan.id)}
+                  >
+                    {isEnrolled
+                      ? '✓ Enrolled (Active in My Plans)'
+                      : t('startPlan')}
+                  </Button>
+                  <button
+                    type="button"
+                    className={styles.themeBtn}
+                    onClick={() =>
+                      setExpandedBrowsePlanId((prev) =>
+                        prev === plan.id ? null : plan.id,
+                      )
+                    }
+                  >
+                    {isExpanded ? 'Collapse' : 'View Readings'}
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -790,6 +1301,7 @@ export default function PlansPage() {
               <Button
                 variant="ghost"
                 size="small"
+                data-testid="plans-deselect-all"
                 onClick={() => setSelectedBookIds([])}
               >
                 Clear Selected
@@ -827,6 +1339,57 @@ export default function PlansPage() {
                   : tf === 'OT'
                     ? 'Old Testament'
                     : 'New Testament'}
+              </button>
+            ))}
+            {visibleSelectableBooks.length > 0 && (
+              <button
+                type="button"
+                className={`${styles.themeBtn} ${visibleSelectableBooks.every((b) => selectedBookIds.includes(b.id)) ? styles.themeBtnActive : ''}`}
+                data-testid="plans-select-all-visible"
+                onClick={() => {
+                  const visibleIds = visibleSelectableBooks.map((b) => b.id);
+                  const allVisibleSelected = visibleIds.every((id) =>
+                    selectedBookIds.includes(id),
+                  );
+                  setCreatorError(null);
+                  setCreatedBanner(null);
+                  if (allVisibleSelected) {
+                    const visSet = new Set(visibleIds);
+                    setSelectedBookIds((prev) =>
+                      prev.filter((id) => !visSet.has(id)),
+                    );
+                  } else {
+                    setSelectedBookIds((prev) =>
+                      Array.from(new Set([...prev, ...visibleIds])),
+                    );
+                  }
+                }}
+              >
+                {visibleSelectableBooks.every((b) =>
+                  selectedBookIds.includes(b.id),
+                )
+                  ? `✓ Deselect Visible (${visibleSelectableBooks.length})`
+                  : `Select All Visible (${visibleSelectableBooks.length})`}
+              </button>
+            )}
+          </div>
+
+          {/* Segregated Canonical Category Filter Pills */}
+          <div
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}
+            role="group"
+            aria-label="Bible book categories"
+            data-testid="plans-category-filters"
+          >
+            {BOOK_SECTION_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                data-testid={`plans-cat-${cat.id}`}
+                className={`${styles.tab} ${bookSectionFilter === cat.id ? styles.tabActive : ''}`}
+                onClick={() => setBookSectionFilter(cat.id)}
+              >
+                {cat.label}
               </button>
             ))}
           </div>

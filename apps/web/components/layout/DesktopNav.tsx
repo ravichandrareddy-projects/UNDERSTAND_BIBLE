@@ -45,6 +45,7 @@ export function DesktopNav({ locale }: { locale: Locale }) {
   );
   const isPlans = pathname.startsWith('/plans');
   const isHistory = pathname.startsWith('/history');
+  const isBookmarks = pathname.startsWith('/bookmarks');
   const isSettings = pathname.startsWith('/settings');
 
   const [discoverOpen, setDiscoverOpen] = useState<boolean>(isDiscoverSection);
@@ -272,7 +273,12 @@ export function DesktopNav({ locale }: { locale: Locale }) {
         </Link>
 
         {/* Bookmarks */}
-        <Link href="/read" locale={locale} className={styles.navItem}>
+        <Link
+          href="/bookmarks"
+          locale={locale}
+          className={`${styles.navItem} ${isBookmarks ? styles.navItemActive : ''}`}
+          aria-current={isBookmarks ? 'page' : undefined}
+        >
           <span className={styles.navIcon} aria-hidden="true">
             <svg
               viewBox="0 0 24 24"

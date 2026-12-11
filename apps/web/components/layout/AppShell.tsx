@@ -6,6 +6,7 @@ import { usePathname } from '../../i18n/navigation';
 import { BottomNav } from './BottomNav';
 import { DesktopNav } from './DesktopNav';
 import { TopBar } from './TopBar';
+import { StartupSplash } from './StartupSplash';
 import styles from './AppShell.module.css';
 
 interface AppShellProps {
@@ -26,7 +27,11 @@ export function AppShell({ locale, children }: AppShellProps) {
         savedTheme === 'light' ||
         savedTheme === 'glass' ||
         savedTheme === 'dark' ||
-        savedTheme === 'sepia'
+        savedTheme === 'sepia' ||
+        savedTheme === 'royal' ||
+        savedTheme === 'dawn' ||
+        savedTheme === 'candlelight' ||
+        savedTheme === 'velvet'
       ) {
         document.documentElement.setAttribute('data-theme', savedTheme);
         window.dispatchEvent(new Event('ub-theme-change'));
@@ -83,6 +88,7 @@ export function AppShell({ locale, children }: AppShellProps) {
 
   return (
     <div className={styles.shell}>
+      <StartupSplash />
       {/* Ambient volumetric smoke fades softly in/out between Normal and Liquid Glass themes */}
       <div className={styles.glassSmokeBackdrop} aria-hidden="true">
         <div className={styles.smokePlumeEmerald} data-smoke-plume="true" />

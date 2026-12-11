@@ -8,19 +8,44 @@ import type { Locale } from '../../../i18n/config';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
 import { Tabs } from '../../../components/ui/Tabs';
-import { TIMELINE_CLARITY_ERAS } from '../../../data/study/timelinesCurated';
+import {
+  TIMELINE_CLARITY_ERAS,
+  TIMELINE_FLOWCHART_ELEMENTS,
+} from '../../../data/study/timelinesCurated';
 import { HISTORICAL_BACKDROPS } from '../../../data/study/cultureHistoryQaVideos';
 import studyData from '../../../data/study/peopleAndTimelines.generated.json';
 import styles from '../../../components/pages/pages.module.css';
+import flowStyles from './timeline.module.css';
 
 export default function TimelinePage() {
   const params = useParams();
   const locale = (params?.locale as Locale) ?? 'en';
   const tStudy = useTranslations('studyPages');
 
-  const [expandedAltId, setExpandedAltId] = useState<string | null>('exodus');
+  const [selectedEraId, setSelectedEraId] = useState<string>('exodus');
+  const [selectedElementId, setSelectedElementId] = useState<string | null>(
+    null,
+  );
   const [showJonesHypotheses, setShowJonesHypotheses] = useState(false);
   const [eventQuery, setEventQuery] = useState('');
+
+  const activeEra = useMemo(
+    () =>
+      TIMELINE_CLARITY_ERAS.find((e) => e.id === selectedEraId) ??
+      TIMELINE_CLARITY_ERAS[0]!,
+    [selectedEraId],
+  );
+  const activeElements = useMemo(
+    () => TIMELINE_FLOWCHART_ELEMENTS[activeEra.id] ?? [],
+    [activeEra.id],
+  );
+  const activeElement = useMemo(
+    () =>
+      activeElements.find((el) => el.id === selectedElementId) ??
+      activeElements[0] ??
+      null,
+    [activeElements, selectedElementId],
+  );
 
   const filteredEvents = useMemo(() => {
     const q = eventQuery.trim().toLowerCase();
@@ -37,113 +62,185 @@ export default function TimelinePage() {
         gap: 'var(--space-4)',
       }}
     >
-      <div className={styles.featurePanel}>
+      <div className={styles.featurePanel} data-testid="timeline-flowchart">
         <h3 className={styles.featurePanelTitle}>
-          Biblical Chronology Spine — Clarity &amp; Honest Uncertainty
+          Interactive Biblical Chronology Flowchart
         </h3>
         <p className={styles.featurePanelDesc}>
-          We never pretend one scholarly guess is absolute scripture fact.
-          Undated eras remain undated, and disputed events show leading
-          alternatives side-by-side.
+          Click any era node in the flowchart to inspect its historical elements
+          and direct Scripture references. Click any Bible reference pill to
+          jump straight to that chapter and verse.
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {TIMELINE_CLARITY_ERAS.map((era) => {
-            const isAltOpen = expandedAltId === era.id;
+        {/* Horizontal Connected Flowchart Chain */}
+        <div
+          className={flowStyles.flowchartScroll}
+          role="region"
+          aria-label="Chronology Flowchart"
+        >
+          {TIMELINE_CLARITY_ERAS.map((era, idx) => {
+            const isSelected = activeEra.id === era.id;
             return (
-              <div
-                key={era.id}
-                className={`${styles.featureCard} ${isAltOpen ? styles.featureCardActive : ''}`}
-                onClick={() => setExpandedAltId(isAltOpen ? null : era.id)}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '8px',
+              <div key={era.id} className={flowStyles.flowStepWrap}>
+                <button
+                  type="button"
+                  data-testid={`timeline-flow-node-${era.id}`}
+                  className={`${flowStyles.flowNodeBtn} ${isSelected ? flowStyles.flowNodeBtnActive : ''}`}
+                  onClick={() => {
+                    setSelectedEraId(era.id);
+                    const nextElements =
+                      TIMELINE_FLOWCHART_ELEMENTS[era.id] ?? [];
+                    setSelectedElementId(nextElements[0]?.id ?? null);
                   }}
                 >
-                  <div>
-                    <span className={styles.featureMeta}>
-                      ERA {era.order} · {era.dominantEmpire}
-                    </span>
-                    <div
-                      className={styles.featureCardTitle}
-                      style={{ fontSize: '16px' }}
-                    >
-                      {era.title}
-                    </div>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      gap: '6px',
-                      alignItems: 'center',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    <span className={styles.featureBadge}>
-                      {era.defaultSpan}
-                    </span>
-                    {era.datesDiffer && (
-                      <span
-                        className={styles.featureBadge}
-                        style={{ borderColor: '#d46b08' }}
-                      >
-                        ⚖ Dates Differ
-                      </span>
-                    )}
-                    {era.isUndated && (
-                      <span className={styles.featureBadge}>
-                        Undated Origin
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <p className={styles.featureDesc}>{era.summary}</p>
-
-                {era.alternativeDatesSummary && isAltOpen && (
-                  <div
-                    style={{
-                      marginTop: '10px',
-                      padding: '10px 12px',
-                      borderRadius: '10px',
-                      background: 'rgba(197, 161, 90, 0.14)',
-                      border: '1px solid rgba(197, 161, 90, 0.4)',
-                      fontSize: '12.5px',
-                      lineHeight: 1.55,
-                    }}
-                  >
-                    <strong>Why Scholars &amp; Chronologists Differ:</strong>{' '}
-                    {era.alternativeDatesSummary}
-                  </div>
+                  <span className={flowStyles.flowNodeOrder}>
+                    Stage {era.order}
+                    {era.datesDiffer ? ' · ⚖ Dates Differ' : ''}
+                    {era.isUndated ? ' · Undated' : ''}
+                  </span>
+                  <span className={flowStyles.flowNodeTitle}>{era.title}</span>
+                  <span className={flowStyles.flowNodeSpan}>
+                    {era.defaultSpan}
+                  </span>
+                </button>
+                {idx < TIMELINE_CLARITY_ERAS.length - 1 && (
+                  <span className={flowStyles.flowArrow} aria-hidden="true">
+                    →
+                  </span>
                 )}
-
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '8px',
-                    marginTop: '10px',
-                  }}
-                >
-                  {era.keyChapters.map((ch) => (
-                    <Link
-                      key={ch.label}
-                      href={`/read?book=${ch.bookId}&chapter=${ch.chapter}&verse=1`}
-                      locale={locale}
-                      className={styles.featureLink}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      Open {ch.label} ↗
-                    </Link>
-                  ))}
-                </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Selected Era Elements Chain & Clickable Bible Reference Inspector */}
+        <div
+          className={styles.featureCard}
+          style={{ marginTop: '10px', padding: '16px' }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
+            <div>
+              <span className={styles.featureMeta}>
+                STAGE {activeEra.order} · {activeEra.dominantEmpire}
+              </span>
+              <h4
+                className={styles.featureCardTitle}
+                style={{ fontSize: '18px', marginTop: '2px' }}
+              >
+                {activeEra.title}
+              </h4>
+            </div>
+            <span className={styles.featureBadge}>{activeEra.defaultSpan}</span>
+          </div>
+
+          <p className={styles.featureDesc} style={{ marginTop: '6px' }}>
+            {activeEra.summary}
+          </p>
+
+          {activeEra.alternativeDatesSummary && (
+            <div
+              style={{
+                marginTop: '10px',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                background: 'rgba(197, 161, 90, 0.14)',
+                border: '1px solid rgba(197, 161, 90, 0.4)',
+                fontSize: '12.5px',
+                lineHeight: 1.55,
+              }}
+            >
+              <strong>Why Scholars &amp; Chronologists Differ:</strong>{' '}
+              {activeEra.alternativeDatesSummary}
+            </div>
+          )}
+
+          {/* Clickable Flowchart Elements inside this Stage */}
+          <div style={{ marginTop: '14px' }}>
+            <div className={styles.featureMeta}>
+              FLOWCHART ELEMENTS (CLICK AN ELEMENT TO SEE &amp; OPEN ITS BIBLE
+              REFERENCE):
+            </div>
+            <div className={flowStyles.elementFlowGrid}>
+              {activeElements.map((el, elIdx) => {
+                const isActiveEl = activeElement?.id === el.id;
+                return (
+                  <div
+                    key={el.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      data-testid={`timeline-element-${el.id}`}
+                      className={`${flowStyles.elementNodeBtn} ${isActiveEl ? flowStyles.elementNodeBtnActive : ''}`}
+                      onClick={() => setSelectedElementId(el.id)}
+                    >
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          color: 'var(--color-accent)',
+                        }}
+                      >
+                        Step {elIdx + 1} · {el.referenceLabel}
+                      </span>
+                      <span style={{ fontWeight: 700, fontSize: '13.5px' }}>
+                        {el.label}
+                      </span>
+                    </button>
+                    {elIdx < activeElements.length - 1 && (
+                      <span className={flowStyles.flowArrow} aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Element Reference Redirect Box */}
+          {activeElement && (
+            <div
+              className={flowStyles.referenceInspector}
+              data-testid="timeline-element-inspector"
+            >
+              <div style={{ fontWeight: 700, fontSize: '15px' }}>
+                {activeElement.label} —{' '}
+                <span style={{ color: 'var(--color-accent)' }}>
+                  {activeElement.referenceLabel}
+                </span>
+              </div>
+              <p
+                style={{
+                  fontSize: '13.5px',
+                  lineHeight: 1.55,
+                  marginTop: '4px',
+                }}
+              >
+                {activeElement.detail}
+              </p>
+              <Link
+                href={`/read?book=${activeElement.bookId}&chapter=${activeElement.chapter}&verse=${activeElement.verse}`}
+                locale={locale}
+                className={flowStyles.referenceRedirectLink}
+                data-testid="timeline-reference-jump"
+              >
+                <span>📖 Open {activeElement.referenceLabel} in Bible</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
 

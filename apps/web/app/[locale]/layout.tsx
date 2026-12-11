@@ -64,7 +64,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="preconnect" href="https://dh.gu.se" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('understand_bible_ui_theme');if(t==='light'||t==='glass'||t==='dark'||t==='sepia'){document.documentElement.setAttribute('data-theme',t);}var p=localStorage.getItem('understand_bible_ui_palette');if(p==='sacred'||p==='heritage'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('understand_bible_ui_theme');if(t==='light'||t==='glass'||t==='dark'||t==='sepia'||t==='royal'||t==='dawn'||t==='candlelight'||t==='velvet'){document.documentElement.setAttribute('data-theme',t);}var p=localStorage.getItem('understand_bible_ui_palette');if(p==='sacred'||p==='heritage'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();`,
           }}
         />
       </head>

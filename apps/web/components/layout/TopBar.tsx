@@ -5,7 +5,11 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '../../i18n/navigation';
 import { locales, localeNames } from '../../i18n/config';
 import type { Locale } from '../../i18n/config';
-import { applyThemeWithTransition } from '../../lib/theme/themeTransition';
+import {
+  applyThemeWithTransition,
+  UI_THEME_CATALOG,
+  type AppThemeMode,
+} from '../../lib/theme/themeTransition';
 import styles from './TopBar.module.css';
 
 const INTL_LOCALE_MAP: Record<Locale, string> = {
@@ -44,10 +48,11 @@ export function TopBar({ locale }: { locale: Locale }) {
   const tHeader = useTranslations('header');
   const pathname = usePathname();
   const [langOpen, setLangOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [clientNow, setClientNow] = useState<Date | null>(null);
-  const [isGlassActive, setIsGlassActive] = useState<boolean>(false);
+  const [activeTheme, setActiveTheme] = useState<AppThemeMode>('light');
 
   useEffect(() => {
     setClientNow(new Date());
@@ -55,15 +60,13 @@ export function TopBar({ locale }: { locale: Locale }) {
     const syncThemeAttr = () => {
       try {
         const attr =
-          document.documentElement.getAttribute('data-theme') === 'glass'
-            ? 'glass'
-            : localStorage.getItem('understand_bible_ui_theme') ||
-              document.documentElement.getAttribute('data-theme');
-        setIsGlassActive(attr === 'glass');
+          document.documentElement.getAttribute('data-theme') ||
+          localStorage.getItem('understand_bible_ui_theme') ||
+          'light';
+        const match = UI_THEME_CATALOG.find((t) => t.id === attr);
+        setActiveTheme(match ? match.id : 'light');
       } catch {
-        setIsGlassActive(
-          document.documentElement.getAttribute('data-theme') === 'glass',
-        );
+        setActiveTheme('light');
       }
     };
     syncThemeAttr();
@@ -72,11 +75,14 @@ export function TopBar({ locale }: { locale: Locale }) {
     return () => window.removeEventListener('ub-theme-change', syncThemeAttr);
   }, []);
 
-  const handleToggleGlassTheme = () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'glass' ? 'light' : 'glass';
-    setIsGlassActive(next === 'glass');
-    applyThemeWithTransition(next);
+  const currentThemeDef =
+    UI_THEME_CATALOG.find((t) => t.id === activeTheme) ?? UI_THEME_CATALOG[0]!;
+  const isGlassActive = currentThemeDef.isGlassSurface;
+
+  const handleSelectTheme = (mode: AppThemeMode) => {
+    setActiveTheme(mode);
+    applyThemeWithTransition(mode);
+    setThemeOpen(false);
   };
 
   const greetingText = useMemo(() => {
@@ -147,24 +153,56 @@ export function TopBar({ locale }: { locale: Locale }) {
       </div>
 
       <div className={styles.rightSection}>
-        {/* Quick Liquid Glass Theme Toggle */}
-        <button
-          type="button"
-          className={`${styles.themeToggleButton} ${isGlassActive ? styles.themeToggleGlassActive : ''}`}
-          onClick={handleToggleGlassTheme}
-          aria-pressed={isGlassActive}
-          aria-label="Toggle Liquid Glass theme"
-          title={
-            isGlassActive
-              ? 'Switch back to Default Sacred theme'
-              : 'Switch to Liquid Glass theme'
-          }
-        >
-          <span aria-hidden="true">{isGlassActive ? '✦' : '◐'}</span>
-          <span>
-            {isGlassActive ? tHeader('glassTheme') : tHeader('normalTheme')}
-          </span>
-        </button>
+        {/* Theme Selector Popover (Royal Sanctuary, Liquid Glass, Candlelight, Velvet, Dawn, Ivory) */}
+        <div style={{ position: 'relative' }}>
+          <button
+            type="button"
+            className={`${styles.themeToggleButton} ${isGlassActive ? styles.themeToggleGlassActive : ''}`}
+            onClick={() => {
+              setThemeOpen(!themeOpen);
+              setLangOpen(false);
+              setNotifOpen(false);
+            }}
+            aria-expanded={themeOpen}
+            aria-label="Choose visual theme"
+            data-testid="topbar-theme-btn"
+          >
+            <span aria-hidden="true">{isGlassActive ? '✦' : '◐'}</span>
+            <span>{currentThemeDef.label}</span>
+          </button>
+
+          {themeOpen && (
+            <div className={styles.themeDropdown} role="menu">
+              {UI_THEME_CATALOG.map((themeDef) => (
+                <button
+                  key={themeDef.id}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={activeTheme === themeDef.id}
+                  className={`${styles.themeOptionBtn} ${activeTheme === themeDef.id ? styles.themeOptionBtnActive : ''}`}
+                  onClick={() => handleSelectTheme(themeDef.id)}
+                  data-testid={`topbar-theme-opt-${themeDef.id}`}
+                >
+                  <span
+                    className={styles.themeSwatch}
+                    style={{
+                      background: `linear-gradient(135deg, ${themeDef.swatchBg} 55%, ${themeDef.swatchAccent} 100%)`,
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span className={styles.themeOptionText}>
+                    <span className={styles.themeOptionName}>
+                      {themeDef.label}
+                    </span>
+                    <span className={styles.themeOptionDesc}>
+                      {themeDef.tagline}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Language selector dropdown */}
         <div style={{ position: 'relative' }}>
@@ -295,15 +333,20 @@ export function TopBar({ locale }: { locale: Locale }) {
           )}
         </div>
 
-        {/* Profile / Settings Avatar */}
+        {/* Profile Account Avatar */}
         <Link
-          href="/settings"
+          href="/profile"
           locale={locale}
-          style={{ textDecoration: 'none' }}
+          style={{
+            textDecoration: 'none',
+            display: 'inline-flex',
+            borderRadius: '9999px',
+          }}
+          data-testid="topbar-profile-link"
         >
           <div
             className={styles.avatarButton}
-            aria-label="Profile and Settings"
+            aria-label="User Profile and Account"
           >
             <svg
               viewBox="0 0 24 24"

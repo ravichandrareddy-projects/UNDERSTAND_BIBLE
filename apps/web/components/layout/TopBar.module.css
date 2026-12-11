@@ -281,23 +281,111 @@
     inset 0 -10px 20px rgba(255, 255, 255, 0.08);
 }
 
-/* Liquid Glass Theme TopBar Overrides */
-:global([data-theme='glass']) .topBar {
+.themeDropdown {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  margin-top: var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+  z-index: var(--z-modal);
+  width: 280px;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.themeOptionBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.themeOptionBtn:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-subtle);
+}
+
+.themeOptionBtnActive {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.themeSwatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--color-border);
+}
+
+.themeOptionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.themeOptionName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.themeOptionDesc {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.25;
+}
+
+/* Luminous Glass Theme TopBar Overrides */
+:global([data-theme='glass']) .topBar,
+:global([data-theme='royal']) .topBar,
+:global([data-theme='candlelight']) .topBar,
+:global([data-theme='velvet']) .topBar {
   background-color: transparent;
 }
 
-:global([data-theme='glass']) .greetingTitle {
-  color: #ffffff;
+:global([data-theme='glass']) .greetingTitle,
+:global([data-theme='royal']) .greetingTitle,
+:global([data-theme='candlelight']) .greetingTitle,
+:global([data-theme='velvet']) .greetingTitle {
+  color: var(--color-text);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
 }
 
-:global([data-theme='glass']) .greetingDate {
-  color: rgba(247, 244, 234, 0.72);
+:global([data-theme='glass']) .greetingDate,
+:global([data-theme='royal']) .greetingDate,
+:global([data-theme='candlelight']) .greetingDate,
+:global([data-theme='velvet']) .greetingDate {
+  color: var(--color-text-secondary);
 }
 
 :global([data-theme='glass']) .langButton,
 :global([data-theme='glass']) .iconButton,
-:global([data-theme='glass']) .avatarButton {
+:global([data-theme='glass']) .avatarButton,
+:global([data-theme='royal']) .langButton,
+:global([data-theme='royal']) .iconButton,
+:global([data-theme='royal']) .avatarButton,
+:global([data-theme='candlelight']) .langButton,
+:global([data-theme='candlelight']) .iconButton,
+:global([data-theme='candlelight']) .avatarButton,
+:global([data-theme='velvet']) .langButton,
+:global([data-theme='velvet']) .iconButton,
+:global([data-theme='velvet']) .avatarButton {
   background-color: rgba(255, 255, 255, 0.11);
   border: 1px solid rgba(255, 255, 255, 0.26);
   color: #ffffff;
@@ -308,13 +396,32 @@
 
 :global([data-theme='glass']) .langButton:hover,
 :global([data-theme='glass']) .iconButton:hover,
-:global([data-theme='glass']) .avatarButton:hover {
+:global([data-theme='glass']) .avatarButton:hover,
+:global([data-theme='royal']) .langButton:hover,
+:global([data-theme='royal']) .iconButton:hover,
+:global([data-theme='royal']) .avatarButton:hover,
+:global([data-theme='candlelight']) .langButton:hover,
+:global([data-theme='candlelight']) .iconButton:hover,
+:global([data-theme='candlelight']) .avatarButton:hover,
+:global([data-theme='velvet']) .langButton:hover,
+:global([data-theme='velvet']) .iconButton:hover,
+:global([data-theme='velvet']) .avatarButton:hover {
   border-color: rgba(255, 255, 255, 0.58);
 }
 
 :global([data-theme='glass']) .langDropdown,
-:global([data-theme='glass']) .notifDropdown {
-  background: rgba(14, 28, 22, 0.84);
+:global([data-theme='glass']) .notifDropdown,
+:global([data-theme='glass']) .themeDropdown,
+:global([data-theme='royal']) .langDropdown,
+:global([data-theme='royal']) .notifDropdown,
+:global([data-theme='royal']) .themeDropdown,
+:global([data-theme='candlelight']) .langDropdown,
+:global([data-theme='candlelight']) .notifDropdown,
+:global([data-theme='candlelight']) .themeDropdown,
+:global([data-theme='velvet']) .langDropdown,
+:global([data-theme='velvet']) .notifDropdown,
+:global([data-theme='velvet']) .themeDropdown {
+  background: rgba(12, 18, 22, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(28px) saturate(170%);
   -webkit-backdrop-filter: blur(28px) saturate(170%);
@@ -323,12 +430,18 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-:global([data-theme='glass']) .notifItem {
+:global([data-theme='glass']) .notifItem,
+:global([data-theme='royal']) .notifItem,
+:global([data-theme='candlelight']) .notifItem,
+:global([data-theme='velvet']) .notifItem {
   background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-:global([data-theme='glass']) .langItem:hover {
+:global([data-theme='glass']) .langItem:hover,
+:global([data-theme='royal']) .langItem:hover,
+:global([data-theme='candlelight']) .langItem:hover,
+:global([data-theme='velvet']) .langItem:hover {
   background: rgba(255, 255, 255, 0.14);
 }
 

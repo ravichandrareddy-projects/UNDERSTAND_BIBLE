@@ -63,6 +63,8 @@ export interface CuratedStudyVideo {
   style:
     | 'Book Overview'
     | 'Verse-by-Verse Study'
+    | 'Seminary Lectures'
+    | 'Verse & Theme Clarity'
     | 'Biblical Archaeology'
     | 'Word & Language'
     | 'Telugu / Hindi Study';
@@ -72,7 +74,7 @@ export interface CuratedStudyVideo {
   bookIds: string[];
   chapterNumber?: number;
   summary: string;
-  reviewStatus: 'Reviewed Directory Entry';
+  reviewStatus: 'Reviewed Directory Entry' | 'Reviewed Channel Entry';
 }
 
 export const BIBLICAL_CULTURE: CultureCustomItem[] = [
@@ -309,111 +311,126 @@ export const CURATED_VIDEOS: CuratedStudyVideo[] = [
   {
     id: 'bp-genesis-1-11',
     title: 'Overview: Genesis Chapters 1–11 (Literary Design & Creation)',
-    channelName: 'BibleProject',
+    channelName: 'BibleProject (@bibleproject)',
     language: 'en',
     languageLabel: 'English',
     style: 'Book Overview',
     durationLabel: '7:45',
-    externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+Genesis+1-11+Overview',
+    externalSearchUrl: 'https://www.youtube.com/@bibleproject/videos',
     bookIds: ['GEN'],
     chapterNumber: 1,
     summary:
       'Visual breakdown of how Genesis 1–11 frames cosmic order, image-bearing humanity, rebellion, and the covenant hope leading to Abraham.',
-    reviewStatus: 'Reviewed Directory Entry',
+    reviewStatus: 'Reviewed Channel Entry',
   },
   {
-    id: 'bp-john-1-12',
-    title: 'Overview: Gospel of John Chapters 1–12',
-    channelName: 'BibleProject',
+    id: 'dts-gospel-of-john',
+    title: 'The Gospel of John — Theological & Historical Course Overview',
+    channelName: 'Dallas Theological Seminary (@DallasSeminary)',
     language: 'en',
     languageLabel: 'English',
-    style: 'Book Overview',
-    durationLabel: '8:30',
+    style: 'Seminary Lectures',
+    durationLabel: 'Course Series',
     externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+John+1-12+Overview',
+      'https://www.youtube.com/@DallasSeminary/search?query=John',
     bookIds: ['JHN'],
     chapterNumber: 3,
     summary:
-      'Traces the seven signs, Passover festivals, and Jesus’ dialogue with Nicodemus on new creation and water & Spirit.',
-    reviewStatus: 'Reviewed Directory Entry',
+      'Seminary-level exposition walking through John’s prologue, signs, Upper Room discourse, and Resurrection.',
+    reviewStatus: 'Reviewed Channel Entry',
   },
   {
-    id: 'bp-psalms',
-    title: 'How to Read the Book of Psalms & Poetic Imagery',
-    channelName: 'BibleProject',
+    id: 'dts-romans-course',
+    title: 'Romans Explained: Justification, Grace & Life in the Spirit',
+    channelName: 'Dallas Theological Seminary (@DallasSeminary)',
+    language: 'en',
+    languageLabel: 'English',
+    style: 'Seminary Lectures',
+    durationLabel: 'Lecture Series',
+    externalSearchUrl:
+      'https://www.youtube.com/@DallasSeminary/search?query=Romans',
+    bookIds: ['ROM', 'EPH'],
+    chapterNumber: 8,
+    summary:
+      'Clear seminary walk-through of Paul’s Epistle to the Romans, Israel & the Gentiles, and sanctification in Romans 8.',
+    reviewStatus: 'Reviewed Channel Entry',
+  },
+  {
+    id: 'bmc-covenant-themes',
+    title: 'Biblical Covenants & Narrative Clarity: Old to New Testament',
+    channelName: 'Bible Made Clear (@BibleMadeClear26)',
+    language: 'en',
+    languageLabel: 'English',
+    style: 'Verse & Theme Clarity',
+    durationLabel: 'Series',
+    externalSearchUrl: 'https://www.youtube.com/@BibleMadeClear26',
+    bookIds: ['GEN', 'EXO', 'ISA'],
+    chapterNumber: 1,
+    summary:
+      'Straightforward book-by-book biblical breakdowns connecting Abrahamic, Davidic, and New Covenant promises clearly.',
+    reviewStatus: 'Reviewed Channel Entry',
+  },
+  {
+    id: 'sg-psalms-gospels',
+    title: 'Seeing Jesus in the Psalms & Gospels (Scripture Overviews)',
+    channelName: 'Spoken Gospel (@SpokenGospel)',
     language: 'en',
     languageLabel: 'English',
     style: 'Book Overview',
-    durationLabel: '6:15',
-    externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+Book+of+Psalms+Overview',
-    bookIds: ['PSA'],
+    durationLabel: 'Series',
+    externalSearchUrl: 'https://www.youtube.com/@SpokenGospel',
+    bookIds: ['PSA', 'MAT', 'LUK'],
     chapterNumber: 23,
     summary:
-      'Explains Hebrew poetry parallelism and how laments and shepherd psalms like Psalm 23 train covenant trust.',
-    reviewStatus: 'Reviewed Directory Entry',
-  },
-  {
-    id: 'word-logos-agape',
-    title: 'Word Study: Agape (Love) & Shalom (Peace) in Original Context',
-    channelName: 'BibleProject Word Studies',
-    language: 'en',
-    languageLabel: 'English',
-    style: 'Word & Language',
-    durationLabel: '5:20',
-    externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+Agape+Love+Shalom+Word+Study',
-    bookIds: ['1CO', 'ISA', 'JHN'],
-    summary:
-      'Connects lexical Hebrew/Greek meaning to daily Christian compassion and 1 Corinthians 13.',
-    reviewStatus: 'Reviewed Directory Entry',
+      'Engaging chapter and book introductions highlighting how Psalms and the Gospels trace the story of redemption.',
+    reviewStatus: 'Reviewed Channel Entry',
   },
   {
     id: 'telugu-bible-overview',
     title: 'తెలుగు బైబిల్ అధ్యయనం — యోహాను సువార్త & ఆదికాండము (Telugu Study)',
-    channelName: 'Curated Telugu Bible Study Directory',
+    channelName: 'BibleProject (@bibleproject)',
     language: 'te',
     languageLabel: 'తెలుగు (Telugu)',
     style: 'Telugu / Hindi Study',
-    durationLabel: 'Series',
+    durationLabel: 'Playlist',
     externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+Telugu+Genesis+John+Overview',
+      'https://www.youtube.com/results?search_query=BibleProject+Telugu+Overview',
     bookIds: ['GEN', 'JHN', 'PSA'],
+    chapterNumber: 1,
     summary:
       'Clear Telugu visual overviews and verse-by-verse teaching suited for family study and Indian churches.',
-    reviewStatus: 'Reviewed Directory Entry',
+    reviewStatus: 'Reviewed Channel Entry',
   },
   {
     id: 'hindi-bible-overview',
     title: 'हिन्दी बाइबिल अध्ययन — उत्पत्ति, भजन संहिता एवं यूहन्ना (Hindi Study)',
-    channelName: 'Curated Hindi Bible Study Directory',
+    channelName: 'BibleProject (@bibleproject)',
     language: 'hi',
     languageLabel: 'हिन्दी (Hindi)',
     style: 'Telugu / Hindi Study',
-    durationLabel: 'Series',
+    durationLabel: 'Playlist',
     externalSearchUrl:
-      'https://www.youtube.com/results?search_query=BibleProject+Hindi+Genesis+John+Overview',
+      'https://www.youtube.com/results?search_query=BibleProject+Hindi+Overview',
     bookIds: ['GEN', 'JHN', 'ROM'],
     summary:
-      'Accessible Hindi scripture overviews and historical background explanations for North Indian readers.',
-    reviewStatus: 'Reviewed Directory Entry',
+      'Accessible Hindi scripture overviews and historical background explanations.',
+    reviewStatus: 'Reviewed Channel Entry',
   },
   {
-    id: 'archaeology-jerusalem',
+    id: 'dts-biblical-archaeology',
     title:
-      'Biblical Archaeology: Siloam Pool, Hezekiah’s Tunnel & Second Temple Jerusalem',
-    channelName: 'Curated Biblical Archaeology Collection',
+      'Biblical Archaeology: Dead Sea Scrolls, Siloam & Second Temple Context',
+    channelName: 'Dallas Theological Seminary (@DallasSeminary)',
     language: 'en',
     languageLabel: 'English',
     style: 'Biblical Archaeology',
-    durationLabel: 'Documentary',
+    durationLabel: 'Seminar',
     externalSearchUrl:
-      'https://www.youtube.com/results?search_query=Biblical+Archaeology+Siloam+Inscriptions+Jerusalem',
+      'https://www.youtube.com/@DallasSeminary/search?query=Archaeology',
     bookIds: ['2KI', 'PSA', 'JHN'],
     summary:
-      'Documentary evidence walking through excavated Second Temple stones and Iron Age inscriptions.',
-    reviewStatus: 'Reviewed Directory Entry',
+      'Historical lecture evidence walking through excavated Second Temple stones and Iron Age inscriptions.',
+    reviewStatus: 'Reviewed Channel Entry',
   },
 ];
 

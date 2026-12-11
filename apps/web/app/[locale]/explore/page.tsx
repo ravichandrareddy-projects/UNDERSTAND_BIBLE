@@ -39,10 +39,13 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   },
   {
     key: 'vamsavali',
+    titleOverride: 'Genealogy',
+    descOverride:
+      'Explore royal dynasties, patriarchs, Matthew 1 & Luke 3 family trees',
     icon: '🌳',
     href: '/vamsavali',
     highlights: [
-      { label: 'Interactive Family Tree Canvas', href: '/vamsavali' },
+      { label: 'Interactive Genealogy Tree', href: '/vamsavali' },
       {
         label: 'Matthew 1 vs Luke 3 (Kept Distinct)',
         href: '/read?book=MAT&chapter=1&verse=1',

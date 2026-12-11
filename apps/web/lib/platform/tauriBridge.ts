@@ -88,3 +88,56 @@ export async function toggleDesktopWidgetViaTauri(): Promise<boolean> {
     return false;
   }
 }
+
+export async function startDesktopBrowserLoginViaTauri(
+  webOrigin: string,
+  locale: string,
+): Promise<{
+  launched: boolean;
+  message: string;
+  session?: { email: string; name: string; token: string };
+}> {
+  if (typeof window === 'undefined' || !window.__TAURI_INTERNALS__?.invoke) {
+    return {
+      launched: false,
+      message: 'Not running inside Tauri Desktop shell.',
+    };
+  }
+  try {
+    const res = (await window.__TAURI_INTERNALS__.invoke(
+      'start_desktop_browser_login',
+      {
+        webOrigin,
+        locale,
+      },
+    )) as string;
+    const parsed = JSON.parse(res) as {
+      email?: string;
+      name?: string;
+      token?: string;
+    };
+    if (parsed.email && parsed.token) {
+      return {
+        launched: true,
+        message: 'Signed in via system browser handoff.',
+        session: {
+          email: parsed.email,
+          name: parsed.name || parsed.email,
+          token: parsed.token,
+        },
+      };
+    }
+    return {
+      launched: false,
+      message: 'Browser login did not return a session.',
+    };
+  } catch (err) {
+    return {
+      launched: false,
+      message:
+        err instanceof Error
+          ? err.message
+          : 'Desktop browser login cancelled or timed out.',
+    };
+  }
+}

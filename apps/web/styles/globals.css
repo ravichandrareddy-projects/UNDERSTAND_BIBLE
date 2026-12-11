@@ -31,9 +31,15 @@ body {
 }
 
 :root[data-theme='glass'],
-:root[data-theme='glass'] body {
+:root[data-theme='glass'] body,
+:root[data-theme='royal'],
+:root[data-theme='royal'] body,
+:root[data-theme='candlelight'],
+:root[data-theme='candlelight'] body,
+:root[data-theme='velvet'],
+:root[data-theme='velvet'] body {
   background-color: var(--color-bg);
-  color: #ffffff;
+  color: var(--color-text);
   color-scheme: dark;
 }
 

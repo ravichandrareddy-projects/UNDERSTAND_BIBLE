@@ -876,14 +876,20 @@
   color: #e5e2d9;
 }
 
-:global([data-theme='glass']) .readerContainer {
+:global([data-theme='glass']) .readerContainer,
+:global([data-theme='royal']) .readerContainer,
+:global([data-theme='candlelight']) .readerContainer,
+:global([data-theme='velvet']) .readerContainer {
   background-color: transparent;
-  color: #ffffff;
+  color: var(--color-text);
 }
 
 :global([data-theme='dark']) .toolbar,
-:global([data-theme='glass']) .toolbar {
-  background-color: #081510;
+:global([data-theme='glass']) .toolbar,
+:global([data-theme='royal']) .toolbar,
+:global([data-theme='candlelight']) .toolbar,
+:global([data-theme='velvet']) .toolbar {
+  background-color: rgba(10, 14, 18, 0.86);
   backdrop-filter: blur(28px) saturate(170%);
   -webkit-backdrop-filter: blur(28px) saturate(170%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
@@ -893,7 +899,10 @@
 }
 
 :global([data-theme='dark']) .locationChip,
-:global([data-theme='glass']) .locationChip {
+:global([data-theme='glass']) .locationChip,
+:global([data-theme='royal']) .locationChip,
+:global([data-theme='candlelight']) .locationChip,
+:global([data-theme='velvet']) .locationChip {
   background-color: rgba(212, 175, 96, 0.26);
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow:
@@ -904,7 +913,13 @@
 :global([data-theme='dark']) .editionChip,
 :global([data-theme='dark']) .toolButton,
 :global([data-theme='glass']) .editionChip,
-:global([data-theme='glass']) .toolButton {
+:global([data-theme='glass']) .toolButton,
+:global([data-theme='royal']) .editionChip,
+:global([data-theme='royal']) .toolButton,
+:global([data-theme='candlelight']) .editionChip,
+:global([data-theme='candlelight']) .toolButton,
+:global([data-theme='velvet']) .editionChip,
+:global([data-theme='velvet']) .toolButton {
   background-color: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.34);
   color: #ffffff;
@@ -913,20 +928,32 @@
 :global([data-theme='dark']) .editionChip:hover,
 :global([data-theme='dark']) .toolButton:hover,
 :global([data-theme='glass']) .editionChip:hover,
-:global([data-theme='glass']) .toolButton:hover {
+:global([data-theme='glass']) .toolButton:hover,
+:global([data-theme='royal']) .editionChip:hover,
+:global([data-theme='royal']) .toolButton:hover,
+:global([data-theme='candlelight']) .editionChip:hover,
+:global([data-theme='candlelight']) .toolButton:hover,
+:global([data-theme='velvet']) .editionChip:hover,
+:global([data-theme='velvet']) .toolButton:hover {
   background-color: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.52);
   color: #ffffff;
 }
 
 :global([data-theme='dark']) .toolButtonActive,
-:global([data-theme='glass']) .toolButtonActive {
+:global([data-theme='glass']) .toolButtonActive,
+:global([data-theme='royal']) .toolButtonActive,
+:global([data-theme='candlelight']) .toolButtonActive,
+:global([data-theme='velvet']) .toolButtonActive {
   background-color: rgba(229, 193, 120, 0.24);
   border-color: rgba(244, 212, 140, 0.8);
   color: #fff0c4;
 }
 
-:global([data-theme='glass']) .readingSurface {
+:global([data-theme='glass']) .readingSurface,
+:global([data-theme='royal']) .readingSurface,
+:global([data-theme='candlelight']) .readingSurface,
+:global([data-theme='velvet']) .readingSurface {
   background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
   border-radius: 28px;
@@ -939,26 +966,41 @@
 }
 
 :global([data-theme='dark']) .chapterTitle,
-:global([data-theme='glass']) .chapterTitle {
-  color: #ffffff;
+:global([data-theme='glass']) .chapterTitle,
+:global([data-theme='royal']) .chapterTitle,
+:global([data-theme='candlelight']) .chapterTitle,
+:global([data-theme='velvet']) .chapterTitle {
+  color: var(--color-text);
 }
 
 :global([data-theme='dark']) .chapterSubtitle,
-:global([data-theme='glass']) .chapterSubtitle {
-  color: rgba(247, 244, 234, 0.68);
+:global([data-theme='glass']) .chapterSubtitle,
+:global([data-theme='royal']) .chapterSubtitle,
+:global([data-theme='candlelight']) .chapterSubtitle,
+:global([data-theme='velvet']) .chapterSubtitle {
+  color: var(--color-text-secondary);
 }
 
 :global([data-theme='dark']) .sectionHeading,
-:global([data-theme='glass']) .sectionHeading {
-  color: #f4d898;
+:global([data-theme='glass']) .sectionHeading,
+:global([data-theme='royal']) .sectionHeading,
+:global([data-theme='candlelight']) .sectionHeading,
+:global([data-theme='velvet']) .sectionHeading {
+  color: var(--color-accent);
   border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 :global([data-theme='dark']) .verseBlock,
 :global([data-theme='dark']) .verseText,
 :global([data-theme='glass']) .verseBlock,
-:global([data-theme='glass']) .verseText {
-  color: rgba(255, 255, 255, 0.92);
+:global([data-theme='glass']) .verseText,
+:global([data-theme='royal']) .verseBlock,
+:global([data-theme='royal']) .verseText,
+:global([data-theme='candlelight']) .verseBlock,
+:global([data-theme='candlelight']) .verseText,
+:global([data-theme='velvet']) .verseBlock,
+:global([data-theme='velvet']) .verseText {
+  color: var(--color-text);
 }
 
 :global([data-theme='dark']) .verseText.highlight_gold,
@@ -1024,24 +1066,37 @@
 :global([data-theme='dark']) .parallelColumn,
 :global([data-theme='dark']) .stackedPanel,
 :global([data-theme='glass']) .parallelColumn,
-:global([data-theme='glass']) .stackedPanel {
-  background: rgba(255, 255, 255, 0.08);
+:global([data-theme='glass']) .stackedPanel,
+:global([data-theme='royal']) .parallelColumn,
+:global([data-theme='royal']) .stackedPanel,
+:global([data-theme='candlelight']) .parallelColumn,
+:global([data-theme='candlelight']) .stackedPanel,
+:global([data-theme='velvet']) .parallelColumn,
+:global([data-theme='velvet']) .stackedPanel {
+  background: rgba(14, 18, 28, 0.62);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--color-text);
   box-shadow:
     0 12px 34px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 :global([data-theme='dark']) .parallelColHeader,
-:global([data-theme='glass']) .parallelColHeader {
+:global([data-theme='glass']) .parallelColHeader,
+:global([data-theme='royal']) .parallelColHeader,
+:global([data-theme='candlelight']) .parallelColHeader,
+:global([data-theme='velvet']) .parallelColHeader {
   border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
 }
 
 :global([data-theme='dark']) .colEditionTitle,
-:global([data-theme='glass']) .colEditionTitle {
-  color: #ffffff;
+:global([data-theme='glass']) .colEditionTitle,
+:global([data-theme='royal']) .colEditionTitle,
+:global([data-theme='candlelight']) .colEditionTitle,
+:global([data-theme='velvet']) .colEditionTitle {
+  color: var(--color-text);
 }
 
 :global([data-theme='dark']) .batchContainer,

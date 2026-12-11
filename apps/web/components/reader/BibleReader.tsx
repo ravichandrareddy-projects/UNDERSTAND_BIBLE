@@ -587,6 +587,34 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
         </div>
 
         <div className={styles.toolbarRight}>
+          {/* Direct One-Click Translation Comparison Button Outside Settings */}
+          <button
+            type="button"
+            data-testid="reader-compare-btn"
+            className={`${styles.toolButton} ${isParallel ? styles.toolButtonActive : ''}`}
+            onClick={() => toggleParallel()}
+            aria-pressed={isParallel}
+            aria-label={
+              isParallel
+                ? 'Exit side-by-side translation comparison'
+                : 'Compare Bible translations side by side'
+            }
+            title="Compare two Bible translations side by side"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M8 7h12m0 0-4-4m4 4-4 4m-8 6H4m0 0 4 4m-4-4 4-4" />
+            </svg>
+            <span>{isParallel ? 'Comparing' : 'Compare'}</span>
+          </button>
+
           <button
             type="button"
             className={`${styles.toolButton} ${isReaderFullscreen ? styles.toolButtonActive : ''}`}

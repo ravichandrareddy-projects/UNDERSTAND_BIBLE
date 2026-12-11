@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, type ChangeEvent } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../../i18n/navigation';
@@ -15,8 +15,6 @@ import {
   getPreferredTradition,
   removeReadingHistoryEntry,
   clearReadingHistory,
-  exportLocalStudyBackup,
-  importLocalStudyBackup,
   isChapterCompleted,
   PROGRESS_CHANGE_EVENT,
   HISTORY_CHANGE_EVENT,
@@ -111,7 +109,6 @@ export default function HistoryPage() {
   );
   const [todayYmd, setTodayYmd] = useState<string>('');
   const [yesterdayYmd, setYesterdayYmd] = useState<string>('');
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const now = new Date();
@@ -204,43 +201,6 @@ export default function HistoryPage() {
     setHistory([]);
     setConfirmClear(false);
     setStatusMessage(tHistory('clearedMessage'));
-  };
-
-  const handleDownloadBackup = () => {
-    try {
-      const json = exportLocalStudyBackup();
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `understand-bible-local-history-${stamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      setStatusMessage(tHistory('downloadedMessage'));
-    } catch {
-      setStatusMessage(tHistory('downloadErrorMessage'));
-    }
-  };
-
-  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const res = importLocalStudyBackup(text);
-      setCompletedMap(loadCompletedChapters());
-      setHistory(loadReadingHistory());
-      setStatusMessage(
-        `${tHistory('restoredPrefix')}: ${res.importedChapters} / ${res.importedHistory}`,
-      );
-    } catch {
-      setStatusMessage(tHistory('invalidBackupMessage'));
-    } finally {
-      e.target.value = '';
-    }
   };
 
   return (
@@ -372,80 +332,6 @@ export default function HistoryPage() {
             </div>
           </section>
 
-          {/* Local Storage & File Backup Controls */}
-          <section
-            className={styles.featurePanel}
-            aria-label={tHistory('backupHeading')}
-          >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                flexWrap: 'wrap',
-              }}
-            >
-              <div>
-                <h2 className={styles.featurePanelTitle} style={{ margin: 0 }}>
-                  {tHistory('backupHeading')}
-                </h2>
-                <p
-                  className={styles.featurePanelDesc}
-                  style={{ marginBlockStart: '4px', marginBlockEnd: 0 }}
-                >
-                  {tHistory('backupDesc')}
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className={`${styles.themeBtn} ${styles.themeBtnActive}`}
-                  onClick={handleDownloadBackup}
-                >
-                  {tHistory('exportBackup')}
-                </button>
-                <button
-                  type="button"
-                  className={styles.themeBtn}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {tHistory('importBackup')}
-                </button>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={handleFileChange}
-                  style={{ display: 'none' }}
-                  aria-label={tHistory('importBackup')}
-                />
-                {history.length > 0 && (
-                  <button
-                    type="button"
-                    className={styles.themeBtn}
-                    onClick={handleClearHistory}
-                  >
-                    {confirmClear
-                      ? tHistory('confirmClearAll')
-                      : tHistory('clearHistory')}
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {statusMessage && (
-              <p
-                className={styles.featureMeta}
-                style={{ marginTop: '10px', fontWeight: 600 }}
-                role="status"
-              >
-                {statusMessage}
-              </p>
-            )}
-          </section>
-
           {/* Date-Grouped Dropdowns + Clean Aligned Columns */}
           <section
             className={styles.featurePanel}
@@ -493,9 +379,29 @@ export default function HistoryPage() {
                       ? tHistory('collapseAllDates')
                       : tHistory('expandAllDates')}
                   </button>
+
+                  <button
+                    type="button"
+                    className={histStyles.toggleAllBtn}
+                    onClick={handleClearHistory}
+                  >
+                    {confirmClear
+                      ? tHistory('confirmClearAll')
+                      : tHistory('clearHistory')}
+                  </button>
                 </div>
               )}
             </div>
+
+            {statusMessage && (
+              <p
+                className={styles.featureMeta}
+                style={{ marginBottom: '12px', fontWeight: 600 }}
+                role="status"
+              >
+                {statusMessage}
+              </p>
+            )}
 
             {history.length === 0 ? (
               <div className={styles.placeholderBox}>

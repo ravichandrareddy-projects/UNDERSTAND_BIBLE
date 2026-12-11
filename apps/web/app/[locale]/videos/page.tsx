@@ -12,7 +12,16 @@ export default function VideosPage() {
   const [langFilter, setLangFilter] = useState<'all' | 'en' | 'te' | 'hi'>(
     'all',
   );
+  const [channelFilter, setChannelFilter] = useState<string>('all');
   const [styleFilter, setStyleFilter] = useState<string>('all');
+
+  const channelsList = useMemo(
+    () => [
+      'all',
+      ...Array.from(new Set(CURATED_VIDEOS.map((v) => v.channelName))),
+    ],
+    [],
+  );
 
   const stylesList = useMemo(
     () => ['all', ...Array.from(new Set(CURATED_VIDEOS.map((v) => v.style)))],
@@ -23,10 +32,12 @@ export default function VideosPage() {
     () =>
       CURATED_VIDEOS.filter((v) => {
         if (langFilter !== 'all' && v.language !== langFilter) return false;
+        if (channelFilter !== 'all' && v.channelName !== channelFilter)
+          return false;
         if (styleFilter !== 'all' && v.style !== styleFilter) return false;
         return true;
       }),
-    [langFilter, styleFilter],
+    [langFilter, channelFilter, styleFilter],
   );
 
   return (
@@ -60,6 +71,27 @@ export default function VideosPage() {
                 onClick={() => setLangFilter(l.id)}
               >
                 {l.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '8px',
+              marginBottom: '10px',
+            }}
+          >
+            {channelsList.map((ch) => (
+              <button
+                key={ch}
+                type="button"
+                className={`${styles.tab} ${channelFilter === ch ? styles.tabActive : ''}`}
+                onClick={() => setChannelFilter(ch)}
+                data-testid={`video-channel-${ch === 'all' ? 'all' : ch.slice(0, 12)}`}
+              >
+                {ch === 'all' ? 'All Channels' : ch}
               </button>
             ))}
           </div>
