@@ -467,11 +467,13 @@ export function useReader(
   }, [persistCurrentPosition]);
 
   // Reset batching when changing chapter or book
+  // Keep enough verses visible to show targetVerseNumber when switching chapters/books
   useEffect(() => {
     const size = preferences.batchSize || 3;
-    setLoadedVersesCount(size);
+    const needed = Math.max(size, Math.ceil(targetVerseNumber / size) * size);
+    setLoadedVersesCount(needed);
     setSelectedVerseNumber(null);
-  }, [bookId, chapterNumber, preferences.batchSize]);
+  }, [bookId, chapterNumber, targetVerseNumber, preferences.batchSize]);
 
   // Navigation Handlers
   const navigateTo = useCallback(

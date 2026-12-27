@@ -16,6 +16,15 @@ import {
   UI_THEME_CATALOG,
   type AppThemeMode,
 } from '../../../lib/theme/themeTransition';
+import {
+  DEFAULT_VOICE_PREFS,
+  loadVoicePrefs,
+  requestMicPermissionOnce,
+  saveVoicePrefs,
+  VOICE_PREFS_CHANGE_EVENT,
+  type VoiceMicMode,
+  type VoicePrefs,
+} from '../../../lib/audio/voicePrefs';
 import styles from '../../../components/pages/pages.module.css';
 
 export default function SettingsPage() {
@@ -36,6 +45,16 @@ export default function SettingsPage() {
   const [fontFamily, setFontFamily] = useState<'serif' | 'sans'>('serif');
   const [pageAnimStyle, setPageAnimStyle] =
     useState<PageAnimationStyle>('3d-turn');
+  const [voicePrefs, setVoicePrefs] = useState<VoicePrefs>(DEFAULT_VOICE_PREFS);
+  const [micStatusMsg, setMicStatusMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncVoice = () => setVoicePrefs(loadVoicePrefs());
+    syncVoice();
+    window.addEventListener(VOICE_PREFS_CHANGE_EVENT, syncVoice);
+    return () =>
+      window.removeEventListener(VOICE_PREFS_CHANGE_EVENT, syncVoice);
+  }, []);
 
   useEffect(() => {
     const syncState = () => {
@@ -363,6 +382,77 @@ export default function SettingsPage() {
                 Sans Serif
               </button>
             </div>
+          </div>
+
+          {/* Voice Bible Navigation (One-Time Setup) */}
+          <div className={styles.settingGroup}>
+            <div className={styles.settingLabel}>
+              Voice Bible Navigation (One-Time Setup)
+            </div>
+            <p
+              style={{
+                fontSize: 'var(--text-xs)',
+                color: 'var(--color-text-secondary)',
+                marginBlockEnd: 'var(--space-2)',
+              }}
+            >
+              Set once and Understand Bible remembers your choice until you
+              change it here. Works with &ldquo;John 316&rdquo;, &ldquo;John
+              4:4&rdquo;, &ldquo;Psalm 231&rdquo;, and spoken numbers.
+            </p>
+            <div className={styles.themeButtons} style={{ flexWrap: 'wrap' }}>
+              {(
+                [
+                  { id: 'tap', label: 'Tap to Speak' },
+                  { id: 'always', label: 'Always Listening (Hands-Free)' },
+                  { id: 'off', label: 'Off' },
+                ] as Array<{ id: VoiceMicMode; label: string }>
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`${styles.themeBtn} ${voicePrefs.mode === opt.id ? styles.themeBtnActive : ''}`}
+                  onClick={async () => {
+                    if (opt.id !== 'off' && !voicePrefs.permissionGranted) {
+                      const res = await requestMicPermissionOnce();
+                      setMicStatusMsg(res.message);
+                      if (!res.granted) return;
+                    }
+                    const updated = saveVoicePrefs({ mode: opt.id });
+                    setVoicePrefs(updated);
+                    if (opt.id === 'always') {
+                      setMicStatusMsg(
+                        'Always Listening enabled — say a verse anytime until you turn it off here.',
+                      );
+                    } else if (opt.id === 'off') {
+                      setMicStatusMsg('Voice navigation turned off.');
+                    } else {
+                      setMicStatusMsg('Tap-to-Speak mode saved.');
+                    }
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                className={styles.themeBtn}
+                onClick={async () => {
+                  const res = await requestMicPermissionOnce();
+                  setMicStatusMsg(res.message);
+                  setVoicePrefs(loadVoicePrefs());
+                }}
+              >
+                {voicePrefs.permissionGranted
+                  ? '✓ Mic Saved (Test)'
+                  : 'Enable Microphone (1-Time)'}
+              </button>
+            </div>
+            {micStatusMsg && (
+              <div className={styles.statusNotice} role="status">
+                {micStatusMsg}
+              </div>
+            )}
           </div>
 
           {/* Page Loading & Transition Animation Style */}

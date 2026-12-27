@@ -21,6 +21,7 @@ import { BibleAudioBar } from './BibleAudioBar';
 import { CrossReferenceSheet } from './CrossReferenceSheet';
 import { WordStudySheet } from './WordStudySheet';
 import { getCrossRefsForChapter } from '../../data/study/concordanceAndRefs';
+import { VOICE_NAVIGATE_EVENT } from '../../lib/audio/voicePrefs';
 import { useRouter } from '../../i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { formatTraditionLabel } from '../../data/bible/editions';
@@ -324,6 +325,32 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
     const timer = setTimeout(() => setToastMessage(null), 2500);
     return () => clearTimeout(timer);
   }, [toastMessage]);
+
+  // Listen for live voice-jump commands dispatched from the global floating Mic FAB
+  useEffect(() => {
+    const onVoiceNavigate = (ev: Event) => {
+      const detail = (
+        ev as CustomEvent<{
+          bookId?: string;
+          bookName?: string;
+          chapter?: number;
+          verse?: number;
+        }>
+      ).detail;
+      if (!detail?.bookId || !detail.chapter) return;
+      const targetV = detail.verse && detail.verse > 0 ? detail.verse : 1;
+      navigateWithAnimation(detail.bookId, detail.chapter, targetV);
+      setPendingScrollVerse(targetV);
+      setSelectedVerseNumber(targetV);
+      setToastMessage(
+        `Opened ${detail.bookName || detail.bookId} ${detail.chapter}:${targetV}`,
+      );
+    };
+    window.addEventListener(VOICE_NAVIGATE_EVENT, onVoiceNavigate);
+    return () => {
+      window.removeEventListener(VOICE_NAVIGATE_EVENT, onVoiceNavigate);
+    };
+  }, [navigateWithAnimation, setSelectedVerseNumber]);
 
   // Keyboard navigation: ← prev chapter, → next chapter, J/K verse navigate
   useEffect(() => {

@@ -9,16 +9,29 @@ import {
 } from 'react';
 import { useRouter } from '../../i18n/navigation';
 import { parseVoiceScriptureCommand } from '../../lib/audio/voiceRefParser';
+import {
+  DEFAULT_VOICE_PREFS,
+  loadVoicePrefs,
+  saveVoicePrefs,
+  VOICE_NAVIGATE_EVENT,
+  VOICE_PREFS_CHANGE_EVENT,
+  type VoicePrefs,
+} from '../../lib/audio/voicePrefs';
 import styles from './FloatingVoiceFab.module.css';
 
 interface SpeechRecognitionInstance {
   lang: string;
+  continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
   onstart: (() => void) | null;
   onresult:
     | ((event: {
-        results: { [key: number]: { [key: number]: { transcript: string } } };
+        resultIndex?: number;
+        results: ArrayLike<{
+          isFinal?: boolean;
+          [key: number]: { transcript: string };
+        }>;
       }) => void)
     | null;
   onerror: ((event?: { error?: string }) => void) | null;
@@ -41,123 +54,289 @@ export function FloatingVoiceFab({
   aboveUnderstandDock = false,
 }: FloatingVoiceFabProps) {
   const router = useRouter();
+  const [voicePrefs, setVoicePrefs] = useState<VoicePrefs>(DEFAULT_VOICE_PREFS);
   const [isListening, setIsListening] = useState(false);
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [manualInput, setManualInput] = useState('');
   const [status, setStatus] = useState<string>(
-    'Say e.g. "John 4:4", "Psalm 23", or "Genesis 1:1"',
+    'Say e.g. "John 316", "John 4:4", or "Psalm 23"',
   );
+
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const hideTimerRef = useRef<number | null>(null);
+  const restartTimerRef = useRef<number | null>(null);
+  const wantAlwaysListenRef = useRef(false);
+  const manualStopRef = useRef(false);
+  const lastHandledRef = useRef<{ text: string; at: number }>({
+    text: '',
+    at: 0,
+  });
 
-  const clearHideTimer = () => {
+  const clearTimers = () => {
     if (hideTimerRef.current !== null) {
       window.clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
     }
+    if (restartTimerRef.current !== null) {
+      window.clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = null;
+    }
   };
 
+  // Sync saved one-time voice preferences across pages and from Settings
   useEffect(() => {
+    const sync = () => {
+      const prefs = loadVoicePrefs();
+      setVoicePrefs(prefs);
+      wantAlwaysListenRef.current =
+        prefs.mode === 'always' && prefs.permissionGranted;
+    };
+    sync();
+    window.addEventListener(VOICE_PREFS_CHANGE_EVENT, sync);
     return () => {
-      clearHideTimer();
-      recognitionRef.current?.stop();
+      window.removeEventListener(VOICE_PREFS_CHANGE_EVENT, sync);
     };
   }, []);
 
   const handleCommand = useCallback(
     (rawText: string) => {
+      const now = Date.now();
+      const key = rawText.trim().toLowerCase();
+      if (
+        !key ||
+        (lastHandledRef.current.text === key &&
+          now - lastHandledRef.current.at < 1200)
+      ) {
+        return;
+      }
+
       const action = parseVoiceScriptureCommand(rawText);
       if (action.type === 'navigate') {
-        setStatus(
-          `Opening ${action.bookName} ${action.chapter}:${action.verse}...`,
-        );
-        clearHideTimer();
-        hideTimerRef.current = window.setTimeout(() => {
-          setIsPanelOpen(false);
-          router.push(
-            `/read?book=${encodeURIComponent(action.bookId)}&chapter=${action.chapter}&verse=${action.verse}`,
+        lastHandledRef.current = { text: key, at: now };
+        const label = `${action.bookName} ${action.chapter}:${action.verse}`;
+        setStatus(`Opening ${label}...`);
+        setIsPanelOpen(true);
+
+        const targetUrl = `/read?book=${encodeURIComponent(action.bookId)}&chapter=${action.chapter}&verse=${action.verse}`;
+        if (aboveUnderstandDock) {
+          // Live instant jump while already inside /read (bypasses static mount-only URL read)
+          window.dispatchEvent(
+            new CustomEvent(VOICE_NAVIGATE_EVENT, { detail: action }),
           );
-        }, 500);
+          try {
+            window.history.replaceState(null, '', targetUrl);
+          } catch {
+            // Ignore history restrictions
+          }
+        } else {
+          router.push(targetUrl);
+        }
+
+        if (hideTimerRef.current !== null) {
+          window.clearTimeout(hideTimerRef.current);
+        }
+        hideTimerRef.current = window.setTimeout(() => {
+          if (!wantAlwaysListenRef.current) {
+            setIsPanelOpen(false);
+          }
+        }, 1600);
         return;
       }
 
       if (action.type === 'next_chapter' || action.type === 'prev_chapter') {
-        setStatus('Open the Bible Reader to jump next/previous chapter.');
+        setStatus('Say a verse like "John 316" or "Psalm 23".');
         return;
       }
 
       setStatus(
-        `Couldn't match "${rawText}". Try "John 4:4" or type it below.`,
+        `Couldn't match "${rawText}". Try saying "John 316" or "John 4:4".`,
       );
+      if (!wantAlwaysListenRef.current) {
+        setIsPanelOpen(true);
+      }
     },
-    [router],
+    [aboveUnderstandDock, router],
   );
 
-  const startListening = useCallback(() => {
+  const launchRecognition = useCallback(
+    (continuousMode: boolean) => {
+      if (typeof window === 'undefined') return;
+      const speechWindow = window as unknown as WindowWithSpeech;
+      const SpeechRecognition =
+        speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        setIsListening(false);
+        setIsPanelOpen(true);
+        setStatus(
+          'Voice mic is not available in this browser — type a verse below (e.g. John 316).',
+        );
+        return;
+      }
+
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore stop errors
+      }
+
+      try {
+        manualStopRef.current = false;
+        const recognition = new SpeechRecognition();
+        const prefs = loadVoicePrefs();
+        recognition.lang = prefs.lang || 'en-US';
+        recognition.continuous = continuousMode;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 3;
+
+        recognition.onstart = () => {
+          setIsListening(true);
+          saveVoicePrefs({ permissionGranted: true });
+          setStatus(
+            continuousMode
+              ? 'Always listening... say e.g. "John 316"'
+              : 'Listening... say e.g. "John 316"',
+          );
+        };
+
+        recognition.onresult = (event) => {
+          const startIdx = event.resultIndex ?? 0;
+          const resultObj = event.results[startIdx] ?? event.results[0];
+          const spoken = resultObj?.[0]?.transcript ?? '';
+          if (!spoken.trim()) return;
+
+          // Check alternatives if the primary transcript doesn't match a verse
+          let chosen = spoken;
+          if (parseVoiceScriptureCommand(spoken).type === 'unknown') {
+            for (let a = 1; a < 3; a += 1) {
+              const alt = resultObj?.[a]?.transcript;
+              if (alt && parseVoiceScriptureCommand(alt).type === 'navigate') {
+                chosen = alt;
+                break;
+              }
+            }
+          }
+
+          setTranscript(chosen);
+          setManualInput(chosen);
+          handleCommand(chosen);
+        };
+
+        recognition.onerror = (ev) => {
+          setIsListening(false);
+          if (
+            ev?.error === 'not-allowed' ||
+            ev?.error === 'service-not-allowed'
+          ) {
+            wantAlwaysListenRef.current = false;
+            saveVoicePrefs({ permissionGranted: false, mode: 'tap' });
+            setIsPanelOpen(true);
+            setStatus(
+              'Microphone blocked — enable it once in Settings or browser site settings.',
+            );
+            return;
+          }
+          if (ev?.error === 'no-speech' && wantAlwaysListenRef.current) {
+            return;
+          }
+          if (!wantAlwaysListenRef.current) {
+            setStatus('Tap mic again or type a verse like "John 316".');
+          }
+        };
+
+        recognition.onend = () => {
+          setIsListening(false);
+          if (wantAlwaysListenRef.current && !manualStopRef.current) {
+            restartTimerRef.current = window.setTimeout(() => {
+              if (wantAlwaysListenRef.current && !manualStopRef.current) {
+                launchRecognition(true);
+              }
+            }, 350);
+          }
+        };
+
+        recognitionRef.current = recognition;
+        recognition.start();
+      } catch {
+        setIsListening(false);
+        setIsPanelOpen(true);
+        setStatus('Microphone unavailable — type a verse below.');
+      }
+    },
+    [handleCommand],
+  );
+
+  // Auto-start hands-free listening if user enabled "Always Listening" in Settings
+  useEffect(() => {
+    if (voicePrefs.mode === 'always' && voicePrefs.permissionGranted) {
+      wantAlwaysListenRef.current = true;
+      launchRecognition(true);
+    } else {
+      wantAlwaysListenRef.current = false;
+      manualStopRef.current = true;
+      if (restartTimerRef.current !== null) {
+        window.clearTimeout(restartTimerRef.current);
+        restartTimerRef.current = null;
+      }
+      if (isListening && voicePrefs.mode === 'off') {
+        try {
+          recognitionRef.current?.stop();
+        } catch {
+          // Ignore
+        }
+      }
+    }
+    return () => {
+      clearTimers();
+      manualStopRef.current = true;
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore
+      }
+    };
+    // Intentionally react only to saved voice mode / permission changes
+  }, [voicePrefs.mode, voicePrefs.permissionGranted]);
+
+  const handleMicClick = useCallback(() => {
     if (typeof window === 'undefined') return;
-    clearHideTimer();
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
 
-    const speechWindow = window as unknown as WindowWithSpeech;
-    const SpeechRecognition =
-      speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
-
-    setIsPanelOpen(true);
-
-    if (!SpeechRecognition) {
-      setIsListening(false);
+    if (voicePrefs.mode === 'off') {
+      setIsPanelOpen(true);
       setStatus(
-        'Voice mic is not available in this browser — type a verse below (e.g. John 4;4).',
+        'Voice mic is turned Off in Settings. Enable Tap to Speak or Always Listening in Settings.',
       );
       return;
     }
 
     if (isListening) {
-      recognitionRef.current?.stop();
+      manualStopRef.current = true;
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore
+      }
       setIsListening(false);
-      setStatus('Stopped listening.');
+      setStatus('Paused listening.');
       return;
     }
 
-    try {
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      recognition.onstart = () => {
-        setIsListening(true);
-        setTranscript('');
-        setStatus('Listening... say e.g. "John 4:4"');
-      };
-
-      recognition.onresult = (event) => {
-        const spoken = event.results[0]?.[0]?.transcript ?? '';
-        setTranscript(spoken);
-        setManualInput(spoken);
-        handleCommand(spoken);
-      };
-
-      recognition.onerror = (ev) => {
-        setIsListening(false);
-        setStatus(
-          ev?.error === 'not-allowed'
-            ? 'Microphone permission blocked — allow mic or type a verse below.'
-            : 'Could not capture audio. Tap mic again or type a verse below.',
-        );
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
-
-      recognitionRef.current = recognition;
-      recognition.start();
-    } catch {
-      setIsListening(false);
-      setStatus('Microphone unavailable — type a verse below.');
+    // Only open the info/input popup on first-time setup; after 1-time grant, listen silently & smoothly
+    if (!voicePrefs.permissionGranted) {
+      setIsPanelOpen(true);
     }
-  }, [handleCommand, isListening]);
+    launchRecognition(voicePrefs.mode === 'always');
+  }, [
+    isListening,
+    launchRecognition,
+    voicePrefs.mode,
+    voicePrefs.permissionGranted,
+  ]);
 
   const handleManualSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -194,7 +373,12 @@ export function FloatingVoiceFab({
               type="button"
               className={styles.closeBtn}
               onClick={() => {
-                recognitionRef.current?.stop();
+                manualStopRef.current = true;
+                try {
+                  recognitionRef.current?.stop();
+                } catch {
+                  // Ignore
+                }
                 setIsListening(false);
                 setIsPanelOpen(false);
               }}
@@ -215,7 +399,7 @@ export function FloatingVoiceFab({
               className={styles.manualInput}
               value={manualInput}
               onChange={(e) => setManualInput(e.target.value)}
-              placeholder="e.g. John 4;4"
+              placeholder="e.g. John 316 or John 4:4"
               aria-label="Type a Bible reference"
               data-testid="global-voice-input"
             />
@@ -253,13 +437,17 @@ export function FloatingVoiceFab({
       <button
         type="button"
         className={`${styles.micFab} ${isListening ? styles.micFabListening : ''}`}
-        onClick={startListening}
+        onClick={handleMicClick}
         aria-label={
           isListening
             ? 'Stop voice listening'
-            : 'Speak a Bible verse (e.g. John 4:4)'
+            : 'Speak a Bible verse (e.g. John 316)'
         }
-        title='Voice Jump: Say "John 4:4" to open'
+        title={
+          voicePrefs.mode === 'always'
+            ? 'Always Listening ON (change in Settings)'
+            : 'Voice Jump: Say "John 316" or "John 4:4"'
+        }
         data-testid="global-voice-mic-btn"
       >
         {isListening && (

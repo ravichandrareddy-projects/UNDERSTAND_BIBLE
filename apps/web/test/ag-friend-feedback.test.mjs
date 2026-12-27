@@ -214,3 +214,43 @@ test('Map zigzag route animation, Back to Discover button, and global Voice+Audi
   assert.ok(library.includes('COLLECTED &amp; LOADED NOW'));
   assert.ok(library.includes('TO COLLECT NEXT (CATALOGUED)'));
 });
+
+test('Voice parser handles merged digits (John 316, John 44, Psalm 231) and persistent mic prefs exist', () => {
+  const parser = fs.readFileSync(
+    path.join(webRoot, 'lib/audio/voiceRefParser.ts'),
+    'utf8',
+  );
+  assert.ok(parser.includes('splitMergedChapterVerse'));
+  assert.ok(parser.includes("'JHN:316'"));
+  assert.ok(parser.includes("'JHN:44'"));
+  assert.ok(parser.includes("'PSA:231'"));
+  assert.ok(parser.includes("'ROM:828'"));
+  assert.ok(parser.includes('convertSpokenNumbers'));
+
+  const prefs = fs.readFileSync(
+    path.join(webRoot, 'lib/audio/voicePrefs.ts'),
+    'utf8',
+  );
+  assert.ok(prefs.includes('understand_bible_voice_prefs_v1'));
+  assert.ok(prefs.includes('requestMicPermissionOnce'));
+  assert.ok(prefs.includes('VOICE_NAVIGATE_EVENT'));
+
+  const reader = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleReader.tsx'),
+    'utf8',
+  );
+  assert.ok(reader.includes('VOICE_NAVIGATE_EVENT'));
+
+  const useReaderSrc = fs.readFileSync(
+    path.join(webRoot, 'lib/reader/useReader.ts'),
+    'utf8',
+  );
+  assert.ok(useReaderSrc.includes('Math.ceil(targetVerseNumber / size)'));
+
+  const settings = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/settings/page.tsx'),
+    'utf8',
+  );
+  assert.ok(settings.includes('Always Listening (Hands-Free)'));
+  assert.ok(settings.includes('requestMicPermissionOnce'));
+});
