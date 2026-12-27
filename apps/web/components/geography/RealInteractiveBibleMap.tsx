@@ -4,6 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { formatPlainVerseRef, type MapScriptureRef } from './verseFormat';
+import {
+  buildFullZigzagRoute,
+  sampleRouteAtProgress,
+  type FullAnimatedRoute,
+} from './routeAnimation';
 import styles from './RealInteractiveBibleMap.module.css';
 
 export type { MapScriptureRef };
@@ -934,7 +939,35 @@ export function RealInteractiveBibleMap({
   const journeyLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyArrowsLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const journeyStopLabelsLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const travelAnimLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const searchHighlightLayerGroupRef = useRef<L.LayerGroup | null>(null);
+
+  // Travelling animation state (12s smooth zigzag traversal)
+  const TRAVEL_DURATION_MS = 12000;
+  const [isTravelPlaying, setIsTravelPlaying] = useState(false);
+  const [travelProgress, setTravelProgress] = useState(0);
+  const [travelPlaceName, setTravelPlaceName] = useState<string>('');
+  const travelRafRef = useRef<number | null>(null);
+  const travelStartTimeRef = useRef<number>(0);
+  const travelOffsetRef = useRef<number>(0);
+  const travelMarkerRef = useRef<L.Marker | null>(null);
+  const travelTrailRef = useRef<L.Polyline | null>(null);
+  const travelHighlightRingRef = useRef<L.Marker | null>(null);
+  const lastTravelStopRef = useRef<number>(-1);
+  const prevAnimJourneyIdRef = useRef<string | null>(null);
+
+  const animatedRoute = useMemo<FullAnimatedRoute>(() => {
+    if (!activeJourney || activeJourney.waypoints.length < 2) {
+      return {
+        points: [],
+        cumulativeLengths: [],
+        totalLength: 0,
+        stopProgressFractions: [],
+        legs: [],
+      };
+    }
+    return buildFullZigzagRoute(activeJourney.waypoints);
+  }, [activeJourney]);
 
   const [mapReady, setMapReady] = useState(false);
   const [tileLayerId, setTileLayerId] =
@@ -1047,6 +1080,7 @@ export function RealInteractiveBibleMap({
     const journeyGroup = L.layerGroup().addTo(map);
     const arrowsGroup = L.layerGroup().addTo(map);
     const stopLabelsGroup = L.layerGroup().addTo(map);
+    const travelAnimGroup = L.layerGroup().addTo(map);
     const searchHighlightGroup = L.layerGroup().addTo(map);
 
     mapRef.current = map;
@@ -1056,6 +1090,7 @@ export function RealInteractiveBibleMap({
     journeyLayerGroupRef.current = journeyGroup;
     journeyArrowsLayerGroupRef.current = arrowsGroup;
     journeyStopLabelsLayerGroupRef.current = stopLabelsGroup;
+    travelAnimLayerGroupRef.current = travelAnimGroup;
     searchHighlightLayerGroupRef.current = searchHighlightGroup;
 
     fitMapToContext(map, latestPropsRef.current, false);
@@ -1180,11 +1215,12 @@ export function RealInteractiveBibleMap({
       const reliefProvider = TILE_PROVIDERS.relief;
       reliefUnderlay = L.tileLayer(reliefProvider.url, {
         minZoom: provider.minZoom,
-        maxNativeZoom: reliefProvider.maxNativeZoom,
+        maxNativeZoom: Math.min(reliefProvider.maxNativeZoom, 11),
         maxZoom: provider.maxZoom,
-        keepBuffer: 4,
+        keepBuffer: 1,
         updateWhenZooming: false,
         updateWhenIdle: true,
+        updateInterval: 250,
         zIndex: 1,
       });
       reliefUnderlay.addTo(baseGroup);
@@ -1195,9 +1231,10 @@ export function RealInteractiveBibleMap({
       minZoom: provider.minZoom,
       maxNativeZoom: provider.maxNativeZoom,
       maxZoom: provider.maxZoom,
-      keepBuffer: 4,
+      keepBuffer: 1,
       updateWhenZooming: false,
       updateWhenIdle: true,
+      updateInterval: 250,
       zIndex: 2,
     });
 
@@ -1358,38 +1395,30 @@ export function RealInteractiveBibleMap({
       const dashed = isDashedLeg(fromWp, toWp);
       const isActiveLeg =
         typeof activeWaypointIndex === 'number' && activeWaypointIndex === i;
+      const legPoints = animatedRoute.legs[i]?.points ?? [
+        [fromWp.lat, fromWp.lon],
+        [toWp.lat, toWp.lon],
+      ];
 
-      // High-contrast casing so route stands out on Ancient Atlas, Roman, Relief, and Satellite tiles
-      const casing = L.polyline(
-        [
-          [fromWp.lat, fromWp.lon],
-          [toWp.lat, toWp.lon],
-        ],
-        {
-          color: isActiveLeg ? '#f4d898' : '#0f1c16',
-          weight: isActiveLeg ? 9 : 5.5,
-          opacity: isActiveLeg ? 0.5 : 0.55,
-          lineCap: 'round',
-          lineJoin: 'round',
-          ...(dashed ? { dashArray: '8 7' } : {}),
-        },
-      );
+      // High-contrast casing along curved/zigzag path so route stands out cleanly
+      const casing = L.polyline(legPoints, {
+        color: isActiveLeg ? '#f4d898' : '#0f1c16',
+        weight: isActiveLeg ? 9 : 5.5,
+        opacity: isActiveLeg ? 0.52 : 0.55,
+        lineCap: 'round',
+        lineJoin: 'round',
+        ...(dashed ? { dashArray: '8 7' } : {}),
+      });
       casing.addTo(journeyGroup);
 
-      const segment = L.polyline(
-        [
-          [fromWp.lat, fromWp.lon],
-          [toWp.lat, toWp.lon],
-        ],
-        {
-          color: isActiveLeg ? '#c5a15a' : routeColor,
-          weight: isActiveLeg ? 4.5 : 3,
-          opacity: isActiveLeg ? 1 : 0.92,
-          lineCap: 'round',
-          lineJoin: 'round',
-          ...(dashed ? { dashArray: '8 7' } : {}),
-        },
-      );
+      const segment = L.polyline(legPoints, {
+        color: isActiveLeg ? '#c5a15a' : routeColor,
+        weight: isActiveLeg ? 4.5 : 3.2,
+        opacity: isActiveLeg ? 1 : 0.92,
+        lineCap: 'round',
+        lineJoin: 'round',
+        ...(dashed ? { dashArray: '8 7' } : {}),
+      });
       segment.on('click', () => {
         latestPropsRef.current.onSelectWaypoint?.(i);
       });
@@ -1498,7 +1527,134 @@ export function RealInteractiveBibleMap({
     activeWaypointIndex,
     showVerseLabels,
     isFullscreen,
+    animatedRoute,
   ]);
+
+  // 4b. Auto-start smooth 12-second travelling animation when selecting a journey
+  useEffect(() => {
+    const jId = activeJourney?.id ?? null;
+    if (prevAnimJourneyIdRef.current === jId) return;
+    prevAnimJourneyIdRef.current = jId;
+
+    if (travelRafRef.current !== null) {
+      cancelAnimationFrame(travelRafRef.current);
+      travelRafRef.current = null;
+    }
+
+    if (!activeJourney || activeJourney.waypoints.length < 2) {
+      setIsTravelPlaying(false);
+      setTravelProgress(0);
+      setTravelPlaceName('');
+      travelOffsetRef.current = 0;
+      lastTravelStopRef.current = -1;
+      travelAnimLayerGroupRef.current?.clearLayers();
+      travelMarkerRef.current = null;
+      travelTrailRef.current = null;
+      travelHighlightRingRef.current = null;
+      return;
+    }
+
+    const firstWp = activeJourney.waypoints[0]!;
+    setTravelPlaceName(getWaypointTitle(firstWp));
+    setTravelProgress(0);
+    travelOffsetRef.current = 0;
+    lastTravelStopRef.current = 0;
+    setIsTravelPlaying(true);
+  }, [activeJourney]);
+
+  // 4c. Animate glowing traveller marker, trail & highlighted place over 12 seconds
+  useEffect(() => {
+    const map = mapRef.current;
+    const animGroup = travelAnimLayerGroupRef.current;
+    if (!mapReady || !map || !animGroup || !activeJourney) return;
+    if (activeJourney.waypoints.length < 2 || animatedRoute.points.length < 2) {
+      return;
+    }
+
+    if (!travelTrailRef.current) {
+      travelTrailRef.current = L.polyline([animatedRoute.points[0]!], {
+        color: '#ffe082',
+        weight: 5,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(animGroup);
+    }
+
+    if (!travelHighlightRingRef.current) {
+      const startWp = activeJourney.waypoints[0]!;
+      travelHighlightRingRef.current = L.marker([startWp.lat, startWp.lon], {
+        interactive: false,
+        zIndexOffset: 1080,
+        icon: L.divIcon({
+          className: 'ub-travel-ring-wrap',
+          iconSize: [44, 44],
+          iconAnchor: [22, 22],
+          html: '<div class="ub-travel-place-pulse"></div>',
+        }),
+      }).addTo(animGroup);
+    }
+
+    if (!travelMarkerRef.current) {
+      const startPt = animatedRoute.points[0]!;
+      travelMarkerRef.current = L.marker(startPt, {
+        interactive: false,
+        zIndexOffset: 1200,
+        icon: L.divIcon({
+          className: 'ub-travel-marker-wrap',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          html: '<div class="ub-travel-dot"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2L19 21l-7-4-7 4 7-19z"/></svg></div>',
+        }),
+      }).addTo(animGroup);
+    }
+
+    if (!isTravelPlaying) return;
+
+    travelStartTimeRef.current =
+      performance.now() - travelOffsetRef.current * TRAVEL_DURATION_MS;
+
+    const tick = (now: number) => {
+      const elapsed = now - travelStartTimeRef.current;
+      const t = Math.min(1, elapsed / TRAVEL_DURATION_MS);
+      travelOffsetRef.current = t;
+
+      const sample = sampleRouteAtProgress(animatedRoute, t);
+      travelMarkerRef.current?.setLatLng([sample.lat, sample.lon]);
+
+      const trailPoints = animatedRoute.points.slice(
+        0,
+        sample.reachedPointCount,
+      );
+      trailPoints.push([sample.lat, sample.lon]);
+      travelTrailRef.current?.setLatLngs(trailPoints);
+
+      const activeWp = activeJourney.waypoints[sample.activeStopIndex];
+      if (activeWp && sample.activeStopIndex !== lastTravelStopRef.current) {
+        lastTravelStopRef.current = sample.activeStopIndex;
+        const name = getWaypointTitle(activeWp);
+        setTravelPlaceName(name);
+        travelHighlightRingRef.current?.setLatLng([activeWp.lat, activeWp.lon]);
+      }
+
+      setTravelProgress(t);
+
+      if (t < 1) {
+        travelRafRef.current = requestAnimationFrame(tick);
+      } else {
+        setIsTravelPlaying(false);
+        travelRafRef.current = null;
+      }
+    };
+
+    travelRafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (travelRafRef.current !== null) {
+        cancelAnimationFrame(travelRafRef.current);
+        travelRafRef.current = null;
+      }
+    };
+  }, [mapReady, activeJourney, animatedRoute, isTravelPlaying]);
 
   // 5. Smooth camera transitions when props change (region, journey, stop, selected place)
   useEffect(() => {
@@ -2197,6 +2353,54 @@ export function RealInteractiveBibleMap({
           </button>
         </div>
       </div>
+
+      {/* Bottom-center Travelling Animation Controls (only for multi-stop routes) */}
+      {hasJourney && activeJourney && activeJourney.waypoints.length >= 2 && (
+        <div
+          className={styles.travelBar}
+          aria-label="Route travel animation controls"
+          data-testid="map-travel-bar"
+        >
+          <button
+            type="button"
+            className={styles.travelBtn}
+            onClick={() => {
+              if (travelProgress >= 0.999) {
+                travelOffsetRef.current = 0;
+                lastTravelStopRef.current = -1;
+                setTravelProgress(0);
+                setIsTravelPlaying(true);
+              } else {
+                setIsTravelPlaying((p) => !p);
+              }
+            }}
+            aria-label={
+              isTravelPlaying
+                ? 'Pause travel animation'
+                : travelProgress >= 0.999
+                  ? 'Replay travel animation'
+                  : 'Play travel animation'
+            }
+          >
+            {isTravelPlaying
+              ? '⏸ Pause'
+              : travelProgress >= 0.999
+                ? '↻ Replay'
+                : '▶ Travel'}
+          </button>
+          <div className={styles.travelMeta}>
+            <span className={styles.travelPlaceLabel}>
+              {travelPlaceName || getWaypointTitle(activeJourney.waypoints[0]!)}
+            </span>
+            <div className={styles.travelTrack} aria-hidden="true">
+              <div
+                className={styles.travelFill}
+                style={{ width: `${Math.round(travelProgress * 100)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Bottom-left Compact Legend */}
       <div className={styles.legendBox} aria-label="Map symbol legend">

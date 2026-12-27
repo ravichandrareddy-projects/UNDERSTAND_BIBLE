@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { BIBLE_BOOKS } from '../../data/bible/books';
+import { parseVoiceScriptureCommand } from '../../lib/audio/voiceRefParser';
 import styles from './VoiceNavigator.module.css';
 
 interface SpeechRecognitionInstance {
@@ -49,52 +49,37 @@ export function VoiceNavigator({
 
   const parseVoiceCommand = useCallback(
     (text: string) => {
-      const clean = text.toLowerCase().trim();
+      const action = parseVoiceScriptureCommand(text);
 
-      // Check next/prev
-      if (clean.includes('next') || clean.includes('forward')) {
+      if (action.type === 'next_chapter') {
         setFeedback('Command recognized: Next Chapter');
         setTimeout(() => {
           onNextChapter();
           onClose();
-        }, 600);
+        }, 500);
         return;
       }
-      if (clean.includes('previous') || clean.includes('back')) {
+      if (action.type === 'prev_chapter') {
         setFeedback('Command recognized: Previous Chapter');
         setTimeout(() => {
           onPrevChapter();
           onClose();
-        }, 600);
+        }, 500);
+        return;
+      }
+      if (action.type === 'navigate') {
+        setFeedback(
+          `Navigating to ${action.bookName} ${action.chapter}:${action.verse}`,
+        );
+        setTimeout(() => {
+          onNavigate(action.bookId, action.chapter, action.verse);
+          onClose();
+        }, 550);
         return;
       }
 
-      // Match Book and Chapter (:Verse)
-      // e.g. "john 3", "genesis 1:1", "psalm 23", "1 corinthians 13"
-      for (const book of BIBLE_BOOKS) {
-        const bookName = book.names.en.toLowerCase();
-        if (
-          clean.includes(bookName) ||
-          book.abbreviations.en.some((a) => clean.includes(a.toLowerCase()))
-        ) {
-          // Extract chapter and verse numbers
-          const match = clean.match(/(\d+)[:\s]*(\d*)/);
-          const ch = match && match[1] ? parseInt(match[1], 10) : 1;
-          const v = match && match[2] ? parseInt(match[2], 10) : 1;
-
-          setFeedback(
-            `Navigating to ${book.names.en} ${ch}${v > 1 ? `:${v}` : ''}`,
-          );
-          setTimeout(() => {
-            onNavigate(book.id, ch, v);
-            onClose();
-          }, 700);
-          return;
-        }
-      }
-
       setFeedback(
-        `Could not match "${text}". Try tapping one of the suggestions below.`,
+        `Could not match "${text}". Try saying "John 4:4" or tapping a suggestion below.`,
       );
     },
     [onNavigate, onNextChapter, onPrevChapter, onClose],

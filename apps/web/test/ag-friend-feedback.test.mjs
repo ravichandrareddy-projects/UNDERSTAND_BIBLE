@@ -160,3 +160,57 @@ test('Profile supports OTP signup flow and PDF/Excel study exports', () => {
   assert.ok(profile.includes('export-pdf-btn'));
   assert.ok(profile.includes('export-excel-btn'));
 });
+
+test('Map zigzag route animation, Back to Discover button, and global Voice+Audio FAB exist', () => {
+  const routeAnim = fs.readFileSync(
+    path.join(webRoot, 'components/geography/routeAnimation.ts'),
+    'utf8',
+  );
+  assert.ok(routeAnim.includes('buildZigzagLegPoints'));
+  assert.ok(routeAnim.includes('buildFullZigzagRoute'));
+  assert.ok(routeAnim.includes('sampleRouteAtProgress'));
+  assert.ok(!routeAnim.toLowerCase().includes('checkpoint'));
+
+  const realMap = fs.readFileSync(
+    path.join(webRoot, 'components/geography/RealInteractiveBibleMap.tsx'),
+    'utf8',
+  );
+  assert.ok(realMap.includes('TRAVEL_DURATION_MS = 12000'));
+  assert.ok(realMap.includes('buildFullZigzagRoute'));
+  assert.ok(realMap.includes('map-travel-bar'));
+  assert.ok(realMap.includes('keepBuffer: 1'));
+
+  const pageHeader = fs.readFileSync(
+    path.join(webRoot, 'components/layout/PageHeader.tsx'),
+    'utf8',
+  );
+  assert.ok(pageHeader.includes('Back to Discover'));
+  assert.ok(pageHeader.includes('page-back-btn'));
+
+  const fab = fs.readFileSync(
+    path.join(webRoot, 'components/reader/FloatingVoiceFab.tsx'),
+    'utf8',
+  );
+  assert.ok(fab.includes('global-voice-mic-btn'));
+  assert.ok(fab.includes('global-audio-bible-btn'));
+  assert.ok(fab.includes('ub-toggle-audio-bible'));
+
+  const shell = fs.readFileSync(
+    path.join(webRoot, 'components/layout/AppShell.tsx'),
+    'utf8',
+  );
+  assert.ok(shell.includes('FloatingVoiceFab'));
+
+  const parser = fs.readFileSync(
+    path.join(webRoot, 'lib/audio/voiceRefParser.ts'),
+    'utf8',
+  );
+  assert.ok(parser.includes('parseVoiceScriptureCommand'));
+
+  const library = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/library/page.tsx'),
+    'utf8',
+  );
+  assert.ok(library.includes('COLLECTED &amp; LOADED NOW'));
+  assert.ok(library.includes('TO COLLECT NEXT (CATALOGUED)'));
+});

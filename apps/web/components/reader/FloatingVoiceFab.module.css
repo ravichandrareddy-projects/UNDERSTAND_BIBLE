@@ -1,0 +1,189 @@
+.fabAnchor {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--bottom-nav-height, 64px) + 18px);
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.aboveUnderstand {
+  bottom: calc(var(--bottom-nav-height, 64px) + 74px);
+}
+
+@media (min-width: 1024px) {
+  .fabAnchor {
+    right: 26px;
+    bottom: 24px;
+  }
+  .aboveUnderstand {
+    bottom: 84px;
+  }
+}
+
+.audioFab {
+  position: relative;
+  pointer-events: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1.8px solid var(--color-card-border, var(--color-accent));
+  background: var(--color-card-bg, #183d32);
+  color: var(--color-link, var(--color-accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.audioFab:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--color-accent, #c5a15a);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+.micFab {
+  position: relative;
+  pointer-events: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-accent, #c5a15a);
+  background: var(--color-pill-active-bg, #183d32);
+  color: var(--color-pill-active-text, #f7f4ea);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.micFab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.micFabListening {
+  background: #b91c1c;
+  border-color: #fca5a5;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 4px rgba(239, 68, 68, 0.32),
+    0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+@keyframes voicePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.pulseRing {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid #f87171;
+  animation: voicePulse 1.35s ease-out infinite;
+  pointer-events: none;
+}
+
+.pulseRingDelay {
+  animation-delay: 0.65s;
+}
+
+.popupCard {
+  pointer-events: auto;
+  width: min(300px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
+  color: var(--color-text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popupTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-heading, var(--color-text));
+}
+
+.closeBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.transcript {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-link, var(--color-accent));
+}
+
+.statusText {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.manualForm {
+  display: flex;
+  gap: 6px;
+}
+
+.manualInput {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-card-border, var(--color-border));
+  background: var(--color-surface, var(--color-bg-elevated));
+  color: var(--color-text);
+  font-size: 12.5px;
+}
+
+.goBtn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-pill-active-border, var(--color-accent));
+  background: var(--color-pill-active-bg, var(--color-primary));
+  color: var(--color-pill-active-text, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

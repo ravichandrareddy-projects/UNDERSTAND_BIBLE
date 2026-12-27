@@ -62,23 +62,33 @@ export default function LibraryPage() {
         gap: 'var(--space-4)',
       }}
     >
+      {/* Status Banner */}
+      <div className={styles.disclaimerBanner}>
+        <strong>How Licensed Bibles work:</strong> We currently have{' '}
+        <strong>5 verified open editions loaded right now</strong> (WEB, BSB,
+        DRA 73-book, Telugu IRV, Hindi IRV). The remaining editions listed below
+        are our <strong>collection roadmap</strong> — we will collect and add
+        each one after verifying its publisher licence permission (G-LIC-1
+        default deny).
+      </div>
+
       {/* Summary Counters */}
       <div className={`${styles.grid} ${styles.grid4}`}>
         <div className={styles.featureCard}>
-          <div className={styles.featureMeta}>GLOBAL CATALOGUE INVENTORY</div>
+          <div className={styles.featureMeta}>COLLECTED &amp; LOADED NOW</div>
+          <strong style={{ fontSize: '24px' }}>5 Verified</strong>
+          <div className={styles.featureDesc}>
+            WEB, BSB, DRA (73), Telugu IRV, Hindi IRV — ready to read
+          </div>
+        </div>
+        <div className={styles.featureCard}>
+          <div className={styles.featureMeta}>TO COLLECT NEXT (CATALOGUED)</div>
           <strong style={{ fontSize: '24px' }}>
             {catalogData.summary.totalRecords.toLocaleString()}
           </strong>
           <div className={styles.featureDesc}>
-            Records across {catalogData.summary.totalLanguages.toLocaleString()}{' '}
+            Tracked across {catalogData.summary.totalLanguages.toLocaleString()}{' '}
             ISO language codes
-          </div>
-        </div>
-        <div className={styles.featureCard}>
-          <div className={styles.featureMeta}>ACTIVE PILOT CORPUS</div>
-          <strong style={{ fontSize: '24px' }}>5 Verified</strong>
-          <div className={styles.featureDesc}>
-            WEB, BSB, DRA (73), Telugu IRV, Hindi IRV
           </div>
         </div>
         <div className={styles.featureCard}>

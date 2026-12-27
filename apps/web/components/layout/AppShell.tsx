@@ -7,6 +7,7 @@ import { BottomNav } from './BottomNav';
 import { DesktopNav } from './DesktopNav';
 import { TopBar } from './TopBar';
 import { StartupSplash } from './StartupSplash';
+import { FloatingVoiceFab } from '../reader/FloatingVoiceFab';
 import styles from './AppShell.module.css';
 
 interface AppShellProps {
@@ -106,6 +107,7 @@ export function AppShell({ locale, children }: AppShellProps) {
         </main>
       </div>
       {!hideNavigation && <BottomNav locale={locale} />}
+      <FloatingVoiceFab aboveUnderstandDock={isReaderRoute} />
     </div>
   );
 }

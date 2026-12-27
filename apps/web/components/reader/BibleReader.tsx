@@ -87,6 +87,23 @@ export function BibleReader({ locale = 'en' }: BibleReaderProps) {
   const [isStudyPanelOpen, setIsStudyPanelOpen] = useState(false);
   const [isUnderstandOpen, setIsUnderstandOpen] = useState(false);
   const [isAudioOpen, setIsAudioOpen] = useState(false);
+
+  // Allow global floating Headphone button to toggle Audio Bible or open via ?audio=1
+  useEffect(() => {
+    const onToggle = () => setIsAudioOpen((v) => !v);
+    window.addEventListener('ub-toggle-audio-bible', onToggle);
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('audio') === '1') {
+        setIsAudioOpen(true);
+      }
+    } catch {
+      // Ignore query parse errors
+    }
+    return () => {
+      window.removeEventListener('ub-toggle-audio-bible', onToggle);
+    };
+  }, []);
   const [isRefsOpen, setIsRefsOpen] = useState(false);
   const [refsFocusVerse, setRefsFocusVerse] = useState<number | null>(null);
   const [isWordStudyOpen, setIsWordStudyOpen] = useState(false);
