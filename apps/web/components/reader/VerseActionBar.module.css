@@ -23,7 +23,10 @@
   }
 }
 
-:global([data-theme='glass']) .actionBar {
+:global([data-theme='glass']) .actionBar,
+:global([data-theme='royal']) .actionBar,
+:global([data-theme='candlelight']) .actionBar,
+:global([data-theme='velvet']) .actionBar {
   background-color: rgba(11, 26, 20, 0.94);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);

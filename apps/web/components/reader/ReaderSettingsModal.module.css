@@ -228,8 +228,14 @@
 
 :global([data-theme='dark']) .toolGridBtn,
 :global([data-theme='glass']) .toolGridBtn,
+:global([data-theme='royal']) .toolGridBtn,
+:global([data-theme='candlelight']) .toolGridBtn,
+:global([data-theme='velvet']) .toolGridBtn,
 :global([data-theme='dark']) .inlinePillBtn,
-:global([data-theme='glass']) .inlinePillBtn {
+:global([data-theme='glass']) .inlinePillBtn,
+:global([data-theme='royal']) .inlinePillBtn,
+:global([data-theme='candlelight']) .inlinePillBtn,
+:global([data-theme='velvet']) .inlinePillBtn {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.24);
   color: #f7f4ea;
@@ -237,15 +243,24 @@
 
 :global([data-theme='dark']) .toolGridBtnActive,
 :global([data-theme='glass']) .toolGridBtnActive,
+:global([data-theme='royal']) .toolGridBtnActive,
+:global([data-theme='candlelight']) .toolGridBtnActive,
+:global([data-theme='velvet']) .toolGridBtnActive,
 :global([data-theme='dark']) .inlinePillBtnActive,
-:global([data-theme='glass']) .inlinePillBtnActive {
+:global([data-theme='glass']) .inlinePillBtnActive,
+:global([data-theme='royal']) .inlinePillBtnActive,
+:global([data-theme='candlelight']) .inlinePillBtnActive,
+:global([data-theme='velvet']) .inlinePillBtnActive {
   background-color: #1f6f54;
   border-color: #f4d898;
   color: #ffffff;
 }
 
 :global([data-theme='dark']) .fullSettingsLink,
-:global([data-theme='glass']) .fullSettingsLink {
+:global([data-theme='glass']) .fullSettingsLink,
+:global([data-theme='royal']) .fullSettingsLink,
+:global([data-theme='candlelight']) .fullSettingsLink,
+:global([data-theme='velvet']) .fullSettingsLink {
   color: #f4d898;
 }
 
@@ -300,7 +315,10 @@
   color: var(--color-text);
 }
 
-:global([data-theme='glass']) .modal {
+:global([data-theme='glass']) .modal,
+:global([data-theme='royal']) .modal,
+:global([data-theme='candlelight']) .modal,
+:global([data-theme='velvet']) .modal {
   background: rgba(11, 24, 19, 0.86);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
@@ -308,30 +326,57 @@
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .header {
+:global([data-theme='glass']) .header,
+:global([data-theme='royal']) .header,
+:global([data-theme='candlelight']) .header,
+:global([data-theme='velvet']) .header {
   background: rgba(255, 255, 255, 0.06);
   border-bottom-color: rgba(255, 255, 255, 0.16);
 }
 
 :global([data-theme='glass']) .title,
+:global([data-theme='royal']) .title,
+:global([data-theme='candlelight']) .title,
+:global([data-theme='velvet']) .title,
 :global([data-theme='glass']) .labelRow,
-:global([data-theme='glass']) .toggleLabel {
+:global([data-theme='royal']) .labelRow,
+:global([data-theme='candlelight']) .labelRow,
+:global([data-theme='velvet']) .labelRow,
+:global([data-theme='glass']) .toggleLabel,
+:global([data-theme='royal']) .toggleLabel,
+:global([data-theme='candlelight']) .toggleLabel,
+:global([data-theme='velvet']) .toggleLabel {
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .toggleDesc {
+:global([data-theme='glass']) .toggleDesc,
+:global([data-theme='royal']) .toggleDesc,
+:global([data-theme='candlelight']) .toggleDesc,
+:global([data-theme='velvet']) .toggleDesc {
   color: rgba(247, 244, 234, 0.7);
 }
 
 :global([data-theme='glass']) .closeButton,
+:global([data-theme='royal']) .closeButton,
+:global([data-theme='candlelight']) .closeButton,
+:global([data-theme='velvet']) .closeButton,
 :global([data-theme='glass']) .sliderBtn,
-:global([data-theme='glass']) .optionBtn {
+:global([data-theme='royal']) .sliderBtn,
+:global([data-theme='candlelight']) .sliderBtn,
+:global([data-theme='velvet']) .sliderBtn,
+:global([data-theme='glass']) .optionBtn,
+:global([data-theme='royal']) .optionBtn,
+:global([data-theme='candlelight']) .optionBtn,
+:global([data-theme='velvet']) .optionBtn {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .optionBtnActive {
+:global([data-theme='glass']) .optionBtnActive,
+:global([data-theme='royal']) .optionBtnActive,
+:global([data-theme='candlelight']) .optionBtnActive,
+:global([data-theme='velvet']) .optionBtnActive {
   background: rgba(212, 175, 96, 0.28);
   border-color: rgba(244, 212, 140, 0.85);
 }

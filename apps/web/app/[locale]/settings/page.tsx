@@ -12,6 +12,7 @@ import { PageContent } from '../../../components/layout/PageContent';
 import {
   applyPaletteWithTransition,
   applyThemeWithTransition,
+  UI_PALETTE_CATALOG,
   UI_THEME_CATALOG,
   type AppThemeMode,
 } from '../../../lib/theme/themeTransition';
@@ -151,7 +152,7 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" />
       <PageContent>
-        <div style={{ maxWidth: '34rem' }}>
+        <div style={{ maxWidth: '48rem' }}>
           {/* Language Selection */}
           <div className={styles.settingGroup}>
             <div className={styles.settingLabel}>Language</div>
@@ -190,42 +191,156 @@ export default function SettingsPage() {
                 marginBlockEnd: 'var(--space-2)',
               }}
             >
-              Choose your overall interface warmth &amp; typographic heritage.
+              Choose your overall interface warmth &amp; accent heritage.
+              Applies across paper modes and adds subtle accent tints to glass
+              themes.
             </p>
-            <div className={styles.themeButtons}>
-              <button
-                type="button"
-                className={`${styles.themeBtn} ${activePalette === 'sacred' ? styles.themeBtnActive : ''}`}
-                onClick={() => handlePaletteChange('sacred')}
-              >
-                Sacred &amp; Elegant
-              </button>
-              <button
-                type="button"
-                className={`${styles.themeBtn} ${activePalette === 'heritage' ? styles.themeBtnActive : ''}`}
-                onClick={() => handlePaletteChange('heritage')}
-              >
-                Heritage
-              </button>
+            <div className={styles.paletteGrid}>
+              {UI_PALETTE_CATALOG.map((pal) => {
+                const isActive = activePalette === pal.id;
+                return (
+                  <button
+                    type="button"
+                    key={pal.id}
+                    aria-pressed={isActive}
+                    className={`${styles.paletteCard} ${isActive ? styles.paletteCardActive : ''}`}
+                    onClick={() => handlePaletteChange(pal.id)}
+                  >
+                    <div className={styles.themeCardTitleRow}>
+                      <span className={styles.themeCardName}>{pal.label}</span>
+                      {isActive && (
+                        <span className={styles.featureBadge}>✓ Active</span>
+                      )}
+                    </div>
+                    <div className={styles.swatchRow} aria-hidden="true">
+                      {pal.swatches.map((hex) => (
+                        <span
+                          key={hex}
+                          className={styles.swatchDot}
+                          style={{ backgroundColor: hex }}
+                          title={hex}
+                        />
+                      ))}
+                    </div>
+                    <span className={styles.themeCardTagline}>
+                      {pal.tagline}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Theme Modes (Curated Flagship Themes + Liquid Glass) */}
+          {/* Theme Modes (Daylight Paper + Evening Glass) */}
           <div className={styles.settingGroup}>
             <div className={styles.settingLabel}>Theme</div>
-            <div className={styles.themeButtons} style={{ flexWrap: 'wrap' }}>
-              {UI_THEME_CATALOG.map((themeDef) => (
-                <button
-                  type="button"
-                  key={themeDef.id}
-                  className={`${styles.themeBtn} ${activeTheme === themeDef.id ? styles.themeBtnActive : ''}`}
-                  onClick={() => handleThemeChange(themeDef.id)}
-                >
-                  {themeDef.isGlassSurface
-                    ? `✦ ${themeDef.label}`
-                    : themeDef.label}
-                </button>
-              ))}
+            <p
+              style={{
+                fontSize: 'var(--text-xs)',
+                color: 'var(--color-text-secondary)',
+                marginBlockEnd: 'var(--space-1)',
+              }}
+            >
+              Every theme uses high-contrast headings and readable badges across
+              Home, Geography, Explore, Profile, and Reader.
+            </p>
+
+            <div className={styles.themeGroupLabel}>Daylight &amp; Paper</div>
+            <div className={styles.themeSwatchGrid}>
+              {UI_THEME_CATALOG.filter((t) => t.category === 'daylight').map(
+                (themeDef) => {
+                  const isActive = activeTheme === themeDef.id;
+                  return (
+                    <button
+                      type="button"
+                      key={themeDef.id}
+                      aria-pressed={isActive}
+                      className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
+                      onClick={() => handleThemeChange(themeDef.id)}
+                    >
+                      <div
+                        className={styles.themePreviewBar}
+                        style={{
+                          backgroundColor: themeDef.swatchBg,
+                          color: themeDef.swatchText,
+                          borderColor: themeDef.swatchAccent,
+                        }}
+                      >
+                        <span>Aa · John 1:5</span>
+                        <span
+                          className={styles.swatchDot}
+                          style={{
+                            width: '14px',
+                            height: '14px',
+                            backgroundColor: themeDef.swatchAccent,
+                          }}
+                        />
+                      </div>
+                      <div className={styles.themeCardTitleRow}>
+                        <span className={styles.themeCardName}>
+                          {themeDef.label}
+                        </span>
+                        <span className={styles.featureBadge}>
+                          {isActive ? '✓' : themeDef.contrastNote}
+                        </span>
+                      </div>
+                      <span className={styles.themeCardTagline}>
+                        {themeDef.tagline}
+                      </span>
+                    </button>
+                  );
+                },
+              )}
+            </div>
+
+            <div className={styles.themeGroupLabel}>Evening &amp; Glass</div>
+            <div className={styles.themeSwatchGrid}>
+              {UI_THEME_CATALOG.filter((t) => t.category === 'evening').map(
+                (themeDef) => {
+                  const isActive = activeTheme === themeDef.id;
+                  return (
+                    <button
+                      type="button"
+                      key={themeDef.id}
+                      aria-pressed={isActive}
+                      className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
+                      onClick={() => handleThemeChange(themeDef.id)}
+                    >
+                      <div
+                        className={styles.themePreviewBar}
+                        style={{
+                          backgroundColor: themeDef.swatchSurface,
+                          color: themeDef.swatchText,
+                          borderColor: themeDef.swatchAccent,
+                        }}
+                      >
+                        <span>
+                          {themeDef.isGlassSurface ? '✦ ' : ''}Aa · John 1:5
+                        </span>
+                        <span
+                          className={styles.swatchDot}
+                          style={{
+                            width: '14px',
+                            height: '14px',
+                            backgroundColor: themeDef.swatchAccent,
+                          }}
+                        />
+                      </div>
+                      <div className={styles.themeCardTitleRow}>
+                        <span className={styles.themeCardName}>
+                          {themeDef.label}
+                        </span>
+                        <span className={styles.featureBadge}>
+                          {isActive ? '✓' : themeDef.contrastNote}
+                        </span>
+                      </div>
+                      <span className={styles.themeCardTagline}>
+                        {themeDef.tagline}
+                      </span>
+                    </button>
+                  );
+                },
+              )}
             </div>
           </div>
 

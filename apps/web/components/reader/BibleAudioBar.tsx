@@ -6,6 +6,11 @@ import {
   VOICE_PROFILES,
   getEditionAudioRights,
 } from '../../lib/audio/bibleAudioPolicy';
+import {
+  buildVerseSpeechText,
+  resolveSpeechLang,
+  type ReferenceAnnouncementMode,
+} from '../../lib/audio/speakVerse';
 import styles from './BibleAudioBar.module.css';
 
 interface BibleAudioBarProps {
@@ -44,9 +49,12 @@ export function BibleAudioBar({
   );
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [sleepMinutes, setSleepMinutes] = useState<number>(0); // 0 = off, -1 = end of chapter
+  const [refAnnouncementMode, setRefAnnouncementMode] =
+    useState<ReferenceAnnouncementMode>('full');
   const [systemVoices, setSystemVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoiceUri, setSelectedVoiceUri] = useState<string>('');
   const playingIndexRef = useRef<number>(0);
+  const isFirstUtteranceRef = useRef<boolean>(true);
   const timerRef = useRef<number | null>(null);
   const isMountedRef = useRef(true);
 
@@ -131,7 +139,17 @@ export function BibleAudioBar({
     }
 
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(v.text);
+    const spokenText = buildVerseSpeechText({
+      bookName,
+      chapterNumber,
+      verseNumber: v.verseNumber,
+      verseText: v.text,
+      mode: refAnnouncementMode,
+      isFirstUtterance: isFirstUtteranceRef.current,
+    });
+    isFirstUtteranceRef.current = false;
+
+    const utter = new SpeechSynthesisUtterance(spokenText);
     utter.rate = Math.min(
       2.0,
       Math.max(0.65, playbackSpeed * selectedProfile.rateMultiplier),
@@ -145,7 +163,7 @@ export function BibleAudioBar({
       utter.voice = chosenVoice;
       utter.lang = chosenVoice.lang;
     } else {
-      utter.lang = editionLanguage === 'ar' ? 'ar-SA' : 'en-US';
+      utter.lang = resolveSpeechLang(editionLanguage);
     }
 
     // Lock screen MediaSession integration
@@ -186,6 +204,7 @@ export function BibleAudioBar({
       stopPlayback();
       return;
     }
+    isFirstUtteranceRef.current = true;
     const startIdx = Math.max(
       0,
       verses.findIndex((v) => v.verseNumber >= activeVerseNumber),
@@ -313,6 +332,26 @@ export function BibleAudioBar({
                   {sp}x
                 </option>
               ))}
+            </select>
+          </label>
+
+          <label className={styles.selectLabel}>
+            <span>Read Reference</span>
+            <select
+              value={refAnnouncementMode}
+              onChange={(e) =>
+                setRefAnnouncementMode(
+                  e.target.value as ReferenceAnnouncementMode,
+                )
+              }
+              className={styles.selectInput}
+              aria-label="Announce book, chapter, and verse"
+            >
+              <option value="full">Book, Chapter &amp; Verse</option>
+              <option value="chapter-then-verse">
+                Book &amp; Chapter + Verse #
+              </option>
+              <option value="none">Verse Text Only</option>
             </select>
           </label>
 

@@ -1,26 +1,29 @@
 .card {
-  background-color: var(--color-bg-elevated);
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--color-border-subtle);
-  transition: box-shadow var(--transition-fast);
+  border: 1px solid var(--color-card-border, var(--color-border-subtle));
+  transition:
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .card:hover {
   box-shadow: var(--shadow-md);
+  border-color: var(--color-card-hover-border, var(--color-border));
 }
 .interactive {
   cursor: pointer;
 }
 .interactive:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
 .cardTitle {
   font-family: var(--font-sans);
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-heading, var(--color-text));
   margin-block-end: var(--space-2);
 }
 .cardDescription {
@@ -29,21 +32,27 @@
   line-height: var(--leading-relaxed);
 }
 
-:global([data-theme='glass']) .card {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.24);
+:global([data-theme='glass']) .card,
+:global([data-theme='royal']) .card,
+:global([data-theme='candlelight']) .card,
+:global([data-theme='velvet']) .card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
   backdrop-filter: blur(22px) saturate(155%);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
   box-shadow:
     0 12px 34px rgba(0, 0, 0, 0.44),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-    inset 0 24px 48px rgba(255, 255, 255, 0.06);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 24px 48px rgba(255, 255, 255, 0.05);
 }
 
-:global([data-theme='glass']) .card:hover {
-  border-color: rgba(255, 255, 255, 0.5);
+:global([data-theme='glass']) .card:hover,
+:global([data-theme='royal']) .card:hover,
+:global([data-theme='candlelight']) .card:hover,
+:global([data-theme='velvet']) .card:hover {
+  border-color: var(--color-card-hover-border);
   box-shadow:
     0 16px 42px rgba(0, 0, 0, 0.52),
-    0 0 24px rgba(255, 255, 255, 0.12),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.56);
+    0 0 24px rgba(255, 255, 255, 0.1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
 }

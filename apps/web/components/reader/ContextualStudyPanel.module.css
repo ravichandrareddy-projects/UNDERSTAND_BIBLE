@@ -222,7 +222,10 @@
   color: var(--color-text);
 }
 
-:global([data-theme='glass']) .drawer {
+:global([data-theme='glass']) .drawer,
+:global([data-theme='royal']) .drawer,
+:global([data-theme='candlelight']) .drawer,
+:global([data-theme='velvet']) .drawer {
   background: rgba(10, 22, 17, 0.95);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
@@ -231,39 +234,75 @@
 }
 
 :global([data-theme='glass']) .drawerHeader,
+:global([data-theme='royal']) .drawerHeader,
+:global([data-theme='candlelight']) .drawerHeader,
+:global([data-theme='velvet']) .drawerHeader,
 :global([data-theme='glass']) .tabsStrip,
-:global([data-theme='glass']) .swipeHint {
+:global([data-theme='royal']) .tabsStrip,
+:global([data-theme='candlelight']) .tabsStrip,
+:global([data-theme='velvet']) .tabsStrip,
+:global([data-theme='glass']) .swipeHint,
+:global([data-theme='royal']) .swipeHint,
+:global([data-theme='candlelight']) .swipeHint,
+:global([data-theme='velvet']) .swipeHint {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.16);
   color: rgba(247, 244, 234, 0.78);
 }
 
 :global([data-theme='glass']) .headerTitle,
+:global([data-theme='royal']) .headerTitle,
+:global([data-theme='candlelight']) .headerTitle,
+:global([data-theme='velvet']) .headerTitle,
 :global([data-theme='glass']) .sectionHeading,
-:global([data-theme='glass']) .valueText {
+:global([data-theme='royal']) .sectionHeading,
+:global([data-theme='candlelight']) .sectionHeading,
+:global([data-theme='velvet']) .sectionHeading,
+:global([data-theme='glass']) .valueText,
+:global([data-theme='royal']) .valueText,
+:global([data-theme='candlelight']) .valueText,
+:global([data-theme='velvet']) .valueText {
   color: #ffffff;
 }
 
 :global([data-theme='glass']) .closeButton,
-:global([data-theme='glass']) .panelTab {
+:global([data-theme='royal']) .closeButton,
+:global([data-theme='candlelight']) .closeButton,
+:global([data-theme='velvet']) .closeButton,
+:global([data-theme='glass']) .panelTab,
+:global([data-theme='royal']) .panelTab,
+:global([data-theme='candlelight']) .panelTab,
+:global([data-theme='velvet']) .panelTab {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .panelTabActive {
+:global([data-theme='glass']) .panelTabActive,
+:global([data-theme='royal']) .panelTabActive,
+:global([data-theme='candlelight']) .panelTabActive,
+:global([data-theme='velvet']) .panelTabActive {
   background: rgba(212, 175, 96, 0.28);
   border-color: rgba(244, 212, 140, 0.85);
 }
 
-:global([data-theme='glass']) .sectionCard {
+:global([data-theme='glass']) .sectionCard,
+:global([data-theme='royal']) .sectionCard,
+:global([data-theme='candlelight']) .sectionCard,
+:global([data-theme='velvet']) .sectionCard {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 :global([data-theme='glass']) .tagPill,
-:global([data-theme='glass']) .scripturePill {
+:global([data-theme='royal']) .tagPill,
+:global([data-theme='candlelight']) .tagPill,
+:global([data-theme='velvet']) .tagPill,
+:global([data-theme='glass']) .scripturePill,
+:global([data-theme='royal']) .scripturePill,
+:global([data-theme='candlelight']) .scripturePill,
+:global([data-theme='velvet']) .scripturePill {
   background: rgba(212, 175, 96, 0.2);
   border-color: rgba(244, 212, 140, 0.5);
   color: #f4d898;

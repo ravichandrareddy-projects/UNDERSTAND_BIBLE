@@ -19,6 +19,7 @@ interface ExploreItem {
   key: string;
   titleOverride?: string;
   descOverride?: string;
+  badgeLabel?: string;
   icon: string;
   href: string;
   highlights: ExploreTopicHighlight[];
@@ -27,10 +28,13 @@ interface ExploreItem {
 const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'people',
+    badgeLabel: '180+ People',
     icon: '👥',
     href: '/people',
     highlights: [
       { label: 'People Directory (180+ Indexed)', href: '/people' },
+      { label: 'Family Relations & Parents/Children', href: '/people' },
+      { label: 'Biblical Map Appearances', href: '/geography' },
       {
         label: 'King David · Prophet Isaiah · Nicodemus',
         href: '/read?book=JHN&chapter=3&verse=1',
@@ -40,6 +44,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'vamsavali',
     titleOverride: 'Genealogy',
+    badgeLabel: '2 Distinct Accounts',
     descOverride:
       'Explore royal dynasties, patriarchs, Matthew 1 & Luke 3 family trees',
     icon: '🌳',
@@ -55,6 +60,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   },
   {
     key: 'geography',
+    badgeLabel: 'Interactive Map',
     icon: '🗺',
     href: '/geography',
     highlights: [
@@ -68,6 +74,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   },
   {
     key: 'timeline',
+    badgeLabel: 'Alternate Dates',
     icon: '⏳',
     href: '/timeline',
     highlights: [
@@ -78,6 +85,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'culture',
     titleOverride: 'Culture & Daily Life',
+    badgeLabel: 'Historical Context',
     descOverride:
       'Ancient feasts, coins, weights, shepherd tools & Greco-Roman customs',
     icon: '🏺',
@@ -93,6 +101,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'concordance',
     titleOverride: 'Bible Concordance',
+    badgeLabel: 'Hebrew & Greek',
     descOverride:
       'Search exact words & Hebrew/Greek Strong’s roots across Scripture',
     icon: '🔎',
@@ -105,6 +114,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'commentaries',
     titleOverride: 'Commentaries',
+    badgeLabel: 'Public Domain',
     descOverride:
       'Classic Public Domain commentators (Henry, Augustine, Spurgeon, Aquinas)',
     icon: '📚',
@@ -123,6 +133,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'perspectives',
     titleOverride: 'Different Interpretations',
+    badgeLabel: 'Compare Views',
     descOverride:
       'Compare Catholic, Orthodox, Reformed & historic Christian views fairly',
     icon: '⚖️',
@@ -138,6 +149,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'qa',
     titleOverride: 'Bible Q & A',
+    badgeLabel: 'Citation-Backed',
     descOverride:
       'Citation-grounded answers on canon, manuscripts, history & tough questions',
     icon: '❓',
@@ -150,6 +162,7 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   {
     key: 'library',
     titleOverride: 'Licensed Bibles Collection',
+    badgeLabel: '1,590 Editions',
     descOverride:
       'Browse 1,590 catalogued translations, open offline rights & API plans',
     icon: '🏛',
@@ -161,18 +174,24 @@ const EXPLORE_ITEMS: ExploreItem[] = [
   },
   {
     key: 'videos',
-    titleOverride: 'Bible Study Videos',
+    titleOverride: 'Bible Study Videos & Trusted Resources',
+    badgeLabel: 'Fortis+ · Winger · Exp.',
     descOverride:
-      'Curated English, Telugu & Hindi video overviews and archaeology talks',
+      'Curated English, Telugu & Hindi video overviews plus trusted ministry links',
     icon: '🎬',
     href: '/videos',
     highlights: [
+      {
+        label: 'Trusted Resources (Fortis+, Mike Winger, Expedition Bible)',
+        href: '/videos#trusted-resources',
+      },
       { label: 'Book Overviews & Biblical Word Studies', href: '/videos' },
     ],
   },
   {
     key: 'wallpapers',
     titleOverride: 'Word of the Day Wallpapers',
+    badgeLabel: 'Phone & Desktop',
     descOverride:
       'Create & apply custom phone/desktop wallpapers in Normal or Glass styles',
     icon: '🖼',
@@ -315,10 +334,23 @@ export default function ExplorePage() {
                 }}
               >
                 <div
-                  style={{ fontSize: '2rem', marginBlockEnd: 'var(--space-3)' }}
-                  aria-hidden="true"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                    flexWrap: 'wrap',
+                    marginBlockEnd: 'var(--space-3)',
+                  }}
                 >
-                  {item.icon}
+                  <div style={{ fontSize: '2rem' }} aria-hidden="true">
+                    {item.icon}
+                  </div>
+                  {item.badgeLabel && (
+                    <span className={styles.featureBadge}>
+                      {item.badgeLabel}
+                    </span>
+                  )}
                 </div>
                 <CardTitle>{displayTitle}</CardTitle>
                 <CardDescription>{displayDesc}</CardDescription>
@@ -334,6 +366,17 @@ export default function ExplorePage() {
                       gap: '8px',
                     }}
                   >
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        color: 'var(--color-text-muted)',
+                      }}
+                    >
+                      What&apos;s inside
+                    </span>
                     {item.highlights.map((hl) => (
                       <Link
                         key={hl.label}

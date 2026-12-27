@@ -14,8 +14,13 @@ import {
   isCloudSupabaseConfigured,
   isSafeDesktopLoopbackUrl,
   loadAuthSession,
+  OTP_LENGTH,
+  requestSignupOtp,
+  resendSignupOtp,
   saveAuthSession,
   signInWithCredentials,
+  verifySignupOtp,
+  type PendingSignupOtp,
   type UserProfileSession,
 } from '../../../lib/auth/authClient';
 import {
@@ -29,6 +34,11 @@ import {
   exportLocalStudyBackup,
   importLocalStudyBackup,
 } from '../../../lib/progress/bibleProgress';
+import {
+  buildStudyExportSnapshot,
+  exportStudyWorkbookXlsx,
+  openStudyReportPdf,
+} from '../../../lib/progress/studyExport';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
 import styles from '../../../components/pages/pages.module.css';
@@ -46,11 +56,21 @@ export default function ProfilePage() {
   const [nameInput, setNameInput] = useState('');
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
+  const [pendingOtp, setPendingOtp] = useState<PendingSignupOtp | null>(null);
+  const [otpInput, setOtpInput] = useState('');
+  const [devPreviewOtp, setDevPreviewOtp] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [desktopCallbackUrl, setDesktopCallbackUrl] = useState<string | null>(
     null,
   );
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const id = window.setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [resendCooldown]);
 
   const [stats, setStats] = useState({
     chaptersDone: 0,
@@ -107,11 +127,51 @@ export default function ProfilePage() {
     e.preventDefault();
     setBusy(true);
     setStatusMessage(null);
+
+    if (authMode === 'signup') {
+      if (!pendingOtp) {
+        const res = await requestSignupOtp({
+          name: nameInput,
+          email: emailInput,
+          password: passwordInput,
+        });
+        setBusy(false);
+        setStatusMessage(res.message);
+        if (res.ok && res.pending) {
+          setPendingOtp(res.pending);
+          setOtpInput('');
+          setDevPreviewOtp(res.devPreviewCode ?? null);
+          setResendCooldown(60);
+        }
+        return;
+      }
+
+      const verifyRes = await verifySignupOtp({
+        pending: pendingOtp,
+        code: otpInput,
+      });
+      setBusy(false);
+      setStatusMessage(verifyRes.message);
+      if (verifyRes.ok && verifyRes.session) {
+        setSession(verifyRes.session);
+        setPendingOtp(null);
+        setOtpInput('');
+        setDevPreviewOtp(null);
+        setPasswordInput('');
+        if (desktopCallbackUrl) {
+          redirectToDesktopCallback(verifyRes.session);
+        }
+      } else if (verifyRes.pending) {
+        setPendingOtp(verifyRes.pending);
+      }
+      return;
+    }
+
     const result = await signInWithCredentials({
       email: emailInput,
       password: passwordInput,
       name: nameInput,
-      mode: authMode,
+      mode: 'signin',
     });
     setBusy(false);
     setStatusMessage(result.message);
@@ -121,6 +181,19 @@ export default function ProfilePage() {
       if (desktopCallbackUrl) {
         redirectToDesktopCallback(result.session);
       }
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!pendingOtp || resendCooldown > 0) return;
+    setBusy(true);
+    const res = await resendSignupOtp(pendingOtp);
+    setBusy(false);
+    setPendingOtp(res.pending);
+    setDevPreviewOtp(res.devPreviewCode ?? null);
+    setStatusMessage(res.message);
+    if (res.ok) {
+      setResendCooldown(60);
     }
   };
 
@@ -172,9 +245,37 @@ export default function ProfilePage() {
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      setStatusMessage('Downloaded personal study export.');
+      setStatusMessage('Downloaded full backup file (.json).');
     } catch {
       setStatusMessage('Unable to export study data.');
+    }
+  };
+
+  const handleExportExcel = async () => {
+    try {
+      const snapshot = buildStudyExportSnapshot(
+        session ? { name: session.name, email: session.email } : undefined,
+      );
+      const fileName = await exportStudyWorkbookXlsx(snapshot);
+      setStatusMessage(`Downloaded Excel workbook: ${fileName}`);
+    } catch {
+      setStatusMessage('Unable to generate Excel (.xlsx) export.');
+    }
+  };
+
+  const handleExportPdf = () => {
+    try {
+      const snapshot = buildStudyExportSnapshot(
+        session ? { name: session.name, email: session.email } : undefined,
+      );
+      const opened = openStudyReportPdf(snapshot);
+      setStatusMessage(
+        opened
+          ? 'Opened print-ready Study Report — choose "Save as PDF" in your print dialog.'
+          : 'Unable to open PDF print view.',
+      );
+    } catch {
+      setStatusMessage('Unable to generate PDF study report.');
     }
   };
 
@@ -283,6 +384,7 @@ export default function ProfilePage() {
                   {session.syncMode === 'cloud-supabase'
                     ? 'Cloud Database'
                     : 'Device Profile'}
+                  {session.emailVerified ? ' · ✓ Email Verified' : ''}
                 </div>
 
                 <div className={`${styles.grid} ${styles.grid3}`}>
@@ -375,16 +477,24 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     className={`${styles.tab} ${authMode === 'signin' ? styles.tabActive : ''}`}
-                    onClick={() => setAuthMode('signin')}
+                    onClick={() => {
+                      setAuthMode('signin');
+                      setPendingOtp(null);
+                      setDevPreviewOtp(null);
+                      setStatusMessage(null);
+                    }}
                   >
                     Sign In
                   </button>
                   <button
                     type="button"
                     className={`${styles.tab} ${authMode === 'signup' ? styles.tabActive : ''}`}
-                    onClick={() => setAuthMode('signup')}
+                    onClick={() => {
+                      setAuthMode('signup');
+                      setStatusMessage(null);
+                    }}
                   >
-                    Create Account
+                    Create Account (OTP)
                   </button>
                 </div>
 
@@ -394,63 +504,156 @@ export default function ProfilePage() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
-                    maxWidth: '400px',
+                    maxWidth: '420px',
                   }}
                 >
-                  {authMode === 'signup' && (
-                    <input
-                      type="text"
-                      className={styles.searchInput}
-                      style={{ paddingInlineStart: '14px' }}
-                      value={nameInput}
-                      onChange={(e) => setNameInput(e.target.value)}
-                      placeholder="Full Name (e.g. Ravi)"
-                      aria-label="Full Name"
-                    />
+                  {authMode === 'signup' && pendingOtp ? (
+                    <>
+                      <div className={styles.statusNotice} role="status">
+                        Verification code requested for{' '}
+                        <strong>{pendingOtp.email}</strong>.
+                        {devPreviewOtp && (
+                          <div style={{ marginTop: '6px' }}>
+                            Local Preview OTP:{' '}
+                            <strong
+                              data-testid="otp-preview-code"
+                              style={{
+                                letterSpacing: '0.2em',
+                                fontSize: '15px',
+                              }}
+                            >
+                              {devPreviewOtp}
+                            </strong>
+                          </div>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={OTP_LENGTH}
+                        required
+                        className={styles.searchInput}
+                        style={{
+                          paddingInlineStart: '14px',
+                          letterSpacing: '0.25em',
+                          fontWeight: 700,
+                        }}
+                        value={otpInput}
+                        onChange={(e) =>
+                          setOtpInput(
+                            e.target.value
+                              .replace(/\D/g, '')
+                              .slice(0, OTP_LENGTH),
+                          )
+                        }
+                        placeholder="Enter 6-digit OTP code"
+                        aria-label="6-digit OTP verification code"
+                        data-testid="profile-otp-input"
+                      />
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: '8px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <button
+                          type="submit"
+                          disabled={busy || otpInput.length !== OTP_LENGTH}
+                          className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                          data-testid="profile-verify-otp-btn"
+                        >
+                          Verify &amp; Create Account
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busy || resendCooldown > 0}
+                          className={styles.themeBtn}
+                          onClick={handleResendOtp}
+                        >
+                          {resendCooldown > 0
+                            ? `Resend in ${resendCooldown}s`
+                            : 'Resend Code'}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.themeBtn}
+                          onClick={() => {
+                            setPendingOtp(null);
+                            setDevPreviewOtp(null);
+                            setOtpInput('');
+                            setStatusMessage(null);
+                          }}
+                        >
+                          Change Email
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {authMode === 'signup' && (
+                        <input
+                          type="text"
+                          className={styles.searchInput}
+                          style={{ paddingInlineStart: '14px' }}
+                          value={nameInput}
+                          onChange={(e) => setNameInput(e.target.value)}
+                          placeholder="Full Name (e.g. Ravi)"
+                          aria-label="Full Name"
+                        />
+                      )}
+                      <input
+                        type="email"
+                        required
+                        className={styles.searchInput}
+                        style={{ paddingInlineStart: '14px' }}
+                        value={emailInput}
+                        onChange={(e) => setEmailInput(e.target.value)}
+                        placeholder="Email address"
+                        aria-label="Email address"
+                        data-testid="profile-email-input"
+                      />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        className={styles.searchInput}
+                        style={{ paddingInlineStart: '14px' }}
+                        value={passwordInput}
+                        onChange={(e) => setPasswordInput(e.target.value)}
+                        placeholder="Password (6+ characters)"
+                        aria-label="Password"
+                        data-testid="profile-password-input"
+                      />
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: '10px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <button
+                          type="submit"
+                          disabled={busy}
+                          className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                          data-testid="profile-submit-btn"
+                        >
+                          {authMode === 'signin'
+                            ? 'Sign In'
+                            : 'Send Verification Code (OTP)'}
+                        </button>
+                        <Link
+                          href="/settings"
+                          locale={locale}
+                          className={styles.themeBtn}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          Go to Settings
+                        </Link>
+                      </div>
+                    </>
                   )}
-                  <input
-                    type="email"
-                    required
-                    className={styles.searchInput}
-                    style={{ paddingInlineStart: '14px' }}
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="Email address"
-                    aria-label="Email address"
-                    data-testid="profile-email-input"
-                  />
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    className={styles.searchInput}
-                    style={{ paddingInlineStart: '14px' }}
-                    value={passwordInput}
-                    onChange={(e) => setPasswordInput(e.target.value)}
-                    placeholder="Password (6+ characters)"
-                    aria-label="Password"
-                    data-testid="profile-password-input"
-                  />
-                  <div
-                    style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}
-                  >
-                    <button
-                      type="submit"
-                      disabled={busy}
-                      className={`${styles.themeBtn} ${styles.themeBtnActive}`}
-                      data-testid="profile-submit-btn"
-                    >
-                      {authMode === 'signin' ? 'Sign In' : 'Create Account'}
-                    </button>
-                    <Link
-                      href="/settings"
-                      locale={locale}
-                      className={styles.themeBtn}
-                      style={{ textDecoration: 'none' }}
-                    >
-                      Go to Settings
-                    </Link>
-                  </div>
                 </form>
               </div>
             )}
@@ -470,23 +673,40 @@ export default function ProfilePage() {
           <section className={styles.featurePanel}>
             <h3 className={styles.featurePanelTitle}>Study Data Utility</h3>
             <p className={styles.featurePanelDesc}>
-              Export or restore your bookmarks, plans, highlights, and reading
-              history as a single file.
+              Export your bookmarks, plans, highlights, and reading history as a
+              formatted PDF report, multi-sheet Excel workbook (.xlsx), or full
+              JSON backup for restore.
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                onClick={handleExportPdf}
+                data-testid="export-pdf-btn"
+              >
+                Export PDF Report
+              </button>
+              <button
+                type="button"
+                className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                onClick={handleExportExcel}
+                data-testid="export-excel-btn"
+              >
+                Export Excel (.xlsx)
+              </button>
               <button
                 type="button"
                 className={styles.themeBtn}
                 onClick={handleExportData}
               >
-                Download Data File (.json)
+                Backup File (.json)
               </button>
               <button
                 type="button"
                 className={styles.themeBtn}
                 onClick={() => fileInputRef.current?.click()}
               >
-                Import Data File
+                Import Backup (.json)
               </button>
               <input
                 ref={fileInputRef}

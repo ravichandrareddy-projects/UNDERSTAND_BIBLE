@@ -231,7 +231,10 @@
   color: var(--color-text);
 }
 
-:global([data-theme='glass']) .drawer {
+:global([data-theme='glass']) .drawer,
+:global([data-theme='royal']) .drawer,
+:global([data-theme='candlelight']) .drawer,
+:global([data-theme='velvet']) .drawer {
   background: rgba(10, 22, 17, 0.95);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
@@ -239,56 +242,98 @@
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .drawerHeader {
+:global([data-theme='glass']) .drawerHeader,
+:global([data-theme='royal']) .drawerHeader,
+:global([data-theme='candlelight']) .drawerHeader,
+:global([data-theme='velvet']) .drawerHeader {
   background: rgba(255, 255, 255, 0.06);
   border-bottom-color: rgba(255, 255, 255, 0.16);
 }
 
 :global([data-theme='glass']) .headerTitle,
+:global([data-theme='royal']) .headerTitle,
+:global([data-theme='candlelight']) .headerTitle,
+:global([data-theme='velvet']) .headerTitle,
 :global([data-theme='glass']) .sectionHeading,
+:global([data-theme='royal']) .sectionHeading,
+:global([data-theme='candlelight']) .sectionHeading,
+:global([data-theme='velvet']) .sectionHeading,
 :global([data-theme='glass']) .rereadCallout strong,
-:global([data-theme='glass']) .bulletList {
+:global([data-theme='royal']) .rereadCallout strong,
+:global([data-theme='candlelight']) .rereadCallout strong,
+:global([data-theme='velvet']) .rereadCallout strong,
+:global([data-theme='glass']) .bulletList,
+:global([data-theme='royal']) .bulletList,
+:global([data-theme='candlelight']) .bulletList,
+:global([data-theme='velvet']) .bulletList {
   color: #ffffff;
 }
 
 :global([data-theme='glass']) .closeButton,
-:global([data-theme='glass']) .actionPill {
+:global([data-theme='royal']) .closeButton,
+:global([data-theme='candlelight']) .closeButton,
+:global([data-theme='velvet']) .closeButton,
+:global([data-theme='glass']) .actionPill,
+:global([data-theme='royal']) .actionPill,
+:global([data-theme='candlelight']) .actionPill,
+:global([data-theme='velvet']) .actionPill {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .rereadCallout {
+:global([data-theme='glass']) .rereadCallout,
+:global([data-theme='royal']) .rereadCallout,
+:global([data-theme='candlelight']) .rereadCallout,
+:global([data-theme='velvet']) .rereadCallout {
   background: rgba(212, 175, 96, 0.16);
   border-color: rgba(244, 212, 140, 0.45);
   color: rgba(255, 255, 255, 0.92);
 }
 
-:global([data-theme='glass']) .tabsRow {
+:global([data-theme='glass']) .tabsRow,
+:global([data-theme='royal']) .tabsRow,
+:global([data-theme='candlelight']) .tabsRow,
+:global([data-theme='velvet']) .tabsRow {
   border-bottom-color: rgba(255, 255, 255, 0.18);
 }
 
-:global([data-theme='glass']) .tabBtn {
+:global([data-theme='glass']) .tabBtn,
+:global([data-theme='royal']) .tabBtn,
+:global([data-theme='candlelight']) .tabBtn,
+:global([data-theme='velvet']) .tabBtn {
   color: rgba(255, 255, 255, 0.68);
 }
 
-:global([data-theme='glass']) .tabBtnActive {
+:global([data-theme='glass']) .tabBtnActive,
+:global([data-theme='royal']) .tabBtnActive,
+:global([data-theme='candlelight']) .tabBtnActive,
+:global([data-theme='velvet']) .tabBtnActive {
   color: #f4d898;
   border-bottom-color: #f4d898;
 }
 
-:global([data-theme='glass']) .sectionCard {
+:global([data-theme='glass']) .sectionCard,
+:global([data-theme='royal']) .sectionCard,
+:global([data-theme='candlelight']) .sectionCard,
+:global([data-theme='velvet']) .sectionCard {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-:global([data-theme='glass']) .citationAnchor {
+:global([data-theme='glass']) .citationAnchor,
+:global([data-theme='royal']) .citationAnchor,
+:global([data-theme='candlelight']) .citationAnchor,
+:global([data-theme='velvet']) .citationAnchor {
   background: rgba(212, 175, 96, 0.22);
   color: #f4d898;
 }
 
-:global([data-theme='glass']) .devBadge {
+:global([data-theme='glass']) .devBadge,
+:global([data-theme='royal']) .devBadge,
+:global([data-theme='candlelight']) .devBadge,
+:global([data-theme='velvet']) .devBadge {
   background: rgba(212, 175, 96, 0.2);
   border-color: rgba(244, 212, 140, 0.55);
   color: #f4d898;

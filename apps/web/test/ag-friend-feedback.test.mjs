@@ -1,0 +1,162 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const webRoot = path.resolve(__dirname, '..');
+
+test('All flagship themes define WCAG semantic contrast tokens', () => {
+  const tokens = fs.readFileSync(
+    path.join(webRoot, 'styles', 'tokens.css'),
+    'utf8',
+  );
+  for (const theme of [
+    'sacred',
+    'dark',
+    'sepia',
+    'glass',
+    'royal',
+    'dawn',
+    'candlelight',
+    'velvet',
+  ]) {
+    assert.ok(
+      tokens.includes(`'${theme}'`),
+      `tokens.css includes theme/palette ${theme}`,
+    );
+  }
+  for (const tok of [
+    '--color-heading:',
+    '--color-link:',
+    '--color-card-bg:',
+    '--color-badge-text:',
+    '--color-conf-high-text:',
+    '--color-conf-probable-text:',
+    '--color-conf-candidate-text:',
+  ]) {
+    assert.ok(tokens.includes(tok), `tokens.css defines ${tok}`);
+  }
+});
+
+test('Key CSS modules cover royal, candlelight, and velvet alongside glass', () => {
+  const modules = [
+    'app/[locale]/today/today.module.css',
+    'app/[locale]/geography/geography.module.css',
+    'components/pages/pages.module.css',
+    'components/ui/Card.module.css',
+    'components/ui/Tabs.module.css',
+    'components/ui/Button.module.css',
+    'components/reader/BibleAudioBar.module.css',
+  ];
+  for (const rel of modules) {
+    const css = fs.readFileSync(path.join(webRoot, rel), 'utf8');
+    assert.ok(
+      css.includes("data-theme='royal'") &&
+        css.includes("data-theme='candlelight'") &&
+        css.includes("data-theme='velvet'"),
+      `${rel} handles royal, candlelight, and velvet themes`,
+    );
+  }
+});
+
+test('Settings page renders visual palette & theme swatch pickers', () => {
+  const settings = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/settings/page.tsx'),
+    'utf8',
+  );
+  assert.ok(settings.includes('UI_PALETTE_CATALOG'));
+  assert.ok(settings.includes('Daylight &amp; Paper'));
+  assert.ok(settings.includes('Evening &amp; Glass'));
+  assert.ok(settings.includes('Aa · John 1:5'));
+});
+
+test('Daily verse context and voice readout are wired on Today and Audio Bar', () => {
+  const dailyWords = fs.readFileSync(
+    path.join(webRoot, 'data/bible/dailyWords.ts'),
+    'utf8',
+  );
+  assert.ok(dailyWords.includes('resolveDailyVerseContext'));
+  assert.ok(dailyWords.includes('historicalSetting'));
+  assert.ok(dailyWords.includes('passageContext'));
+  assert.ok(dailyWords.includes('crossRefs'));
+
+  const today = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/today/page.tsx'),
+    'utf8',
+  );
+  assert.ok(today.includes('daily-verse-context-card'));
+  assert.ok(today.includes('daily-verse-voice-btn'));
+  assert.ok(today.includes('speakDailyVerse'));
+
+  const audioBar = fs.readFileSync(
+    path.join(webRoot, 'components/reader/BibleAudioBar.tsx'),
+    'utf8',
+  );
+  assert.ok(audioBar.includes('buildVerseSpeechText'));
+  assert.ok(audioBar.includes('Book, Chapter &amp; Verse'));
+
+  const speakHelper = fs.readFileSync(
+    path.join(webRoot, 'lib/audio/speakVerse.ts'),
+    'utf8',
+  );
+  assert.ok(speakHelper.includes('getEditionAudioRights'));
+  assert.ok(
+    speakHelper.includes(
+      'chapter ${params.chapterNumber}, verse ${params.verseNumber}',
+    ),
+  );
+});
+
+test('Trusted Resources dataset includes Fortis+, Mike Winger, and Expedition Bible', () => {
+  const trusted = fs.readFileSync(
+    path.join(webRoot, 'data/study/trustedResources.ts'),
+    'utf8',
+  );
+  assert.ok(trusted.includes('https://fortisplus.org/'));
+  assert.ok(trusted.includes('https://www.youtube.com/@MikeWinger'));
+  assert.ok(trusted.includes('https://www.youtube.com/@ExpeditionBible'));
+  assert.ok(trusted.includes('TRUSTED_RESOURCES_DISCLAIMER'));
+
+  const videos = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/videos/page.tsx'),
+    'utf8',
+  );
+  assert.ok(videos.includes('trusted-resources-section'));
+});
+
+test('Geography hides redundant Route Status tab when person has no curated route', () => {
+  const geo = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/geography/page.tsx'),
+    'utf8',
+  );
+  assert.ok(geo.includes('showJourneysTab'));
+  assert.ok(!geo.includes('Route Status`'));
+});
+
+test('Profile supports OTP signup flow and PDF/Excel study exports', () => {
+  const auth = fs.readFileSync(
+    path.join(webRoot, 'lib/auth/authClient.ts'),
+    'utf8',
+  );
+  assert.ok(auth.includes('requestSignupOtp'));
+  assert.ok(auth.includes('verifySignupOtp'));
+  assert.ok(auth.includes('resendSignupOtp'));
+
+  const exporter = fs.readFileSync(
+    path.join(webRoot, 'lib/progress/studyExport.ts'),
+    'utf8',
+  );
+  assert.ok(exporter.includes('exportStudyWorkbookXlsx'));
+  assert.ok(exporter.includes('openStudyReportPdf'));
+  assert.ok(exporter.includes('write-excel-file/browser'));
+
+  const profile = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/profile/page.tsx'),
+    'utf8',
+  );
+  assert.ok(profile.includes('profile-otp-input'));
+  assert.ok(profile.includes('export-pdf-btn'));
+  assert.ok(profile.includes('export-excel-btn'));
+});

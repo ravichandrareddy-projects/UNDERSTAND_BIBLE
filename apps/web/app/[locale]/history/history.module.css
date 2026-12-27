@@ -62,7 +62,10 @@
     box-shadow 0.2s ease;
 }
 
-:global([data-theme='glass']) .dateGroup {
+:global([data-theme='glass']) .dateGroup,
+:global([data-theme='royal']) .dateGroup,
+:global([data-theme='candlelight']) .dateGroup,
+:global([data-theme='velvet']) .dateGroup {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(18px);
@@ -140,7 +143,10 @@
   background: var(--color-bg-elevated);
 }
 
-:global([data-theme='glass']) .tableWrap {
+:global([data-theme='glass']) .tableWrap,
+:global([data-theme='royal']) .tableWrap,
+:global([data-theme='candlelight']) .tableWrap,
+:global([data-theme='velvet']) .tableWrap {
   background: rgba(8, 18, 14, 0.36);
 }
 
@@ -245,7 +251,10 @@
   white-space: nowrap;
 }
 
-:global([data-theme='glass']) .readActionLink {
+:global([data-theme='glass']) .readActionLink,
+:global([data-theme='royal']) .readActionLink,
+:global([data-theme='candlelight']) .readActionLink,
+:global([data-theme='velvet']) .readActionLink {
   color: #f4d898;
 }
 

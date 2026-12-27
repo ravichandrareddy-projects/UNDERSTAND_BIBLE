@@ -3,6 +3,20 @@ import { getEdition } from './editions';
 import { getChapterContent } from './fixtures';
 import type { Locale } from '../../i18n/config';
 
+export interface DailyVerseCrossRef {
+  label: string;
+  bookId: 'GEN' | 'JHN' | 'PSA' | 'ISA' | 'ROM' | 'HEB' | 'EXO' | 'EPH';
+  chapter: number;
+  verse: number;
+}
+
+export interface DailyVerseContext {
+  historicalSetting: string;
+  passageContext: string;
+  keyThemeNote: string;
+  crossRefs: DailyVerseCrossRef[];
+}
+
 export interface DailyWordSeed {
   id: string;
   word: Partial<Record<Locale, string>> & {
@@ -18,6 +32,7 @@ export interface DailyWordSeed {
   bookId: 'GEN' | 'JHN' | 'PSA';
   chapterNumber: number;
   verseNumber: number;
+  context?: DailyVerseContext;
 }
 
 export interface ResolvedDailyWord {
@@ -33,8 +48,10 @@ export interface ResolvedDailyWord {
   editionId: string;
   editionName: string;
   editionCode: string;
+  editionLanguage: string;
   licenseLabel: string;
   dayIndex: number;
+  context: DailyVerseContext;
 }
 
 /**
@@ -445,6 +462,129 @@ export function getLocaleDefaultEditionId(locale: Locale): string {
 }
 
 /**
+ * Returns editorial historical & literary context anchored to each chapter/verse
+ * (strictly separated from verbatim Scripture text).
+ */
+export function resolveDailyVerseContext(
+  seed: DailyWordSeed,
+): DailyVerseContext {
+  if (seed.context) return seed.context;
+
+  const key = `${seed.bookId}_${seed.chapterNumber}:${seed.verseNumber}`;
+
+  const SPECIFIC: Record<string, DailyVerseContext> = {
+    'JHN_1:5': {
+      historicalSetting:
+        'Written by the Apostle John (late 1st century AD, likely from Ephesus) for both Jewish and Greco-Roman readers wrestling with what true light and wisdom look like.',
+      passageContext:
+        'In the opening prologue (John 1:1–5), John echoes Genesis 1:1–3 — moving from the eternal Word who created all things to the life inside Him that shines as light to humanity.',
+      keyThemeNote:
+        'The Greek verb for “overcome” can mean both “comprehend” and “defeat.” Darkness neither grasps nor extinguishes the light of Christ.',
+      crossRefs: [
+        { label: 'Genesis 1:3–4', bookId: 'GEN', chapter: 1, verse: 3 },
+        { label: 'John 1:1', bookId: 'JHN', chapter: 1, verse: 1 },
+        { label: 'John 1:9', bookId: 'JHN', chapter: 1, verse: 9 },
+      ],
+    },
+    'GEN_1:1': {
+      historicalSetting:
+        'Genesis opens the Torah, traditionally attributed to Moses, orienting ancient Israel around the one Creator God distinct from neighboring creation myths.',
+      passageContext:
+        'This opening sentence serves as both the headline and foundation of the six-day creation narrative that follows (Genesis 1:1–2:3).',
+      keyThemeNote:
+        '“In the beginning” grounds all time, matter, and human purpose in God’s intentional wisdom rather than chaos or chance.',
+      crossRefs: [
+        { label: 'John 1:1–3', bookId: 'JHN', chapter: 1, verse: 1 },
+        { label: 'Genesis 1:31', bookId: 'GEN', chapter: 1, verse: 31 },
+        { label: 'Psalm 23:1', bookId: 'PSA', chapter: 23, verse: 1 },
+      ],
+    },
+    'PSA_23:1': {
+      historicalSetting:
+        'Composed by King David — himself a former shepherd in the Judean hill country — during a lifetime familiar with both pasture care and deadly threats.',
+      passageContext:
+        'The opening declaration anchors the entire psalm: verses 2–4 picture a shepherd guiding sheep through valleys, and verses 5–6 shift to a gracious host welcoming a traveler home.',
+      keyThemeNote:
+        'Because the LORD personally tends the flock, “I shall lack nothing” speaks to enduring covenant security rather than a life free from hardship.',
+      crossRefs: [
+        { label: 'Psalm 23:4', bookId: 'PSA', chapter: 23, verse: 4 },
+        { label: 'Psalm 23:6', bookId: 'PSA', chapter: 23, verse: 6 },
+        { label: 'John 1:16', bookId: 'JHN', chapter: 1, verse: 16 },
+      ],
+    },
+    'JHN_3:16': {
+      historicalSetting:
+        'Part of Jesus’ nighttime conversation in Jerusalem with Nicodemus, a respected Pharisee and member of the Sanhedrin seeking clarity about God’s kingdom.',
+      passageContext:
+        'Directly follows Jesus’ reference to the bronze serpent in the wilderness (John 3:14–15) and introduces verse 17: the Son came not to condemn, but to save.',
+      keyThemeNote:
+        'God’s love is measured by what He gave — offering eternal life as a gift received through trust rather than earned through status.',
+      crossRefs: [
+        { label: 'John 3:17', bookId: 'JHN', chapter: 3, verse: 17 },
+        { label: 'John 3:3', bookId: 'JHN', chapter: 3, verse: 3 },
+        { label: 'John 1:12', bookId: 'JHN', chapter: 1, verse: 12 },
+      ],
+    },
+  };
+
+  if (SPECIFIC[key]) return SPECIFIC[key];
+
+  if (seed.bookId === 'GEN' && seed.chapterNumber === 1) {
+    return {
+      historicalSetting:
+        'Opening chapter of the Torah (Genesis), introducing God as the sole sovereign Creator of heaven, earth, and humanity.',
+      passageContext: `Genesis 1:1–31 unfolds across two balanced triads: forming realms (Days 1–3) and filling them with life and order (Days 4–6), culminating in verse ${seed.verseNumber}'s place within God’s creative speech.`,
+      keyThemeNote: seed.reflectionFocus.en,
+      crossRefs: [
+        { label: 'Genesis 1:1', bookId: 'GEN', chapter: 1, verse: 1 },
+        { label: 'Genesis 1:27', bookId: 'GEN', chapter: 1, verse: 27 },
+        { label: 'John 1:1–5', bookId: 'JHN', chapter: 1, verse: 1 },
+      ],
+    };
+  }
+
+  if (seed.bookId === 'PSA' && seed.chapterNumber === 23) {
+    return {
+      historicalSetting:
+        'A beloved psalm attributed to King David, drawing on firsthand imagery of Judean shepherds and Ancient Near Eastern hospitality.',
+      passageContext: `Read inside Psalm 23 as a whole (verses 1–6), verse ${seed.verseNumber} traces how God leads, restores, protects, and pursues His people with steadfast mercy.`,
+      keyThemeNote: seed.reflectionFocus.en,
+      crossRefs: [
+        { label: 'Psalm 23:1', bookId: 'PSA', chapter: 23, verse: 1 },
+        { label: 'Psalm 23:4', bookId: 'PSA', chapter: 23, verse: 4 },
+        { label: 'Psalm 23:6', bookId: 'PSA', chapter: 23, verse: 6 },
+      ],
+    };
+  }
+
+  if (seed.bookId === 'JHN' && seed.chapterNumber === 1) {
+    return {
+      historicalSetting:
+        'The prologue of the Gospel of John (late 1st century AD), written so readers might recognize Jesus as the eternal Word made flesh.',
+      passageContext: `Within John 1:1–18, verse ${seed.verseNumber} connects creation, light, grace, and truth into one unfolding portrait of who Jesus is.`,
+      keyThemeNote: seed.reflectionFocus.en,
+      crossRefs: [
+        { label: 'John 1:1', bookId: 'JHN', chapter: 1, verse: 1 },
+        { label: 'John 1:14', bookId: 'JHN', chapter: 1, verse: 14 },
+        { label: 'Genesis 1:1–3', bookId: 'GEN', chapter: 1, verse: 1 },
+      ],
+    };
+  }
+
+  return {
+    historicalSetting:
+      'Recorded during Jesus’ early Jerusalem ministry in the Gospel of John, centered on His conversation with Nicodemus, a teacher of Israel.',
+    passageContext: `In John 3:1–21, Jesus contrasts surface religiosity with spiritual rebirth from above; verse ${seed.verseNumber} illuminates how God’s saving love meets human trust.`,
+    keyThemeNote: seed.reflectionFocus.en,
+    crossRefs: [
+      { label: 'John 3:3', bookId: 'JHN', chapter: 3, verse: 3 },
+      { label: 'John 3:16', bookId: 'JHN', chapter: 3, verse: 16 },
+      { label: 'John 1:5', bookId: 'JHN', chapter: 1, verse: 5 },
+    ],
+  };
+}
+
+/**
  * Resolves the Daily Word for a given date, locale, and optional user edition ID,
  * sourcing the verse text strictly verbatim from verified fixture editions.
  */
@@ -495,7 +635,9 @@ export function getDailyWord(
     editionId: edition.id,
     editionName: edition.name,
     editionCode: edition.code,
+    editionLanguage: edition.language,
     licenseLabel: edition.licenseLabel,
     dayIndex,
+    context: resolveDailyVerseContext(seed),
   };
 }

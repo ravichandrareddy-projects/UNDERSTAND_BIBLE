@@ -27,11 +27,17 @@
 }
 
 :global([data-theme='dark']) .mapFrame,
-:global([data-theme='glass']) .mapFrame {
+:global([data-theme='glass']) .mapFrame,
+:global([data-theme='royal']) .mapFrame,
+:global([data-theme='candlelight']) .mapFrame,
+:global([data-theme='velvet']) .mapFrame {
   background-color: #0b1914;
 }
 
-:global([data-theme='glass']) .mapFrame {
+:global([data-theme='glass']) .mapFrame,
+:global([data-theme='royal']) .mapFrame,
+:global([data-theme='candlelight']) .mapFrame,
+:global([data-theme='velvet']) .mapFrame {
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
     0 18px 46px rgba(0, 0, 0, 0.48),
@@ -49,7 +55,10 @@
 }
 
 :global([data-theme='dark']) .mapFrame :global(.leaflet-tile-pane),
-:global([data-theme='glass']) .mapFrame :global(.leaflet-tile-pane) {
+:global([data-theme='glass']) .mapFrame :global(.leaflet-tile-pane),
+:global([data-theme='royal']) .mapFrame :global(.leaflet-tile-pane),
+:global([data-theme='candlelight']) .mapFrame :global(.leaflet-tile-pane),
+:global([data-theme='velvet']) .mapFrame :global(.leaflet-tile-pane) {
   filter: brightness(0.68) contrast(1.12) sepia(0.32) saturate(0.9);
 }
 
@@ -112,7 +121,10 @@
   border-color: var(--color-border);
 }
 
-:global([data-theme='glass']) .styleSelector {
+:global([data-theme='glass']) .styleSelector,
+:global([data-theme='royal']) .styleSelector,
+:global([data-theme='candlelight']) .styleSelector,
+:global([data-theme='velvet']) .styleSelector {
   background-color: rgba(12, 26, 20, 0.72);
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
@@ -155,16 +167,25 @@
   color: var(--color-text-on-primary);
 }
 
-:global([data-theme='glass']) .styleButton {
+:global([data-theme='glass']) .styleButton,
+:global([data-theme='royal']) .styleButton,
+:global([data-theme='candlelight']) .styleButton,
+:global([data-theme='velvet']) .styleButton {
   color: rgba(247, 244, 234, 0.78);
 }
 
-:global([data-theme='glass']) .styleButton:hover {
+:global([data-theme='glass']) .styleButton:hover,
+:global([data-theme='royal']) .styleButton:hover,
+:global([data-theme='candlelight']) .styleButton:hover,
+:global([data-theme='velvet']) .styleButton:hover {
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.14);
 }
 
-:global([data-theme='glass']) .styleButtonActive {
+:global([data-theme='glass']) .styleButtonActive,
+:global([data-theme='royal']) .styleButtonActive,
+:global([data-theme='candlelight']) .styleButtonActive,
+:global([data-theme='velvet']) .styleButtonActive {
   background-color: rgba(212, 175, 96, 0.3);
   border-color: rgba(244, 212, 140, 0.85);
   color: #ffffff;
@@ -210,13 +231,19 @@
   color: var(--color-text-on-primary);
 }
 
-:global([data-theme='glass']) .labelsToggle {
+:global([data-theme='glass']) .labelsToggle,
+:global([data-theme='royal']) .labelsToggle,
+:global([data-theme='candlelight']) .labelsToggle,
+:global([data-theme='velvet']) .labelsToggle {
   background-color: rgba(12, 26, 20, 0.74);
   border-color: rgba(255, 255, 255, 0.28);
   color: rgba(247, 244, 234, 0.78);
 }
 
-:global([data-theme='glass']) .labelsToggleActive {
+:global([data-theme='glass']) .labelsToggleActive,
+:global([data-theme='royal']) .labelsToggleActive,
+:global([data-theme='candlelight']) .labelsToggleActive,
+:global([data-theme='velvet']) .labelsToggleActive {
   background-color: rgba(212, 175, 96, 0.3);
   border-color: rgba(244, 212, 140, 0.85);
   color: #ffffff;
@@ -246,7 +273,10 @@
   color: var(--color-text);
 }
 
-:global([data-theme='glass']) .zoomBadge {
+:global([data-theme='glass']) .zoomBadge,
+:global([data-theme='royal']) .zoomBadge,
+:global([data-theme='candlelight']) .zoomBadge,
+:global([data-theme='velvet']) .zoomBadge {
   background-color: rgba(12, 26, 20, 0.74);
   border-color: rgba(255, 255, 255, 0.28);
   color: #f4d898;
@@ -275,7 +305,10 @@
 }
 
 :global([data-theme='dark']) .tileBanner,
-:global([data-theme='glass']) .tileBanner {
+:global([data-theme='glass']) .tileBanner,
+:global([data-theme='royal']) .tileBanner,
+:global([data-theme='candlelight']) .tileBanner,
+:global([data-theme='velvet']) .tileBanner {
   background-color: rgba(28, 22, 14, 0.92);
   border-color: rgba(244, 212, 140, 0.6);
   color: #f4d898;
@@ -395,19 +428,28 @@
 }
 
 :global([data-theme='dark']) .travelerDock,
-:global([data-theme='glass']) .travelerDock {
+:global([data-theme='glass']) .travelerDock,
+:global([data-theme='royal']) .travelerDock,
+:global([data-theme='candlelight']) .travelerDock,
+:global([data-theme='velvet']) .travelerDock {
   background-color: rgba(12, 26, 20, 0.86);
   border-color: rgba(255, 255, 255, 0.28);
 }
 
 :global([data-theme='dark']) .travelerHeaderBtn,
-:global([data-theme='glass']) .travelerHeaderBtn {
+:global([data-theme='glass']) .travelerHeaderBtn,
+:global([data-theme='royal']) .travelerHeaderBtn,
+:global([data-theme='candlelight']) .travelerHeaderBtn,
+:global([data-theme='velvet']) .travelerHeaderBtn {
   background-color: rgba(255, 255, 255, 0.08);
   color: #f4d898;
 }
 
 :global([data-theme='dark']) .travelerItemActive,
-:global([data-theme='glass']) .travelerItemActive {
+:global([data-theme='glass']) .travelerItemActive,
+:global([data-theme='royal']) .travelerItemActive,
+:global([data-theme='candlelight']) .travelerItemActive,
+:global([data-theme='velvet']) .travelerItemActive {
   background-color: #1f6f54;
   border-color: #f4d898;
 }
@@ -435,7 +477,10 @@
 }
 
 :global([data-theme='dark']) .searchBarBox,
-:global([data-theme='glass']) .searchBarBox {
+:global([data-theme='glass']) .searchBarBox,
+:global([data-theme='royal']) .searchBarBox,
+:global([data-theme='candlelight']) .searchBarBox,
+:global([data-theme='velvet']) .searchBarBox {
   background-color: rgba(12, 26, 20, 0.8);
   border-color: rgba(255, 255, 255, 0.28);
   color: #f7f4ea;
@@ -447,7 +492,10 @@
 }
 
 :global([data-theme='dark']) .searchIcon,
-:global([data-theme='glass']) .searchIcon {
+:global([data-theme='glass']) .searchIcon,
+:global([data-theme='royal']) .searchIcon,
+:global([data-theme='candlelight']) .searchIcon,
+:global([data-theme='velvet']) .searchIcon {
   color: #f4d898;
 }
 
@@ -467,12 +515,18 @@
 }
 
 :global([data-theme='dark']) .searchInput,
-:global([data-theme='glass']) .searchInput {
+:global([data-theme='glass']) .searchInput,
+:global([data-theme='royal']) .searchInput,
+:global([data-theme='candlelight']) .searchInput,
+:global([data-theme='velvet']) .searchInput {
   color: #ffffff;
 }
 
 :global([data-theme='dark']) .searchInput::placeholder,
-:global([data-theme='glass']) .searchInput::placeholder {
+:global([data-theme='glass']) .searchInput::placeholder,
+:global([data-theme='royal']) .searchInput::placeholder,
+:global([data-theme='candlelight']) .searchInput::placeholder,
+:global([data-theme='velvet']) .searchInput::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -507,7 +561,10 @@
 }
 
 :global([data-theme='dark']) .searchDropdown,
-:global([data-theme='glass']) .searchDropdown {
+:global([data-theme='glass']) .searchDropdown,
+:global([data-theme='royal']) .searchDropdown,
+:global([data-theme='candlelight']) .searchDropdown,
+:global([data-theme='velvet']) .searchDropdown {
   background-color: rgba(12, 26, 20, 0.96);
   border-color: rgba(244, 212, 140, 0.55);
 }
@@ -537,7 +594,10 @@
 }
 
 :global([data-theme='dark']) .searchOptionName,
-:global([data-theme='glass']) .searchOptionName {
+:global([data-theme='glass']) .searchOptionName,
+:global([data-theme='royal']) .searchOptionName,
+:global([data-theme='candlelight']) .searchOptionName,
+:global([data-theme='velvet']) .searchOptionName {
   color: #f4d898;
 }
 
@@ -572,7 +632,10 @@
   border-color: var(--color-border);
 }
 
-:global([data-theme='glass']) .controlPanel {
+:global([data-theme='glass']) .controlPanel,
+:global([data-theme='royal']) .controlPanel,
+:global([data-theme='candlelight']) .controlPanel,
+:global([data-theme='velvet']) .controlPanel {
   background-color: rgba(12, 26, 20, 0.72);
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
@@ -626,13 +689,19 @@
   transform: scale(0.96);
 }
 
-:global([data-theme='glass']) .ctrlBtn {
+:global([data-theme='glass']) .ctrlBtn,
+:global([data-theme='royal']) .ctrlBtn,
+:global([data-theme='candlelight']) .ctrlBtn,
+:global([data-theme='velvet']) .ctrlBtn {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.26);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .ctrlBtn:hover {
+:global([data-theme='glass']) .ctrlBtn:hover,
+:global([data-theme='royal']) .ctrlBtn:hover,
+:global([data-theme='candlelight']) .ctrlBtn:hover,
+:global([data-theme='velvet']) .ctrlBtn:hover {
   background-color: rgba(212, 175, 96, 0.26);
   border-color: rgba(244, 212, 140, 0.85);
 }
@@ -666,7 +735,10 @@
   pointer-events: none;
 }
 
-:global([data-theme='glass']) .panCenter {
+:global([data-theme='glass']) .panCenter,
+:global([data-theme='royal']) .panCenter,
+:global([data-theme='candlelight']) .panCenter,
+:global([data-theme='velvet']) .panCenter {
   color: #f4d898;
 }
 
@@ -709,7 +781,10 @@
   color: var(--color-text);
 }
 
-:global([data-theme='glass']) .legendBox {
+:global([data-theme='glass']) .legendBox,
+:global([data-theme='royal']) .legendBox,
+:global([data-theme='candlelight']) .legendBox,
+:global([data-theme='velvet']) .legendBox {
   background-color: rgba(12, 26, 20, 0.72);
   border-color: rgba(255, 255, 255, 0.24);
   color: rgba(255, 255, 255, 0.92);
@@ -767,7 +842,10 @@
   text-align: center;
 }
 
-:global([data-theme='glass']) .skeletonFrame {
+:global([data-theme='glass']) .skeletonFrame,
+:global([data-theme='royal']) .skeletonFrame,
+:global([data-theme='candlelight']) .skeletonFrame,
+:global([data-theme='velvet']) .skeletonFrame {
   background: linear-gradient(
     115deg,
     rgba(255, 255, 255, 0.06) 25%,
@@ -880,7 +958,12 @@
 }
 
 :global([data-theme='dark']) .mapFrame :global(.leaflet-control-attribution),
-:global([data-theme='glass']) .mapFrame :global(.leaflet-control-attribution) {
+:global([data-theme='glass']) .mapFrame :global(.leaflet-control-attribution),
+:global([data-theme='royal']) .mapFrame :global(.leaflet-control-attribution),
+:global([data-theme='candlelight'])
+  .mapFrame
+  :global(.leaflet-control-attribution),
+:global([data-theme='velvet']) .mapFrame :global(.leaflet-control-attribution) {
   background-color: rgba(12, 22, 18, 0.8);
   color: rgba(247, 244, 234, 0.85);
 }
@@ -1092,7 +1175,10 @@
 }
 
 :global([data-theme='dark']) .mapFrame :global(.ub-popup-verse-pill),
-:global([data-theme='glass']) .mapFrame :global(.ub-popup-verse-pill) {
+:global([data-theme='glass']) .mapFrame :global(.ub-popup-verse-pill),
+:global([data-theme='royal']) .mapFrame :global(.ub-popup-verse-pill),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-popup-verse-pill),
+:global([data-theme='velvet']) .mapFrame :global(.ub-popup-verse-pill) {
   background-color: rgba(197, 161, 90, 0.22);
   color: #f4d898;
   border-color: rgba(244, 212, 140, 0.55);
@@ -1164,7 +1250,10 @@
 
 .mapFrame[data-map-layer='satellite'] :global(.ub-era-label),
 :global([data-theme='dark']) .mapFrame :global(.ub-era-label),
-:global([data-theme='glass']) .mapFrame :global(.ub-era-label) {
+:global([data-theme='glass']) .mapFrame :global(.ub-era-label),
+:global([data-theme='royal']) .mapFrame :global(.ub-era-label),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-era-label),
+:global([data-theme='velvet']) .mapFrame :global(.ub-era-label) {
   color: rgba(248, 234, 198, 0.92);
   text-shadow:
     0 1px 4px rgba(0, 0, 0, 0.95),
@@ -1173,7 +1262,10 @@
 
 .mapFrame[data-map-layer='satellite'] :global(.ub-era-label-water),
 :global([data-theme='dark']) .mapFrame :global(.ub-era-label-water),
-:global([data-theme='glass']) .mapFrame :global(.ub-era-label-water) {
+:global([data-theme='glass']) .mapFrame :global(.ub-era-label-water),
+:global([data-theme='royal']) .mapFrame :global(.ub-era-label-water),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-era-label-water),
+:global([data-theme='velvet']) .mapFrame :global(.ub-era-label-water) {
   color: rgba(186, 230, 253, 0.9);
   text-shadow:
     0 1px 4px rgba(0, 0, 0, 0.95),
@@ -1244,24 +1336,36 @@
 }
 
 :global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-card),
-:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-card) {
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-card),
+:global([data-theme='royal']) .mapFrame :global(.ub-stop-ref-card),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-stop-ref-card),
+:global([data-theme='velvet']) .mapFrame :global(.ub-stop-ref-card) {
   background-color: rgba(11, 25, 20, 0.9);
   border-color: rgba(244, 212, 140, 0.58);
 }
 
 :global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-active),
-:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-active) {
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-active),
+:global([data-theme='royal']) .mapFrame :global(.ub-stop-ref-active),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-stop-ref-active),
+:global([data-theme='velvet']) .mapFrame :global(.ub-stop-ref-active) {
   border-color: #f4d898;
   background-color: rgba(24, 61, 50, 0.96);
 }
 
 :global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-place),
-:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-place) {
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-place),
+:global([data-theme='royal']) .mapFrame :global(.ub-stop-ref-place),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-stop-ref-place),
+:global([data-theme='velvet']) .mapFrame :global(.ub-stop-ref-place) {
   color: #faf7ef;
 }
 
 :global([data-theme='dark']) .mapFrame :global(.ub-stop-ref-verse),
-:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-verse) {
+:global([data-theme='glass']) .mapFrame :global(.ub-stop-ref-verse),
+:global([data-theme='royal']) .mapFrame :global(.ub-stop-ref-verse),
+:global([data-theme='candlelight']) .mapFrame :global(.ub-stop-ref-verse),
+:global([data-theme='velvet']) .mapFrame :global(.ub-stop-ref-verse) {
   color: #f4d898;
 }
 

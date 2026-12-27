@@ -175,12 +175,12 @@
   transition: all var(--transition-fast);
 }
 .themeBtn:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-link, var(--color-primary));
 }
 .themeBtnActive {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  border-color: var(--color-pill-active-border, var(--color-primary));
+  background-color: var(--color-pill-active-bg, var(--color-primary));
+  color: var(--color-pill-active-text, var(--color-text-on-primary));
 }
 
 .languageGrid {
@@ -249,62 +249,95 @@
 }
 
 :global([data-theme='glass']) .themeBtn,
+:global([data-theme='royal']) .themeBtn,
+:global([data-theme='candlelight']) .themeBtn,
+:global([data-theme='velvet']) .themeBtn,
 :global([data-theme='glass']) .languageCard,
+:global([data-theme='royal']) .languageCard,
+:global([data-theme='candlelight']) .languageCard,
+:global([data-theme='velvet']) .languageCard,
 :global([data-theme='glass']) .bookItem,
+:global([data-theme='royal']) .bookItem,
+:global([data-theme='candlelight']) .bookItem,
+:global([data-theme='velvet']) .bookItem,
 :global([data-theme='glass']) .searchInput,
-:global([data-theme='glass']) .placeholderBox {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+:global([data-theme='royal']) .searchInput,
+:global([data-theme='candlelight']) .searchInput,
+:global([data-theme='velvet']) .searchInput,
+:global([data-theme='glass']) .placeholderBox,
+:global([data-theme='royal']) .placeholderBox,
+:global([data-theme='candlelight']) .placeholderBox,
+:global([data-theme='velvet']) .placeholderBox {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  color: var(--color-text);
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-:global([data-theme='glass']) .searchInput::placeholder {
-  color: rgba(247, 244, 234, 0.65);
+:global([data-theme='glass']) .searchInput::placeholder,
+:global([data-theme='royal']) .searchInput::placeholder,
+:global([data-theme='candlelight']) .searchInput::placeholder,
+:global([data-theme='velvet']) .searchInput::placeholder {
+  color: var(--color-text-muted);
 }
 
-:global([data-theme='glass']) select.themeBtn option {
-  background-color: #0e1c16;
-  color: #f7f4ea;
-}
-
+:global([data-theme='glass']) select.themeBtn option,
+:global([data-theme='royal']) select.themeBtn option,
+:global([data-theme='candlelight']) select.themeBtn option,
+:global([data-theme='velvet']) select.themeBtn option,
 :global([data-theme='dark']) select.themeBtn option {
-  background-color: #1c2420;
-  color: #eae6df;
+  background-color: var(--color-select-option-bg);
+  color: var(--color-select-option-text);
 }
 
 :global([data-theme='glass']) .themeBtn:hover,
+:global([data-theme='royal']) .themeBtn:hover,
+:global([data-theme='candlelight']) .themeBtn:hover,
+:global([data-theme='velvet']) .themeBtn:hover,
 :global([data-theme='glass']) .languageCard:hover,
-:global([data-theme='glass']) .bookItem:hover {
-  border-color: rgba(255, 255, 255, 0.55);
+:global([data-theme='royal']) .languageCard:hover,
+:global([data-theme='candlelight']) .languageCard:hover,
+:global([data-theme='velvet']) .languageCard:hover,
+:global([data-theme='glass']) .bookItem:hover,
+:global([data-theme='royal']) .bookItem:hover,
+:global([data-theme='candlelight']) .bookItem:hover,
+:global([data-theme='velvet']) .bookItem:hover {
+  border-color: var(--color-card-hover-border);
 }
 
 :global([data-theme='glass']) .themeBtnActive,
-:global([data-theme='glass']) .languageCardActive {
-  background-color: rgba(212, 175, 96, 0.24);
-  border-color: rgba(244, 212, 140, 0.85);
-  color: #ffffff;
+:global([data-theme='royal']) .themeBtnActive,
+:global([data-theme='candlelight']) .themeBtnActive,
+:global([data-theme='velvet']) .themeBtnActive,
+:global([data-theme='glass']) .languageCardActive,
+:global([data-theme='royal']) .languageCardActive,
+:global([data-theme='candlelight']) .languageCardActive,
+:global([data-theme='velvet']) .languageCardActive {
+  background-color: var(--color-pill-active-bg);
+  border-color: var(--color-pill-active-border);
+  color: var(--color-pill-active-text);
   box-shadow:
-    0 0 22px rgba(229, 193, 120, 0.24),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    0 0 22px var(--color-accent-soft),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
 }
 
 /* Shared Interactive Feature Cards (Vamsavali, Geography, Books) */
 .featurePanel {
-  background-color: var(--color-surface);
+  background-color: var(--color-card-bg, var(--color-surface));
   padding: var(--space-4);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-card-border, var(--color-border));
   min-width: 0;
   box-sizing: border-box;
+  color: var(--color-text);
 }
 
 .featurePanelTitle {
   font-family: var(--font-serif);
   font-size: var(--text-lg);
-  color: var(--color-primary);
+  color: var(--color-heading, var(--color-primary));
   margin-block-end: var(--space-2);
 }
 
@@ -318,8 +351,9 @@
   cursor: pointer;
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
+  color: var(--color-text);
   transition: all 0.2s ease;
   min-width: 0;
   box-sizing: border-box;
@@ -327,32 +361,33 @@
 }
 
 .featureCard:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-card-hover-border, var(--color-accent));
   transform: translateY(-2px);
 }
 
 .featureCardActive {
-  border: 2px solid #c5a15a;
-  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  background-color: var(--color-accent-soft, var(--color-surface));
 }
 
 .featureCardTitle {
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-heading, var(--color-primary));
 }
 
 .featureBadge {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 12px;
-  background: #eae5d8;
-  color: #183d32;
+  background: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  color: var(--color-badge-text);
   font-weight: 600;
 }
 
 .featureMeta {
   font-size: 12px;
-  color: #8b7038;
+  color: var(--color-link);
   margin-top: 4px;
 }
 
@@ -364,12 +399,18 @@
 
 .featureLink {
   font-size: 12px;
-  color: #c5a15a;
+  color: var(--color-link);
   font-weight: 600;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: color var(--transition-fast);
+}
+
+.featureLink:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
 }
 
 .tab {
@@ -379,8 +420,8 @@
   min-height: 36px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
   color: var(--color-text-secondary);
   font-size: 13px;
   font-weight: 600;
@@ -389,34 +430,40 @@
   transition: all var(--transition-fast);
 }
 
+.tab:hover {
+  color: var(--color-text);
+  border-color: var(--color-card-hover-border, var(--color-accent));
+}
+
 .tabActive {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: var(--color-pill-active-bg, var(--color-primary));
+  border-color: var(--color-pill-active-border, var(--color-primary));
+  color: var(--color-pill-active-text, var(--color-text-on-primary));
 }
 
 .bookCardLink {
   text-decoration: none;
-  background-color: #faf8f3;
-  border: 1px solid #ebe4d5;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
   border-radius: 12px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #292b28;
+  color: var(--color-text);
   transition: all 0.2s ease;
 }
 
 .bookCardLink:hover {
-  border-color: #c5a15a;
+  border-color: var(--color-card-hover-border);
   transform: translateY(-2px);
 }
 
 .bookCardBadge {
   font-size: 11px;
-  background-color: #efe8d6;
-  color: #8b7038;
+  background-color: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  color: var(--color-badge-text);
   padding: 2px 6px;
   border-radius: 4px;
   font-weight: 600;
@@ -424,95 +471,189 @@
 
 .bookCardMeta {
   font-size: 12px;
-  color: #71716a;
+  color: var(--color-text-secondary);
 }
 
 :global([data-theme='glass']) .featurePanel,
+:global([data-theme='royal']) .featurePanel,
+:global([data-theme='candlelight']) .featurePanel,
+:global([data-theme='velvet']) .featurePanel,
 :global([data-theme='glass']) .featureCard,
-:global([data-theme='glass']) .bookCardLink {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+:global([data-theme='royal']) .featureCard,
+:global([data-theme='candlelight']) .featureCard,
+:global([data-theme='velvet']) .featureCard,
+:global([data-theme='glass']) .bookCardLink,
+:global([data-theme='royal']) .bookCardLink,
+:global([data-theme='candlelight']) .bookCardLink,
+:global([data-theme='velvet']) .bookCardLink {
   backdrop-filter: blur(22px) saturate(155%);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
   box-shadow:
     0 12px 34px rgba(0, 0, 0, 0.44),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
 }
 
-:global([data-theme='glass']) .featureCardActive {
-  border: 1.5px solid rgba(244, 212, 140, 0.88);
-  background-color: rgba(212, 175, 96, 0.2);
+:global([data-theme='glass']) .featureCardActive,
+:global([data-theme='royal']) .featureCardActive,
+:global([data-theme='candlelight']) .featureCardActive,
+:global([data-theme='velvet']) .featureCardActive {
+  border: 1.5px solid var(--color-pill-active-border);
+  background-color: var(--color-accent-soft);
   box-shadow:
-    0 0 0 2px rgba(244, 212, 140, 0.24),
+    0 0 0 2px var(--color-accent-soft),
     0 14px 36px rgba(0, 0, 0, 0.45),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
 }
 
-:global([data-theme='glass']) .bookCardLink:hover {
-  border-color: rgba(255, 255, 255, 0.54);
+:global([data-theme='glass']) .accentBadge,
+:global([data-theme='royal']) .accentBadge,
+:global([data-theme='candlelight']) .accentBadge,
+:global([data-theme='velvet']) .accentBadge {
+  background-color: var(--color-badge-bg);
+  border: 1px solid var(--color-badge-border);
+  color: var(--color-badge-text);
 }
 
-:global([data-theme='glass']) .featurePanelTitle,
-:global([data-theme='glass']) .featureCardTitle {
-  color: #ffffff;
+/* Settings Swatch Pickers */
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
 }
 
-:global([data-theme='glass']) .featureBadge,
-:global([data-theme='glass']) .bookCardBadge {
-  background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(244, 212, 140, 0.4);
-  color: #f4d898;
-}
-
-:global([data-theme='glass']) .featureMeta,
-:global([data-theme='glass']) .featureLink {
-  color: #e5c178;
-}
-
-:global([data-theme='glass']) .featureDesc,
-:global([data-theme='glass']) .featurePanelDesc,
-:global([data-theme='glass']) .settingValue,
-:global([data-theme='glass']) .bookCardMeta,
-:global([data-theme='glass']) .searchHint {
-  color: rgba(247, 244, 234, 0.88);
-}
-
-:global([data-theme='glass']) .settingLabel {
-  color: #ffffff;
-}
-
-:global([data-theme='glass']) .tab {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.78);
-}
-
-:global([data-theme='glass']) .tabActive {
-  background-color: rgba(212, 175, 96, 0.24);
-  border-color: rgba(244, 212, 140, 0.85);
-  color: #ffffff;
-}
-
-:global([data-theme='glass']) .accentBadge {
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(244, 212, 140, 0.55);
-  color: #f4d898;
-}
-
-:global([data-theme='dark']) .featurePanel,
-:global([data-theme='dark']) .featureCard,
-:global([data-theme='dark']) .bookCardLink {
-  background-color: var(--color-bg-elevated);
-  border-color: var(--color-border);
+.paletteCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
   color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-:global([data-theme='dark']) .featurePanelTitle,
-:global([data-theme='dark']) .featureCardTitle {
+.paletteCard:hover {
+  border-color: var(--color-card-hover-border, var(--color-accent));
+  transform: translateY(-1px);
+}
+
+.paletteCardActive {
+  border: 2px solid var(--color-pill-active-border, var(--color-accent));
+  background-color: var(--color-accent-soft, var(--color-surface));
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+
+.swatchRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatchDot {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  flex-shrink: 0;
+}
+
+.themeSwatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.themeSwatchCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
   color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-:global([data-theme='dark']) .bookCardMeta {
+.themeSwatchCard:hover {
+  border-color: var(--color-card-hover-border, var(--color-accent));
+  transform: translateY(-1px);
+}
+
+.themeSwatchCardActive {
+  border: 2px solid var(--color-pill-active-border, var(--color-accent));
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+
+.themePreviewBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.themeGroupLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-link);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.themeCardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.themeCardName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-heading, var(--color-text));
+}
+
+.themeCardTagline {
+  font-size: 11.5px;
   color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
+/* Form feedback / status boxes */
+.statusNotice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-badge-border);
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.disclaimerBanner {
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-badge-border);
+  border-inline-start: 4px solid var(--color-accent);
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 18px;
 }

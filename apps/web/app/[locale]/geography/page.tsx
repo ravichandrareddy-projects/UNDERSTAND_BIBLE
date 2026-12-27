@@ -969,6 +969,14 @@ export default function GeographyPage() {
     return findSnippetsForRefs(getWaypointVerses(activeStop), 4);
   }, [activeStop]);
 
+  const showJourneysTab = !isFocusedMode || hasFocusedCuratedJourneys;
+
+  useEffect(() => {
+    if (!showJourneysTab && activeTab === 'journeys') {
+      setActiveTab('places');
+    }
+  }, [showJourneysTab, activeTab]);
+
   const tabItems = [
     {
       id: 'places' as const,
@@ -980,14 +988,16 @@ export default function GeographyPage() {
             ? `${focusedPersonDisplayName} (0 Terrestrial Sites)`
             : `Interactive Map & Places (${filteredPlaces.length})`,
     },
-    {
-      id: 'journeys' as const,
-      label: isFocusedMode
-        ? hasFocusedCuratedJourneys
-          ? `${focusedPersonDisplayName} Route & Directions`
-          : `${focusedPersonDisplayName} Route Status`
-        : `Biblical Journeys (${BIBLICAL_JOURNEYS.length})`,
-    },
+    ...(showJourneysTab
+      ? [
+          {
+            id: 'journeys' as const,
+            label: isFocusedMode
+              ? `${focusedPersonDisplayName} Route & Directions`
+              : `Biblical Journeys (${BIBLICAL_JOURNEYS.length})`,
+          },
+        ]
+      : []),
   ];
 
   const handleTabKeyDown = (
@@ -2149,7 +2159,11 @@ export default function GeographyPage() {
         </div>
 
         <div>
-          <div className={tabStyles.tabList} role="tablist">
+          <div
+            className={tabStyles.tabList}
+            role="tablist"
+            aria-label="Geography views"
+          >
             {tabItems.map((tab, i) => (
               <button
                 key={tab.id}

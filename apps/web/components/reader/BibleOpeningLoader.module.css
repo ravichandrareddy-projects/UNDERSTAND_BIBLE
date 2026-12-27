@@ -583,7 +583,10 @@
 }
 
 :global([data-theme='dark']) .glassModal,
-:global([data-theme='glass']) .glassModal {
+:global([data-theme='glass']) .glassModal,
+:global([data-theme='royal']) .glassModal,
+:global([data-theme='candlelight']) .glassModal,
+:global([data-theme='velvet']) .glassModal {
   background: linear-gradient(
     135deg,
     rgba(13, 30, 23, 0.88) 0%,
@@ -597,18 +600,30 @@
 }
 
 :global([data-theme='dark']) .bookName,
-:global([data-theme='glass']) .bookName {
+:global([data-theme='glass']) .bookName,
+:global([data-theme='royal']) .bookName,
+:global([data-theme='candlelight']) .bookName,
+:global([data-theme='velvet']) .bookName {
   color: #ffffff;
 }
 
 :global([data-theme='dark']) .chapterVerseDetails,
-:global([data-theme='glass']) .chapterVerseDetails {
+:global([data-theme='glass']) .chapterVerseDetails,
+:global([data-theme='royal']) .chapterVerseDetails,
+:global([data-theme='candlelight']) .chapterVerseDetails,
+:global([data-theme='velvet']) .chapterVerseDetails {
   color: rgba(247, 244, 234, 0.82);
 }
 
 :global([data-theme='dark']) .editionTag,
 :global([data-theme='glass']) .editionTag,
+:global([data-theme='royal']) .editionTag,
+:global([data-theme='candlelight']) .editionTag,
+:global([data-theme='velvet']) .editionTag,
 :global([data-theme='dark']) .directionNotice,
-:global([data-theme='glass']) .directionNotice {
+:global([data-theme='glass']) .directionNotice,
+:global([data-theme='royal']) .directionNotice,
+:global([data-theme='candlelight']) .directionNotice,
+:global([data-theme='velvet']) .directionNotice {
   color: #f4d898;
 }

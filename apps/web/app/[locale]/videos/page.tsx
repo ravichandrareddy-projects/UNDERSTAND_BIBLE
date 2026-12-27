@@ -5,6 +5,10 @@ import { useTranslations } from 'next-intl';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
 import { CURATED_VIDEOS } from '../../../data/study/cultureHistoryQaVideos';
+import {
+  TRUSTED_RESOURCES,
+  TRUSTED_RESOURCES_DISCLAIMER,
+} from '../../../data/study/trustedResources';
 import styles from '../../../components/pages/pages.module.css';
 
 export default function VideosPage() {
@@ -47,6 +51,93 @@ export default function VideosPage() {
         subtitle={tStudy('videosSubtitle')}
       />
       <PageContent>
+        <section
+          id="trusted-resources"
+          className={styles.featurePanel}
+          style={{ marginBottom: '24px' }}
+          aria-labelledby="trusted-resources-heading"
+          data-testid="trusted-resources-section"
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '8px',
+              marginBottom: '12px',
+            }}
+          >
+            <h2
+              id="trusted-resources-heading"
+              className={styles.featurePanelTitle}
+              style={{ margin: 0, fontSize: 'var(--text-xl)' }}
+            >
+              🤝 Trusted Ministries &amp; Resources
+            </h2>
+            <span className={styles.featureBadge}>
+              {TRUSTED_RESOURCES.length} Recommended Links
+            </span>
+          </div>
+
+          <div className={styles.disclaimerBanner}>
+            {TRUSTED_RESOURCES_DISCLAIMER}
+          </div>
+
+          <div className={`${styles.grid} ${styles.grid3}`}>
+            {TRUSTED_RESOURCES.map((res) => (
+              <article
+                key={res.id}
+                className={styles.featureCard}
+                style={{
+                  cursor: 'default',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '6px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span className={styles.featureBadge}>{res.platform}</span>
+                  <span className={styles.featureMeta}>{res.category}</span>
+                </div>
+                <h3
+                  className={styles.featureCardTitle}
+                  style={{ margin: 0, fontSize: '16px' }}
+                >
+                  {res.name}
+                </h3>
+                <p className={styles.featureDesc} style={{ margin: 0 }}>
+                  {res.description}
+                </p>
+                <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Visit {res.name} ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <div className={styles.featurePanel} style={{ marginBottom: '20px' }}>
           <div
             style={{

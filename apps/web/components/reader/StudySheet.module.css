@@ -147,7 +147,10 @@
   font-style: italic;
 }
 
-:global([data-theme='glass']) .drawer {
+:global([data-theme='glass']) .drawer,
+:global([data-theme='royal']) .drawer,
+:global([data-theme='candlelight']) .drawer,
+:global([data-theme='velvet']) .drawer {
   background: rgba(10, 22, 17, 0.95);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
@@ -155,41 +158,68 @@
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .header {
+:global([data-theme='glass']) .header,
+:global([data-theme='royal']) .header,
+:global([data-theme='candlelight']) .header,
+:global([data-theme='velvet']) .header {
   background: rgba(255, 255, 255, 0.06);
   border-bottom-color: rgba(255, 255, 255, 0.18);
 }
 
-:global([data-theme='glass']) .title {
+:global([data-theme='glass']) .title,
+:global([data-theme='royal']) .title,
+:global([data-theme='candlelight']) .title,
+:global([data-theme='velvet']) .title {
   color: #ffffff;
 }
 
 :global([data-theme='glass']) .closeBtn,
-:global([data-theme='glass']) .wordChip {
+:global([data-theme='royal']) .closeBtn,
+:global([data-theme='candlelight']) .closeBtn,
+:global([data-theme='velvet']) .closeBtn,
+:global([data-theme='glass']) .wordChip,
+:global([data-theme='royal']) .wordChip,
+:global([data-theme='candlelight']) .wordChip,
+:global([data-theme='velvet']) .wordChip {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .card {
+:global([data-theme='glass']) .card,
+:global([data-theme='royal']) .card,
+:global([data-theme='candlelight']) .card,
+:global([data-theme='velvet']) .card {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-:global([data-theme='glass']) .badge {
+:global([data-theme='glass']) .badge,
+:global([data-theme='royal']) .badge,
+:global([data-theme='candlelight']) .badge,
+:global([data-theme='velvet']) .badge {
   background: rgba(212, 175, 96, 0.22);
   border-color: rgba(244, 212, 140, 0.65);
   color: #f4d898;
 }
 
 :global([data-theme='glass']) .wordChipActive,
-:global([data-theme='glass']) .actionBtn {
+:global([data-theme='royal']) .wordChipActive,
+:global([data-theme='candlelight']) .wordChipActive,
+:global([data-theme='velvet']) .wordChipActive,
+:global([data-theme='glass']) .actionBtn,
+:global([data-theme='royal']) .actionBtn,
+:global([data-theme='candlelight']) .actionBtn,
+:global([data-theme='velvet']) .actionBtn {
   background: rgba(212, 175, 96, 0.28);
   border-color: rgba(244, 212, 140, 0.85);
   color: #ffffff;
 }
 
-:global([data-theme='glass']) .verseQuote {
+:global([data-theme='glass']) .verseQuote,
+:global([data-theme='royal']) .verseQuote,
+:global([data-theme='candlelight']) .verseQuote,
+:global([data-theme='velvet']) .verseQuote {
   color: rgba(255, 255, 255, 0.94);
 }

@@ -69,8 +69,14 @@
 
 :global([data-theme='dark']) .searchInput,
 :global([data-theme='glass']) .searchInput,
+:global([data-theme='royal']) .searchInput,
+:global([data-theme='candlelight']) .searchInput,
+:global([data-theme='velvet']) .searchInput,
 :global([data-theme='dark']) .searchClearBtn,
-:global([data-theme='glass']) .searchClearBtn {
+:global([data-theme='glass']) .searchClearBtn,
+:global([data-theme='royal']) .searchClearBtn,
+:global([data-theme='candlelight']) .searchClearBtn,
+:global([data-theme='velvet']) .searchClearBtn {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;

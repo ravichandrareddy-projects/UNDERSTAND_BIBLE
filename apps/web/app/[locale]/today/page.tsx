@@ -19,6 +19,10 @@ import {
   type CompletedChaptersMap,
   type ReadingHistoryEntry,
 } from '../../../lib/progress/bibleProgress';
+import {
+  cancelActiveSpeech,
+  speakDailyVerse,
+} from '../../../lib/audio/speakVerse';
 import styles from './today.module.css';
 
 interface WeekDayState {
@@ -95,6 +99,17 @@ export default function TodayPage() {
   const [tradition, setTradition] = useState<
     'protestant' | 'catholic' | 'orthodox'
   >('protestant');
+
+  // 7. Daily Verse Context Toggle & Voice Readout State
+  const [contextExpanded, setContextExpanded] = useState<boolean>(true);
+  const [isSpeakingDaily, setIsSpeakingDaily] = useState<boolean>(false);
+  const [audioNotice, setAudioNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      cancelActiveSpeech();
+    };
+  }, []);
 
   // Load real client date, edition preferences, and reading activity on mount
   useEffect(() => {
@@ -314,6 +329,41 @@ export default function TodayPage() {
 
   const wordHeaderLabel = tToday('wordForToday');
 
+  const handleToggleDailyVoice = useCallback(
+    (includeContext: boolean, overrideEnglishPd?: boolean) => {
+      if (isSpeakingDaily && !overrideEnglishPd) {
+        cancelActiveSpeech();
+        setIsSpeakingDaily(false);
+        return;
+      }
+      setAudioNotice(null);
+      const targetWord = overrideEnglishPd
+        ? getDailyWord(todayDate, 'en', 'eng-web')
+        : dailyWord;
+      const contextSummary = includeContext
+        ? `${targetWord.context.historicalSetting} ${targetWord.context.passageContext} ${targetWord.context.keyThemeNote}`
+        : undefined;
+
+      speakDailyVerse({
+        editionId: targetWord.editionId,
+        editionLanguage: targetWord.editionLanguage,
+        wordLabel: targetWord.word,
+        bookName: targetWord.bookName,
+        chapterNumber: targetWord.chapterNumber,
+        verseNumber: targetWord.verseNumber,
+        verseText: targetWord.verseText,
+        ...(contextSummary ? { contextText: contextSummary } : {}),
+        onStart: () => setIsSpeakingDaily(true),
+        onEnd: () => setIsSpeakingDaily(false),
+        onBlocked: (reason) => {
+          setIsSpeakingDaily(false);
+          setAudioNotice(reason);
+        },
+      });
+    },
+    [dailyWord, isSpeakingDaily, todayDate],
+  );
+
   return (
     <div className={styles.dashboardContainer}>
       <div className={styles.mainGrid}>
@@ -414,9 +464,130 @@ export default function TodayPage() {
                 >
                   🖼 {tToday('makeWallpaper')}
                 </Link>
+                <button
+                  type="button"
+                  className={`${styles.voiceBtn} ${isSpeakingDaily ? styles.voiceBtnActive : ''}`}
+                  onClick={() => handleToggleDailyVoice(false)}
+                  aria-label={
+                    isSpeakingDaily
+                      ? 'Stop daily verse voice'
+                      : `Listen to ${dailyWord.reference}`
+                  }
+                  data-testid="daily-verse-voice-btn"
+                >
+                  {isSpeakingDaily ? '⏹ Stop' : '🔊 Listen'}
+                </button>
               </div>
+
+              {audioNotice && (
+                <div className={styles.audioNoticeInline} role="status">
+                  <span>{audioNotice}</span>
+                  <button
+                    type="button"
+                    className={styles.voiceBtn}
+                    onClick={() => handleToggleDailyVoice(false, true)}
+                  >
+                    Listen in English (WEB PD)
+                  </button>
+                </div>
+              )}
             </div>
           </div>
+
+          {/* 1B. CONTEXT OF THE DAILY VERSE */}
+          <section
+            className={styles.contextCard}
+            aria-label="Context of the daily verse"
+            data-testid="daily-verse-context-card"
+          >
+            <div className={styles.contextHeader}>
+              <h2 className={styles.contextHeading}>
+                <span aria-hidden="true">📜</span>
+                <span>
+                  Context of {dailyWord.reference} ({dailyWord.word})
+                </span>
+              </h2>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <button
+                  type="button"
+                  className={styles.voiceBtn}
+                  onClick={() => handleToggleDailyVoice(true)}
+                  title="Read book name, chapter, verse, Scripture text, and context aloud"
+                >
+                  🔊 Read with Context
+                </button>
+                <button
+                  type="button"
+                  className={styles.voiceBtn}
+                  onClick={() => setContextExpanded((prev) => !prev)}
+                  aria-expanded={contextExpanded}
+                >
+                  {contextExpanded ? 'Hide Context ▴' : 'Show Context ▾'}
+                </button>
+              </div>
+            </div>
+
+            {contextExpanded && (
+              <>
+                <div className={styles.contextGrid}>
+                  <div className={styles.contextBlock}>
+                    <span className={styles.contextLabel}>
+                      Historical Setting
+                    </span>
+                    <p className={styles.contextText}>
+                      {dailyWord.context.historicalSetting}
+                    </p>
+                  </div>
+                  <div className={styles.contextBlock}>
+                    <span className={styles.contextLabel}>Passage Context</span>
+                    <p className={styles.contextText}>
+                      {dailyWord.context.passageContext}
+                    </p>
+                  </div>
+                  <div className={styles.contextBlock}>
+                    <span className={styles.contextLabel}>Key Insight</span>
+                    <p className={styles.contextText}>
+                      {dailyWord.context.keyThemeNote}
+                    </p>
+                  </div>
+                </div>
+
+                <div className={styles.contextFooter}>
+                  <div className={styles.crossRefList}>
+                    <span className={styles.contextLabel}>
+                      Related Passages:
+                    </span>
+                    {dailyWord.context.crossRefs.map((ref) => (
+                      <Link
+                        key={ref.label}
+                        href={`/read?book=${ref.bookId}&chapter=${ref.chapter}&verse=${ref.verse}&edition=${dailyWord.editionId}`}
+                        locale={locale}
+                        className={styles.crossRefChip}
+                      >
+                        {ref.label} ↗
+                      </Link>
+                    ))}
+                  </div>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      color: 'var(--color-text-muted)',
+                    }}
+                  >
+                    Study context (editorial note — Scripture quote above is
+                    verbatim {dailyWord.editionCode})
+                  </span>
+                </div>
+              </>
+            )}
+          </section>
 
           {/* 2. CONTINUE READING SECTION */}
           <div>
@@ -813,6 +984,14 @@ export default function TodayPage() {
                 style={{ textDecoration: 'none' }}
               >
                 🎬 {tNav('videos')}
+              </Link>
+              <Link
+                href="/videos#trusted-resources"
+                locale={locale}
+                className={styles.dailyWordBadge}
+                style={{ textDecoration: 'none' }}
+              >
+                🤝 Trusted Resources
               </Link>
               <Link
                 href="/widget"

@@ -151,10 +151,16 @@
   align-items: center;
 }
 
-:global([data-theme='glass']) .traditionToggle {
+:global([data-theme='glass']) .traditionToggle,
+:global([data-theme='royal']) .traditionToggle,
+:global([data-theme='candlelight']) .traditionToggle,
+:global([data-theme='velvet']) .traditionToggle {
   color: rgba(247, 244, 234, 0.92);
 }
 
-:global([data-theme='glass']) .tierHeading {
+:global([data-theme='glass']) .tierHeading,
+:global([data-theme='royal']) .tierHeading,
+:global([data-theme='candlelight']) .tierHeading,
+:global([data-theme='velvet']) .tierHeading {
   color: #e5c178;
 }

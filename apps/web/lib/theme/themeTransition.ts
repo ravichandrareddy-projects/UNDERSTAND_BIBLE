@@ -14,9 +14,36 @@ export interface UiThemeDefinition {
   label: string;
   tagline: string;
   swatchBg: string;
+  swatchSurface: string;
+  swatchText: string;
   swatchAccent: string;
+  swatchPrimary: string;
+  category: 'daylight' | 'evening';
+  contrastNote: string;
   isGlassSurface: boolean;
 }
+
+export interface UiPaletteDefinition {
+  id: AppPaletteMode;
+  label: string;
+  tagline: string;
+  swatches: [string, string, string, string];
+}
+
+export const UI_PALETTE_CATALOG: UiPaletteDefinition[] = [
+  {
+    id: 'sacred',
+    label: 'Sacred & Elegant',
+    tagline: 'Forest green, muted gold & warm ivory paper tones.',
+    swatches: ['#f7f4ea', '#183d32', '#c5a15a', '#292b28'],
+  },
+  {
+    id: 'heritage',
+    label: 'Heritage',
+    tagline: 'Byzantine navy, burnished bronze & soft parchment.',
+    swatches: ['#faf7f0', '#1c2d42', '#b8860b', '#1f2421'],
+  },
+];
 
 export const UI_THEME_CATALOG: UiThemeDefinition[] = [
   {
@@ -24,7 +51,38 @@ export const UI_THEME_CATALOG: UiThemeDefinition[] = [
     label: 'Sacred Ivory',
     tagline: 'Warm parchment daylight',
     swatchBg: '#f7f4ea',
-    swatchAccent: '#183d32',
+    swatchSurface: '#ffffff',
+    swatchText: '#292b28',
+    swatchAccent: '#c5a15a',
+    swatchPrimary: '#183d32',
+    category: 'daylight',
+    contrastNote: 'AA+',
+    isGlassSurface: false,
+  },
+  {
+    id: 'dawn',
+    label: 'Dawn Olive Linen',
+    tagline: 'Morning linen & botanical sage',
+    swatchBg: '#fbf8ef',
+    swatchSurface: '#fdfbf4',
+    swatchText: '#1c2822',
+    swatchAccent: '#b88c38',
+    swatchPrimary: '#2b5441',
+    category: 'daylight',
+    contrastNote: 'AA+',
+    isGlassSurface: false,
+  },
+  {
+    id: 'sepia',
+    label: 'Ancient Sepia',
+    tagline: 'Classic ink on aged scroll',
+    swatchBg: '#f4e8d1',
+    swatchSurface: '#faf0dd',
+    swatchText: '#3d3027',
+    swatchAccent: '#b8944d',
+    swatchPrimary: '#183d32',
+    category: 'daylight',
+    contrastNote: 'AA+',
     isGlassSurface: false,
   },
   {
@@ -32,55 +90,64 @@ export const UI_THEME_CATALOG: UiThemeDefinition[] = [
     label: 'Liquid Glass',
     tagline: 'Frosted emerald glass mist',
     swatchBg: '#061510',
+    swatchSurface: '#132820',
+    swatchText: '#ffffff',
     swatchAccent: '#e5c178',
+    swatchPrimary: '#2d8664',
+    category: 'evening',
+    contrastNote: 'AA',
     isGlassSurface: true,
   },
   {
     id: 'royal',
     label: 'Royal Sanctuary',
     tagline: 'Midnight sapphire & champagne gold',
-    swatchBg: '#091124',
+    swatchBg: '#070d1c',
+    swatchSurface: '#131f3b',
+    swatchText: '#f7f9ff',
     swatchAccent: '#f2cf7e',
+    swatchPrimary: '#3b6fd8',
+    category: 'evening',
+    contrastNote: 'AA',
     isGlassSurface: true,
-  },
-  {
-    id: 'dawn',
-    label: 'Dawn Olive Linen',
-    tagline: 'Morning linen & botanical sage',
-    swatchBg: '#fbf8ef',
-    swatchAccent: '#2b5441',
-    isGlassSurface: false,
   },
   {
     id: 'candlelight',
     label: 'Amber Candlelight',
     tagline: 'Warm low-blue-light evening glass',
-    swatchBg: '#120d08',
-    swatchAccent: '#eba94f',
+    swatchBg: '#110c07',
+    swatchSurface: '#281b10',
+    swatchText: '#fbf1df',
+    swatchAccent: '#f3c16d',
+    swatchPrimary: '#c9862b',
+    category: 'evening',
+    contrastNote: 'AA',
     isGlassSurface: true,
   },
   {
     id: 'velvet',
     label: 'Cathedral Velvet',
     tagline: 'Deep burgundy slate & rose gold',
-    swatchBg: '#170c15',
-    swatchAccent: '#ebb878',
+    swatchBg: '#150b13',
+    swatchSurface: '#2a1625',
+    swatchText: '#fcf3f6',
+    swatchAccent: '#eab875',
+    swatchPrimary: '#a34d6d',
+    category: 'evening',
+    contrastNote: 'AA',
     isGlassSurface: true,
-  },
-  {
-    id: 'sepia',
-    label: 'Ancient Sepia',
-    tagline: 'Classic ink on aged scroll',
-    swatchBg: '#f4e8d1',
-    swatchAccent: '#c5a15a',
-    isGlassSurface: false,
   },
   {
     id: 'dark',
     label: 'Night Obsidian',
     tagline: 'Minimal charcoal contrast',
     swatchBg: '#1a1d1a',
-    swatchAccent: '#2d6b55',
+    swatchSurface: '#262b26',
+    swatchText: '#f2efe6',
+    swatchAccent: '#d4b06a',
+    swatchPrimary: '#2d6b55',
+    category: 'evening',
+    contrastNote: 'AA+',
     isGlassSurface: false,
   },
 ];
