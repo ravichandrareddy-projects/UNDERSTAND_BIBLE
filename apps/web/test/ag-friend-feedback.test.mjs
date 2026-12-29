@@ -268,6 +268,8 @@ test('Map defaults to fast Esri Relief CDN tiles and /download page exists', () 
     path.join(webRoot, 'app/[locale]/download/page.tsx'),
     'utf8',
   );
-  assert.ok(dlPage.includes('install-desktop-pwa-btn'));
-  assert.ok(dlPage.includes('Native Windows Installer (Rust / Tauri v2)'));
+  assert.ok(dlPage.includes('direct-exe-download-btn'));
+  assert.ok(dlPage.includes('href="/downloads/UnderstandBible.exe"'));
+  assert.ok(dlPage.includes('download="UnderstandBible.exe"'));
+  assert.ok(!dlPage.includes('github.com'));
 });
