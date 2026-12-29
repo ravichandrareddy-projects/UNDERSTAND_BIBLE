@@ -273,3 +273,37 @@ test('Map defaults to fast Esri Relief CDN tiles and /download page exists', () 
   assert.ok(dlPage.includes('download="UnderstandBible.exe"'));
   assert.ok(!dlPage.includes('github.com'));
 });
+
+test('Daily Live Wallpaper engine, auto-sync component, and dedicated Settings tab exist', () => {
+  const engine = fs.readFileSync(
+    path.join(webRoot, 'lib/wallpaper/dailyWallpaperEngine.ts'),
+    'utf8',
+  );
+  assert.ok(engine.includes('DAILY_WALLPAPER_PREFS_KEY'));
+  assert.ok(engine.includes('renderDailyWallpaperPng'));
+  assert.ok(engine.includes('applyDailyWallpaperNow'));
+  assert.ok(engine.includes('setOsWallpaperViaTauri'));
+  assert.ok(engine.includes('getLocalYmd'));
+
+  const sync = fs.readFileSync(
+    path.join(webRoot, 'components/wallpaper/DailyWallpaperSync.tsx'),
+    'utf8',
+  );
+  assert.ok(sync.includes('isTauriNative()'));
+  assert.ok(sync.includes('applyDailyWallpaperNow'));
+
+  const shell = fs.readFileSync(
+    path.join(webRoot, 'components/layout/AppShell.tsx'),
+    'utf8',
+  );
+  assert.ok(shell.includes('DailyWallpaperSync'));
+
+  const settings = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/settings/page.tsx'),
+    'utf8',
+  );
+  assert.ok(settings.includes("id: 'wallpaper'"));
+  assert.ok(settings.includes('daily-wallpaper-toggle'));
+  assert.ok(settings.includes('daily-wallpaper-apply-now'));
+  assert.ok(settings.includes('daily-wallpaper-status'));
+});

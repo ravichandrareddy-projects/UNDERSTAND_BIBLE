@@ -25,6 +25,19 @@ import {
   type VoiceMicMode,
   type VoicePrefs,
 } from '../../../lib/audio/voicePrefs';
+import { getDailyWord } from '../../../data/bible/dailyWords';
+import {
+  applyDailyWallpaperNow,
+  DAILY_WALLPAPER_EVENT,
+  DEFAULT_DAILY_WALLPAPER_PREFS,
+  getLocalYmd,
+  loadDailyWallpaperPrefs,
+  saveDailyWallpaperPrefs,
+  SCENERY_SCENES,
+  WALLPAPER_BG_THEMES,
+  type DailyWallpaperPrefs,
+  type WallpaperBgStyle,
+} from '../../../lib/wallpaper/dailyWallpaperEngine';
 import { isTauriNative } from '../../../lib/platform/tauriBridge';
 import styles from '../../../components/pages/pages.module.css';
 
@@ -34,6 +47,7 @@ type SettingsSectionId =
   | 'theme'
   | 'reading'
   | 'voice'
+  | 'wallpaper'
   | 'desktop'
   | 'profile';
 
@@ -74,10 +88,16 @@ const SETTINGS_SECTIONS: Array<{
     summary: '1-time mic setup & auto-listen',
   },
   {
+    id: 'wallpaper',
+    icon: '🖼',
+    label: 'Daily Wallpaper',
+    summary: 'Auto-change desktop daily',
+  },
+  {
     id: 'desktop',
     icon: '💻',
     label: 'Desktop & Tools',
-    summary: 'Windows app, wallpapers & widget',
+    summary: 'Windows app, widget & library',
   },
   {
     id: 'profile',
@@ -109,6 +129,13 @@ export default function SettingsPage() {
     useState<PageAnimationStyle>('3d-turn');
   const [voicePrefs, setVoicePrefs] = useState<VoicePrefs>(DEFAULT_VOICE_PREFS);
   const [micStatusMsg, setMicStatusMsg] = useState<string | null>(null);
+  const [wallpaperPrefs, setWallpaperPrefs] = useState<DailyWallpaperPrefs>(
+    DEFAULT_DAILY_WALLPAPER_PREFS,
+  );
+  const [wallpaperStatusMsg, setWallpaperStatusMsg] = useState<string | null>(
+    null,
+  );
+  const [applyingWallpaper, setApplyingWallpaper] = useState(false);
   const [runningInTauri, setRunningInTauri] = useState(
     process.env.NEXT_PUBLIC_IS_TAURI === '1',
   );
@@ -117,6 +144,14 @@ export default function SettingsPage() {
     setRunningInTauri(
       process.env.NEXT_PUBLIC_IS_TAURI === '1' || isTauriNative(),
     );
+  }, []);
+
+  useEffect(() => {
+    const syncWallpaper = () => setWallpaperPrefs(loadDailyWallpaperPrefs());
+    syncWallpaper();
+    window.addEventListener(DAILY_WALLPAPER_EVENT, syncWallpaper);
+    return () =>
+      window.removeEventListener(DAILY_WALLPAPER_EVENT, syncWallpaper);
   }, []);
 
   useEffect(() => {
@@ -626,7 +661,325 @@ export default function SettingsPage() {
               </div>
             )}
 
-            {/* 6. DESKTOP & TOOLS */}
+            {/* 6. DAILY LIVE WALLPAPER */}
+            {activeSection === 'wallpaper' &&
+              (() => {
+                const todayWord = getDailyWord(new Date(), currentLocale);
+                const todayYmd = getLocalYmd();
+                const isAppliedToday =
+                  wallpaperPrefs.lastAppliedDate === todayYmd;
+
+                const handleToggleAuto = async (nextEnabled: boolean) => {
+                  const updated = saveDailyWallpaperPrefs({
+                    enabled: nextEnabled,
+                  });
+                  setWallpaperPrefs(updated);
+                  if (nextEnabled && runningInTauri) {
+                    setApplyingWallpaper(true);
+                    setWallpaperStatusMsg(
+                      "Applying today's Word to your desktop wallpaper...",
+                    );
+                    const res = await applyDailyWallpaperNow(currentLocale, {
+                      force: true,
+                      overridePrefs: { enabled: true },
+                    });
+                    setWallpaperPrefs(res.prefs);
+                    setWallpaperStatusMsg(res.message);
+                    setApplyingWallpaper(false);
+                  } else {
+                    setWallpaperStatusMsg(
+                      nextEnabled
+                        ? runningInTauri
+                          ? 'Daily auto-wallpaper turned on.'
+                          : 'Saved! Automatic desktop wallpaper switching runs inside the Windows Desktop App.'
+                        : 'Daily auto-wallpaper turned off. Your desktop wallpaper will stay unchanged.',
+                    );
+                  }
+                };
+
+                const handleApplyNow = async () => {
+                  setApplyingWallpaper(true);
+                  setWallpaperStatusMsg(
+                    "Rendering Today's Word wallpaper and applying...",
+                  );
+                  const res = await applyDailyWallpaperNow(currentLocale, {
+                    force: true,
+                  });
+                  setWallpaperPrefs(res.prefs);
+                  setWallpaperStatusMsg(res.message);
+                  setApplyingWallpaper(false);
+                };
+
+                return (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 'var(--space-4)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontSize: 'var(--text-sm)',
+                        color: 'var(--color-text-secondary)',
+                        margin: 0,
+                      }}
+                    >
+                      Automatically updates your Windows desktop wallpaper every
+                      day with Today&apos;s Word and curated biblical scenery.
+                      Today&apos;s verse stays on the right so desktop icons on
+                      the left remain clear.
+                    </p>
+
+                    {/* Auto-Update Toggle */}
+                    <div>
+                      <div className={styles.settingLabel}>
+                        Automatic Daily Update
+                      </div>
+                      <div
+                        className={styles.themeButtons}
+                        style={{ flexWrap: 'wrap' }}
+                      >
+                        <button
+                          type="button"
+                          data-testid="daily-wallpaper-toggle"
+                          aria-pressed={wallpaperPrefs.enabled}
+                          disabled={applyingWallpaper}
+                          className={`${styles.themeBtn} ${wallpaperPrefs.enabled ? styles.themeBtnActive : ''}`}
+                          onClick={() =>
+                            void handleToggleAuto(!wallpaperPrefs.enabled)
+                          }
+                        >
+                          {wallpaperPrefs.enabled
+                            ? '● ON — Auto-change daily'
+                            : '○ OFF — Manual only'}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="daily-wallpaper-apply-now"
+                          disabled={applyingWallpaper}
+                          className={styles.themeBtn}
+                          onClick={() => void handleApplyNow()}
+                        >
+                          {applyingWallpaper
+                            ? 'Applying...'
+                            : "🖥 Apply Today's Wallpaper Now"}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Resolution */}
+                    <div>
+                      <div className={styles.settingLabel}>
+                        Desktop Resolution
+                      </div>
+                      <div className={styles.themeButtons}>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${wallpaperPrefs.presetId === 'desktop-hd' ? styles.themeBtnActive : ''}`}
+                          onClick={() => {
+                            const updated = saveDailyWallpaperPrefs({
+                              presetId: 'desktop-hd',
+                            });
+                            setWallpaperPrefs(updated);
+                          }}
+                        >
+                          HD (1920×1080)
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${wallpaperPrefs.presetId === 'desktop-4k' ? styles.themeBtnActive : ''}`}
+                          onClick={() => {
+                            const updated = saveDailyWallpaperPrefs({
+                              presetId: 'desktop-4k',
+                            });
+                            setWallpaperPrefs(updated);
+                          }}
+                        >
+                          4K UHD (3840×2160)
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Backdrop Style */}
+                    <div>
+                      <div className={styles.settingLabel}>Backdrop Style</div>
+                      <div
+                        className={styles.themeButtons}
+                        style={{
+                          flexWrap: 'wrap',
+                          marginBottom: 'var(--space-2)',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${wallpaperPrefs.backdropMode === 'scenery' ? styles.themeBtnActive : ''}`}
+                          onClick={() => {
+                            const updated = saveDailyWallpaperPrefs({
+                              backdropMode: 'scenery',
+                            });
+                            setWallpaperPrefs(updated);
+                          }}
+                        >
+                          Scenery Pack (15)
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.themeBtn} ${wallpaperPrefs.backdropMode === 'gradient' ? styles.themeBtnActive : ''}`}
+                          onClick={() => {
+                            const updated = saveDailyWallpaperPrefs({
+                              backdropMode: 'gradient',
+                            });
+                            setWallpaperPrefs(updated);
+                          }}
+                        >
+                          Gradient Themes
+                        </button>
+                      </div>
+
+                      {wallpaperPrefs.backdropMode === 'scenery' ? (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '6px',
+                          }}
+                        >
+                          <button
+                            type="button"
+                            className={`${styles.themeBtn} ${wallpaperPrefs.sceneryId === 'auto' ? styles.themeBtnActive : ''}`}
+                            onClick={() => {
+                              const updated = saveDailyWallpaperPrefs({
+                                sceneryId: 'auto',
+                              });
+                              setWallpaperPrefs(updated);
+                            }}
+                          >
+                            Auto Daily Rotation
+                          </button>
+                          {SCENERY_SCENES.map((scene) => (
+                            <button
+                              key={scene.id}
+                              type="button"
+                              className={`${styles.themeBtn} ${wallpaperPrefs.sceneryId === scene.id ? styles.themeBtnActive : ''}`}
+                              onClick={() => {
+                                const updated = saveDailyWallpaperPrefs({
+                                  sceneryId: scene.id,
+                                });
+                                setWallpaperPrefs(updated);
+                              }}
+                            >
+                              {scene.label}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '6px',
+                          }}
+                        >
+                          {(
+                            Object.keys(
+                              WALLPAPER_BG_THEMES,
+                            ) as WallpaperBgStyle[]
+                          ).map((bgKey) => (
+                            <button
+                              key={bgKey}
+                              type="button"
+                              className={`${styles.themeBtn} ${wallpaperPrefs.bgStyle === bgKey ? styles.themeBtnActive : ''}`}
+                              onClick={() => {
+                                const updated = saveDailyWallpaperPrefs({
+                                  bgStyle: bgKey,
+                                });
+                                setWallpaperPrefs(updated);
+                              }}
+                            >
+                              {WALLPAPER_BG_THEMES[bgKey].label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Live Status Card */}
+                    <div
+                      className={styles.statusNotice}
+                      data-testid="daily-wallpaper-status"
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '4px',
+                      }}
+                    >
+                      <strong>
+                        Today&apos;s Word: {todayWord.word} —{' '}
+                        {todayWord.reference} ({todayWord.editionCode})
+                      </strong>
+                      <span>
+                        Status:{' '}
+                        {runningInTauri
+                          ? isAppliedToday
+                            ? `✓ Applied to your desktop today (${wallpaperPrefs.lastAppliedDate})`
+                            : wallpaperPrefs.enabled
+                              ? 'Pending automatic sync'
+                              : 'Auto-update paused'
+                          : 'Browser preview mode — install the Windows Desktop App for automatic OS wallpaper changes.'}
+                      </span>
+                      {wallpaperPrefs.lastAppliedDate && (
+                        <span>
+                          Last applied: {wallpaperPrefs.lastAppliedDate}
+                          {wallpaperPrefs.lastAppliedWord
+                            ? ` · ${wallpaperPrefs.lastAppliedWord}`
+                            : ''}
+                          {wallpaperPrefs.lastAppliedRef
+                            ? ` (${wallpaperPrefs.lastAppliedRef})`
+                            : ''}
+                        </span>
+                      )}
+                      {wallpaperStatusMsg && <span>{wallpaperStatusMsg}</span>}
+                      {!wallpaperStatusMsg && wallpaperPrefs.lastError && (
+                        <span>Note: {wallpaperPrefs.lastError}</span>
+                      )}
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: 'var(--space-2)',
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <Link
+                        href="/wallpapers"
+                        locale={currentLocale}
+                        style={{ textDecoration: 'none' }}
+                      >
+                        <div className={styles.themeBtn}>
+                          Open Wallpaper Studio &amp; Preview →
+                        </div>
+                      </Link>
+                      {!runningInTauri && (
+                        <Link
+                          href="/download"
+                          locale={currentLocale}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <div
+                            className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                          >
+                            💻 Download Windows App (.exe)
+                          </div>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {/* 7. DESKTOP & TOOLS */}
             {activeSection === 'desktop' && (
               <div
                 style={{
@@ -649,13 +1002,6 @@ export default function SettingsPage() {
                   </Link>
                 )}
                 <Link
-                  href="/wallpapers"
-                  locale={currentLocale}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <div className={styles.themeBtn}>🖼 Daily Wallpapers</div>
-                </Link>
-                <Link
                   href="/widget"
                   locale={currentLocale}
                   style={{ textDecoration: 'none' }}
@@ -672,7 +1018,7 @@ export default function SettingsPage() {
               </div>
             )}
 
-            {/* 7. BIBLE & SETUP */}
+            {/* 8. BIBLE & SETUP */}
             {activeSection === 'profile' && (
               <div
                 style={{

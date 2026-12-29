@@ -8,6 +8,7 @@ import { DesktopNav } from './DesktopNav';
 import { TopBar } from './TopBar';
 import { StartupSplash } from './StartupSplash';
 import { FloatingVoiceFab } from '../reader/FloatingVoiceFab';
+import { DailyWallpaperSync } from '../wallpaper/DailyWallpaperSync';
 import styles from './AppShell.module.css';
 
 interface AppShellProps {
@@ -90,6 +91,7 @@ export function AppShell({ locale, children }: AppShellProps) {
   return (
     <div className={styles.shell}>
       <StartupSplash />
+      <DailyWallpaperSync locale={locale} />
       {/* Ambient volumetric smoke fades softly in/out between Normal and Liquid Glass themes */}
       <div className={styles.glassSmokeBackdrop} aria-hidden="true">
         <div className={styles.smokePlumeEmerald} data-smoke-plume="true" />
