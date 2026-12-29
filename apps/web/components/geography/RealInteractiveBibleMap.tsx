@@ -138,16 +138,26 @@ interface HistoricalLabelSpec {
 }
 
 const TILE_PROVIDERS: Record<MapTileLayerId, TileProviderConfig> = {
-  ancient: {
-    id: 'ancient',
-    label: 'Ancient Atlas',
-    title: 'Ancient Atlas (CAWM Historical Topography & Coastlines)',
-    url: 'https://cawm.lib.uiowa.edu/tiles/{z}/{x}/{y}.png',
-    attribution:
-      'Consortium of Ancient World Mappers (CAWM / University of Iowa, CC BY 4.0)',
+  relief: {
+    id: 'relief',
+    label: 'Ancient Relief',
+    title: 'Fast Earth Relief Atlas (Esri World Shaded Relief — ~150ms CDN)',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Esri World Shaded Relief',
     minZoom: 2,
-    maxNativeZoom: 11,
+    maxNativeZoom: 13,
     maxZoom: 15,
+    fallbackId: 'satellite',
+  },
+  satellite: {
+    id: 'satellite',
+    label: 'Satellite',
+    title: 'Fast Satellite Imagery (Esri World Imagery — ~115ms CDN)',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Esri World Imagery',
+    minZoom: 2,
+    maxNativeZoom: 17,
+    maxZoom: 17,
     fallbackId: 'relief',
   },
   roman: {
@@ -161,28 +171,19 @@ const TILE_PROVIDERS: Record<MapTileLayerId, TileProviderConfig> = {
     minZoom: 4,
     maxNativeZoom: 11,
     maxZoom: 15,
-    fallbackId: 'ancient',
+    fallbackId: 'relief',
   },
-  relief: {
-    id: 'relief',
-    label: 'Earth Relief',
-    title: 'Physical Earth Relief (Esri World Shaded Relief)',
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Esri World Shaded Relief',
+  ancient: {
+    id: 'ancient',
+    label: 'CAWM Atlas',
+    title:
+      'Ancient Atlas (CAWM / University of Iowa — external university server, may be slow)',
+    url: 'https://cawm.lib.uiowa.edu/tiles/{z}/{x}/{y}.png',
+    attribution:
+      'Consortium of Ancient World Mappers (CAWM / University of Iowa, CC BY 4.0)',
     minZoom: 2,
-    maxNativeZoom: 13,
+    maxNativeZoom: 11,
     maxZoom: 15,
-    fallbackId: 'ancient',
-  },
-  satellite: {
-    id: 'satellite',
-    label: 'Satellite',
-    title: 'Satellite Landscape Imagery (Esri World Imagery)',
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Esri World Imagery',
-    minZoom: 2,
-    maxNativeZoom: 17,
-    maxZoom: 17,
     fallbackId: 'relief',
   },
 };
@@ -928,7 +929,7 @@ export function RealInteractiveBibleMap({
   onSelectWaypoint,
   height,
   ariaLabel = 'Interactive biblical world map',
-  defaultTileLayer = 'ancient',
+  defaultTileLayer = 'relief',
   fitTrigger,
 }: RealInteractiveBibleMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -984,6 +985,7 @@ export function RealInteractiveBibleMap({
     useState<MapSearchEntry | null>(null);
   const [currentZoom, setCurrentZoom] = useState<number>(DEFAULT_ZOOM);
   const [tileNotice, setTileNotice] = useState<string | null>(null);
+  const [isTilesLoading, setIsTilesLoading] = useState(true);
   const [retryNonce, setRetryNonce] = useState(0);
   const autoFallbackAttemptedRef = useRef(false);
   const userOverrodeLayerRef = useRef(false);
@@ -1051,6 +1053,7 @@ export function RealInteractiveBibleMap({
       minZoom: 2,
       maxZoom: 17,
       preferCanvas: true,
+      fadeAnimation: false,
       zoomControl: false,
       attributionControl: true,
       dragging: true,
@@ -1208,8 +1211,23 @@ export function RealInteractiveBibleMap({
 
     let loadedTiles = 0;
     let failedTiles = 0;
+    setIsTilesLoading(true);
 
-    // Fast edge-cached physical relief underlay (~300ms cold) prevents waiting on slower CAWM tiles
+    // Watchdog: if an external tile server (e.g. CAWM Iowa) stalls with 0 loaded tiles, switch to fast Esri Relief automatically
+    const stallTimer = window.setTimeout(() => {
+      if (cancelled || loadedTiles > 0) return;
+      if (tileLayerId !== 'relief') {
+        const fallback = TILE_PROVIDERS.relief;
+        setTileNotice(
+          `${provider.label} took too long to respond — switched to fast ${fallback.label}.`,
+        );
+        setTileLayerId(fallback.id);
+      } else {
+        setIsTilesLoading(false);
+      }
+    }, 3500);
+
+    // Fast edge-cached physical relief underlay (~150ms) prevents blank screens when user selects CAWM Ancient
     let reliefUnderlay: L.TileLayer | null = null;
     if (tileLayerId === 'ancient') {
       const reliefProvider = TILE_PROVIDERS.relief;
@@ -1234,7 +1252,7 @@ export function RealInteractiveBibleMap({
       keepBuffer: 1,
       updateWhenZooming: false,
       updateWhenIdle: true,
-      updateInterval: 250,
+      updateInterval: 200,
       zIndex: 2,
     });
 
@@ -1242,6 +1260,7 @@ export function RealInteractiveBibleMap({
       if (cancelled) return;
       loadedTiles += 1;
       failedTiles = 0;
+      setIsTilesLoading(false);
       setTileNotice((prev) =>
         prev && prev.includes('unreachable') ? null : prev,
       );
@@ -1250,7 +1269,8 @@ export function RealInteractiveBibleMap({
     const handleTileError = () => {
       if (cancelled) return;
       failedTiles += 1;
-      if (loadedTiles === 0 && failedTiles >= 4) {
+      if (loadedTiles === 0 && failedTiles >= 2) {
+        setIsTilesLoading(false);
         if (!autoFallbackAttemptedRef.current) {
           autoFallbackAttemptedRef.current = true;
           const fallback = TILE_PROVIDERS[provider.fallbackId];
@@ -1272,6 +1292,7 @@ export function RealInteractiveBibleMap({
 
     return () => {
       cancelled = true;
+      window.clearTimeout(stallTimer);
       primaryLayer.off('tileload', handleTileLoad);
       primaryLayer.off('tileerror', handleTileError);
       reliefUnderlay?.remove();
@@ -2008,6 +2029,12 @@ export function RealInteractiveBibleMap({
       data-fullscreen={isFullscreen ? 'true' : 'false'}
     >
       <div ref={containerRef} className={styles.mapCanvas} />
+
+      {isTilesLoading && (
+        <div className={styles.tileLoadingPill} role="status">
+          Loading map…
+        </div>
+      )}
 
       {/* Top Overlay: Historical Base Map Selector + Era Labels + Verse Refs + Full Screen + Zoom Level */}
       <div className={styles.topLeftControls}>

@@ -730,19 +730,10 @@ export default function GeographyPage() {
   );
 
   const placesDefaultTileLayer: MapTileLayerId = useMemo(() => {
-    if (
-      placesOverlayJourney &&
-      placesOverlayJourney.category !== 'old_testament'
-    ) {
-      return 'roman';
-    }
-    return 'ancient';
-  }, [placesOverlayJourney]);
+    return 'relief';
+  }, []);
 
-  const journeysDefaultTileLayer: MapTileLayerId = useMemo(
-    () => (activeJourney.category === 'old_testament' ? 'ancient' : 'roman'),
-    [activeJourney.category],
-  );
+  const journeysDefaultTileLayer: MapTileLayerId = useMemo(() => 'relief', []);
 
   const handleSelectRegion = useCallback((preset: RegionPreset) => {
     setPlacesOverlayJourneyId('none');

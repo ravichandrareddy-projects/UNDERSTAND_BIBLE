@@ -515,6 +515,15 @@ export default function SettingsPage() {
               >
                 <div className={styles.themeBtn}>🏛 Licensed Library</div>
               </Link>
+              <Link
+                href="/download"
+                locale={currentLocale}
+                style={{ textDecoration: 'none' }}
+              >
+                <div className={`${styles.themeBtn} ${styles.themeBtnActive}`}>
+                  💻 Download for Windows
+                </div>
+              </Link>
             </div>
           </div>
 

@@ -254,3 +254,20 @@ test('Voice parser handles merged digits (John 316, John 44, Psalm 231) and pers
   assert.ok(settings.includes('Always Listening (Hands-Free)'));
   assert.ok(settings.includes('requestMicPermissionOnce'));
 });
+
+test('Map defaults to fast Esri Relief CDN tiles and /download page exists', () => {
+  const realMap = fs.readFileSync(
+    path.join(webRoot, 'components/geography/RealInteractiveBibleMap.tsx'),
+    'utf8',
+  );
+  assert.ok(realMap.includes("defaultTileLayer = 'relief'"));
+  assert.ok(realMap.includes('fadeAnimation: false'));
+  assert.ok(realMap.includes('stallTimer'));
+
+  const dlPage = fs.readFileSync(
+    path.join(webRoot, 'app/[locale]/download/page.tsx'),
+    'utf8',
+  );
+  assert.ok(dlPage.includes('install-desktop-pwa-btn'));
+  assert.ok(dlPage.includes('Native Windows Installer (Rust / Tauri v2)'));
+});
