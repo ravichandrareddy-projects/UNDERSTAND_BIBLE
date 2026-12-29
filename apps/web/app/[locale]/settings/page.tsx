@@ -25,6 +25,7 @@ import {
   type VoiceMicMode,
   type VoicePrefs,
 } from '../../../lib/audio/voicePrefs';
+import { isTauriNative } from '../../../lib/platform/tauriBridge';
 import styles from '../../../components/pages/pages.module.css';
 
 type SettingsSectionId =
@@ -108,6 +109,11 @@ export default function SettingsPage() {
     useState<PageAnimationStyle>('3d-turn');
   const [voicePrefs, setVoicePrefs] = useState<VoicePrefs>(DEFAULT_VOICE_PREFS);
   const [micStatusMsg, setMicStatusMsg] = useState<string | null>(null);
+  const [runningInTauri, setRunningInTauri] = useState(false);
+
+  useEffect(() => {
+    setRunningInTauri(isTauriNative());
+  }, []);
 
   useEffect(() => {
     const syncVoice = () => setVoicePrefs(loadVoicePrefs());
@@ -625,17 +631,19 @@ export default function SettingsPage() {
                   flexWrap: 'wrap',
                 }}
               >
-                <Link
-                  href="/download"
-                  locale={currentLocale}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <div
-                    className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                {!runningInTauri && (
+                  <Link
+                    href="/download"
+                    locale={currentLocale}
+                    style={{ textDecoration: 'none' }}
                   >
-                    💻 Download Windows App (Rust / Tauri)
-                  </div>
-                </Link>
+                    <div
+                      className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                    >
+                      💻 Download Windows App (.exe)
+                    </div>
+                  </Link>
+                )}
                 <Link
                   href="/wallpapers"
                   locale={currentLocale}

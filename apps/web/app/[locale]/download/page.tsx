@@ -1,15 +1,22 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Link } from '../../../i18n/navigation';
 import type { Locale } from '../../../i18n/config';
 import { PageHeader } from '../../../components/layout/PageHeader';
 import { PageContent } from '../../../components/layout/PageContent';
+import { isTauriNative } from '../../../lib/platform/tauriBridge';
 import styles from '../../../components/pages/pages.module.css';
 
 export default function DownloadPage() {
   const params = useParams();
   const locale = (params?.locale as Locale) ?? 'en';
+  const [runningInTauri, setRunningInTauri] = useState(false);
+
+  useEffect(() => {
+    setRunningInTauri(isTauriNative());
+  }, []);
 
   return (
     <>
@@ -60,38 +67,44 @@ export default function DownloadPage() {
                 alignItems: 'center',
               }}
             >
-              <a
-                href="/downloads/UnderstandBible.exe"
-                download="UnderstandBible.exe"
-                className={`${styles.themeBtn} ${styles.themeBtnActive}`}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 22px',
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                }}
-                data-testid="direct-exe-download-btn"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+              {runningInTauri ? (
+                <span className={styles.featureBadge}>
+                  ✓ You are already running the Desktop App
+                </span>
+              ) : (
+                <a
+                  href="/downloads/UnderstandBible.exe"
+                  download="UnderstandBible.exe"
+                  className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '12px 22px',
+                    fontSize: '15px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                  }}
+                  data-testid="direct-exe-download-btn"
                 >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Download UnderstandBible.exe</span>
-              </a>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download UnderstandBible.exe</span>
+                </a>
+              )}
               <Link
                 href="/read"
                 locale={locale}
