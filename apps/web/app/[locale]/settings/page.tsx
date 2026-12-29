@@ -27,11 +27,72 @@ import {
 } from '../../../lib/audio/voicePrefs';
 import styles from '../../../components/pages/pages.module.css';
 
+type SettingsSectionId =
+  | 'language'
+  | 'palette'
+  | 'theme'
+  | 'reading'
+  | 'voice'
+  | 'desktop'
+  | 'profile';
+
+const SETTINGS_SECTIONS: Array<{
+  id: SettingsSectionId;
+  icon: string;
+  label: string;
+  summary: string;
+}> = [
+  {
+    id: 'language',
+    icon: '🌐',
+    label: 'Language',
+    summary: 'Interface language (20 locales)',
+  },
+  {
+    id: 'palette',
+    icon: '🎨',
+    label: 'Color Palette',
+    summary: 'Sacred & Elegant or Heritage',
+  },
+  {
+    id: 'theme',
+    icon: '✨',
+    label: 'Theme',
+    summary: 'Daylight paper & evening glass',
+  },
+  {
+    id: 'reading',
+    icon: 'Aa',
+    label: 'Font & Animation',
+    summary: 'Scripture font & page turns',
+  },
+  {
+    id: 'voice',
+    icon: '🎙',
+    label: 'Voice Navigation',
+    summary: '1-time mic setup & auto-listen',
+  },
+  {
+    id: 'desktop',
+    icon: '💻',
+    label: 'Desktop & Tools',
+    summary: 'Windows app, wallpapers & widget',
+  },
+  {
+    id: 'profile',
+    icon: '📖',
+    label: 'Bible & Setup',
+    summary: 'Tradition, edition & reset',
+  },
+];
+
 export default function SettingsPage() {
   const params = useParams();
   const router = useRouter();
   const currentLocale = (params?.locale as Locale) ?? 'en';
 
+  const [activeSection, setActiveSection] =
+    useState<SettingsSectionId>('language');
   const [activeTheme, setActiveTheme] = useState<AppThemeMode>('light');
   const [activePalette, setActivePalette] = useState<'sacred' | 'heritage'>(
     'sacred',
@@ -167,415 +228,499 @@ export default function SettingsPage() {
     router.push(`/${currentLocale}/onboarding`);
   };
 
+  const currentMeta =
+    SETTINGS_SECTIONS.find((s) => s.id === activeSection) ??
+    SETTINGS_SECTIONS[0]!;
+
   return (
     <>
-      <PageHeader title="Settings" />
+      <PageHeader
+        title="Settings"
+        subtitle="Select a category on the left to adjust one section cleanly."
+      />
       <PageContent>
-        <div style={{ maxWidth: '48rem' }}>
-          {/* Language Selection */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Language</div>
-            <div
-              style={{
-                display: 'flex',
-                gap: 'var(--space-2)',
-                marginBlockStart: 'var(--space-2)',
-                flexWrap: 'wrap',
-              }}
+        <div className={styles.settingsSplitLayout}>
+          {/* Left Side Headings Navigation */}
+          <nav
+            aria-label="Settings categories"
+            className={styles.settingsSidebar}
+            data-testid="settings-side-headings"
+          >
+            {SETTINGS_SECTIONS.map((sec) => {
+              const isActive = activeSection === sec.id;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => setActiveSection(sec.id)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`${styles.settingsSideBtn} ${isActive ? styles.settingsSideBtnActive : ''}`}
+                  data-testid={`settings-tab-${sec.id}`}
+                >
+                  <span className={styles.settingsSideIcon} aria-hidden="true">
+                    {sec.icon}
+                  </span>
+                  <span className={styles.settingsSideText}>
+                    <span className={styles.settingsSideTitle}>
+                      {sec.label}
+                    </span>
+                    <span className={styles.settingsSideSummary}>
+                      {sec.summary}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right Single Active Section Panel */}
+          <section
+            className={styles.featurePanel}
+            aria-label={currentMeta.label}
+            style={{ padding: 'var(--space-6)' }}
+          >
+            <h2
+              className={styles.featurePanelTitle}
+              style={{ fontSize: 'var(--text-xl)', marginBottom: '4px' }}
             >
-              {locales.map((loc) => (
+              {currentMeta.icon} {currentMeta.label}
+            </h2>
+            <p className={styles.featurePanelDesc}>{currentMeta.summary}</p>
+
+            {/* 1. LANGUAGE */}
+            {activeSection === 'language' && (
+              <div
+                style={{
+                  display: 'flex',
+                  gap: 'var(--space-2)',
+                  flexWrap: 'wrap',
+                }}
+              >
+                {locales.map((loc) => (
+                  <Link
+                    key={loc}
+                    href="/settings"
+                    locale={loc}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <div
+                      className={`${styles.themeBtn} ${loc === currentLocale ? styles.themeBtnActive : ''}`}
+                    >
+                      {localeNames[loc]}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {/* 2. COLOR PALETTE */}
+            {activeSection === 'palette' && (
+              <>
+                <p
+                  style={{
+                    fontSize: 'var(--text-xs)',
+                    color: 'var(--color-text-secondary)',
+                    marginBlockEnd: 'var(--space-2)',
+                  }}
+                >
+                  Choose your overall interface warmth &amp; accent heritage.
+                  Applies across paper modes and adds subtle accent tints to
+                  glass themes.
+                </p>
+                <div className={styles.paletteGrid}>
+                  {UI_PALETTE_CATALOG.map((pal) => {
+                    const isActive = activePalette === pal.id;
+                    return (
+                      <button
+                        type="button"
+                        key={pal.id}
+                        aria-pressed={isActive}
+                        className={`${styles.paletteCard} ${isActive ? styles.paletteCardActive : ''}`}
+                        onClick={() => handlePaletteChange(pal.id)}
+                      >
+                        <div className={styles.themeCardTitleRow}>
+                          <span className={styles.themeCardName}>
+                            {pal.label}
+                          </span>
+                          {isActive && (
+                            <span className={styles.featureBadge}>
+                              ✓ Active
+                            </span>
+                          )}
+                        </div>
+                        <div className={styles.swatchRow} aria-hidden="true">
+                          {pal.swatches.map((hex) => (
+                            <span
+                              key={hex}
+                              className={styles.swatchDot}
+                              style={{ backgroundColor: hex }}
+                              title={hex}
+                            />
+                          ))}
+                        </div>
+                        <span className={styles.themeCardTagline}>
+                          {pal.tagline}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
+            {/* 3. THEME */}
+            {activeSection === 'theme' && (
+              <>
+                <div className={styles.themeGroupLabel}>
+                  Daylight &amp; Paper
+                </div>
+                <div className={styles.themeSwatchGrid}>
+                  {UI_THEME_CATALOG.filter(
+                    (t) => t.category === 'daylight',
+                  ).map((themeDef) => {
+                    const isActive = activeTheme === themeDef.id;
+                    return (
+                      <button
+                        type="button"
+                        key={themeDef.id}
+                        aria-pressed={isActive}
+                        className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
+                        onClick={() => handleThemeChange(themeDef.id)}
+                      >
+                        <div
+                          className={styles.themePreviewBar}
+                          style={{
+                            backgroundColor: themeDef.swatchBg,
+                            color: themeDef.swatchText,
+                            borderColor: themeDef.swatchAccent,
+                          }}
+                        >
+                          <span>Aa · John 1:5</span>
+                          <span
+                            className={styles.swatchDot}
+                            style={{
+                              width: '14px',
+                              height: '14px',
+                              backgroundColor: themeDef.swatchAccent,
+                            }}
+                          />
+                        </div>
+                        <div className={styles.themeCardTitleRow}>
+                          <span className={styles.themeCardName}>
+                            {themeDef.label}
+                          </span>
+                          <span className={styles.featureBadge}>
+                            {isActive ? '✓' : themeDef.contrastNote}
+                          </span>
+                        </div>
+                        <span className={styles.themeCardTagline}>
+                          {themeDef.tagline}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className={styles.themeGroupLabel}>
+                  Evening &amp; Glass
+                </div>
+                <div className={styles.themeSwatchGrid}>
+                  {UI_THEME_CATALOG.filter((t) => t.category === 'evening').map(
+                    (themeDef) => {
+                      const isActive = activeTheme === themeDef.id;
+                      return (
+                        <button
+                          type="button"
+                          key={themeDef.id}
+                          aria-pressed={isActive}
+                          className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
+                          onClick={() => handleThemeChange(themeDef.id)}
+                        >
+                          <div
+                            className={styles.themePreviewBar}
+                            style={{
+                              backgroundColor: themeDef.swatchSurface,
+                              color: themeDef.swatchText,
+                              borderColor: themeDef.swatchAccent,
+                            }}
+                          >
+                            <span>
+                              {themeDef.isGlassSurface ? '✦ ' : ''}Aa · John 1:5
+                            </span>
+                            <span
+                              className={styles.swatchDot}
+                              style={{
+                                width: '14px',
+                                height: '14px',
+                                backgroundColor: themeDef.swatchAccent,
+                              }}
+                            />
+                          </div>
+                          <div className={styles.themeCardTitleRow}>
+                            <span className={styles.themeCardName}>
+                              {themeDef.label}
+                            </span>
+                            <span className={styles.featureBadge}>
+                              {isActive ? '✓' : themeDef.contrastNote}
+                            </span>
+                          </div>
+                          <span className={styles.themeCardTagline}>
+                            {themeDef.tagline}
+                          </span>
+                        </button>
+                      );
+                    },
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* 4. FONT & ANIMATION */}
+            {activeSection === 'reading' && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--space-5)',
+                }}
+              >
+                <div>
+                  <div className={styles.settingLabel}>Scripture Font</div>
+                  <div className={styles.themeButtons}>
+                    <button
+                      type="button"
+                      className={`${styles.themeBtn} ${fontFamily === 'serif' ? styles.themeBtnActive : ''}`}
+                      onClick={() => handleFontChange('serif')}
+                    >
+                      Serif
+                    </button>
+                    <button
+                      type="button"
+                      className={`${styles.themeBtn} ${fontFamily === 'sans' ? styles.themeBtnActive : ''}`}
+                      onClick={() => handleFontChange('sans')}
+                    >
+                      Sans Serif
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div className={styles.settingLabel}>
+                    Page Loading Animation Style
+                  </div>
+                  <div
+                    className={styles.themeButtons}
+                    style={{ flexWrap: 'wrap' }}
+                  >
+                    {(
+                      [
+                        { id: '3d-turn', label: '3D Book Turn' },
+                        { id: 'liquid-glass', label: 'Liquid Shimmer' },
+                        { id: 'calm', label: 'Calm Fade' },
+                        { id: 'instant', label: 'Instant' },
+                      ] as const
+                    ).map((anim) => (
+                      <button
+                        key={anim.id}
+                        type="button"
+                        className={`${styles.themeBtn} ${pageAnimStyle === anim.id ? styles.themeBtnActive : ''}`}
+                        onClick={() => handleAnimationChange(anim.id)}
+                      >
+                        {anim.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 5. VOICE NAVIGATION */}
+            {activeSection === 'voice' && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--space-3)',
+                }}
+              >
+                <p
+                  style={{
+                    fontSize: 'var(--text-sm)',
+                    color: 'var(--color-text-secondary)',
+                    margin: 0,
+                  }}
+                >
+                  Set once and Understand Bible remembers your choice until you
+                  change it here. Works with &ldquo;John 316&rdquo;, &ldquo;John
+                  4:4&rdquo;, &ldquo;Psalm 231&rdquo;, and spoken numbers.
+                </p>
+                <div
+                  className={styles.themeButtons}
+                  style={{ flexWrap: 'wrap' }}
+                >
+                  {(
+                    [
+                      { id: 'tap', label: 'Tap to Speak' },
+                      {
+                        id: 'always',
+                        label: 'Always Listening (Hands-Free)',
+                      },
+                      { id: 'off', label: 'Off' },
+                    ] as Array<{ id: VoiceMicMode; label: string }>
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`${styles.themeBtn} ${voicePrefs.mode === opt.id ? styles.themeBtnActive : ''}`}
+                      onClick={async () => {
+                        if (opt.id !== 'off' && !voicePrefs.permissionGranted) {
+                          const res = await requestMicPermissionOnce();
+                          setMicStatusMsg(res.message);
+                          if (!res.granted) return;
+                        }
+                        const updated = saveVoicePrefs({ mode: opt.id });
+                        setVoicePrefs(updated);
+                        if (opt.id === 'always') {
+                          setMicStatusMsg(
+                            'Always Listening enabled — say a verse anytime until you turn it off here.',
+                          );
+                        } else if (opt.id === 'off') {
+                          setMicStatusMsg('Voice navigation turned off.');
+                        } else {
+                          setMicStatusMsg('Tap-to-Speak mode saved.');
+                        }
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className={styles.themeBtn}
+                    onClick={async () => {
+                      const res = await requestMicPermissionOnce();
+                      setMicStatusMsg(res.message);
+                      setVoicePrefs(loadVoicePrefs());
+                    }}
+                  >
+                    {voicePrefs.permissionGranted
+                      ? '✓ Mic Saved (Test)'
+                      : 'Enable Microphone (1-Time)'}
+                  </button>
+                </div>
+                {micStatusMsg && (
+                  <div className={styles.statusNotice} role="status">
+                    {micStatusMsg}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 6. DESKTOP & TOOLS */}
+            {activeSection === 'desktop' && (
+              <div
+                style={{
+                  display: 'flex',
+                  gap: 'var(--space-2)',
+                  flexWrap: 'wrap',
+                }}
+              >
                 <Link
-                  key={loc}
-                  href="/settings"
-                  locale={loc}
+                  href="/download"
+                  locale={currentLocale}
                   style={{ textDecoration: 'none' }}
                 >
                   <div
-                    className={`${styles.themeBtn} ${loc === currentLocale ? styles.themeBtnActive : ''}`}
+                    className={`${styles.themeBtn} ${styles.themeBtnActive}`}
                   >
-                    {localeNames[loc]}
+                    💻 Download Windows App (Rust / Tauri)
                   </div>
                 </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Color Palette Switcher */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Color Palette</div>
-            <p
-              style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                marginBlockEnd: 'var(--space-2)',
-              }}
-            >
-              Choose your overall interface warmth &amp; accent heritage.
-              Applies across paper modes and adds subtle accent tints to glass
-              themes.
-            </p>
-            <div className={styles.paletteGrid}>
-              {UI_PALETTE_CATALOG.map((pal) => {
-                const isActive = activePalette === pal.id;
-                return (
-                  <button
-                    type="button"
-                    key={pal.id}
-                    aria-pressed={isActive}
-                    className={`${styles.paletteCard} ${isActive ? styles.paletteCardActive : ''}`}
-                    onClick={() => handlePaletteChange(pal.id)}
-                  >
-                    <div className={styles.themeCardTitleRow}>
-                      <span className={styles.themeCardName}>{pal.label}</span>
-                      {isActive && (
-                        <span className={styles.featureBadge}>✓ Active</span>
-                      )}
-                    </div>
-                    <div className={styles.swatchRow} aria-hidden="true">
-                      {pal.swatches.map((hex) => (
-                        <span
-                          key={hex}
-                          className={styles.swatchDot}
-                          style={{ backgroundColor: hex }}
-                          title={hex}
-                        />
-                      ))}
-                    </div>
-                    <span className={styles.themeCardTagline}>
-                      {pal.tagline}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Theme Modes (Daylight Paper + Evening Glass) */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Theme</div>
-            <p
-              style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                marginBlockEnd: 'var(--space-1)',
-              }}
-            >
-              Every theme uses high-contrast headings and readable badges across
-              Home, Geography, Explore, Profile, and Reader.
-            </p>
-
-            <div className={styles.themeGroupLabel}>Daylight &amp; Paper</div>
-            <div className={styles.themeSwatchGrid}>
-              {UI_THEME_CATALOG.filter((t) => t.category === 'daylight').map(
-                (themeDef) => {
-                  const isActive = activeTheme === themeDef.id;
-                  return (
-                    <button
-                      type="button"
-                      key={themeDef.id}
-                      aria-pressed={isActive}
-                      className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
-                      onClick={() => handleThemeChange(themeDef.id)}
-                    >
-                      <div
-                        className={styles.themePreviewBar}
-                        style={{
-                          backgroundColor: themeDef.swatchBg,
-                          color: themeDef.swatchText,
-                          borderColor: themeDef.swatchAccent,
-                        }}
-                      >
-                        <span>Aa · John 1:5</span>
-                        <span
-                          className={styles.swatchDot}
-                          style={{
-                            width: '14px',
-                            height: '14px',
-                            backgroundColor: themeDef.swatchAccent,
-                          }}
-                        />
-                      </div>
-                      <div className={styles.themeCardTitleRow}>
-                        <span className={styles.themeCardName}>
-                          {themeDef.label}
-                        </span>
-                        <span className={styles.featureBadge}>
-                          {isActive ? '✓' : themeDef.contrastNote}
-                        </span>
-                      </div>
-                      <span className={styles.themeCardTagline}>
-                        {themeDef.tagline}
-                      </span>
-                    </button>
-                  );
-                },
-              )}
-            </div>
-
-            <div className={styles.themeGroupLabel}>Evening &amp; Glass</div>
-            <div className={styles.themeSwatchGrid}>
-              {UI_THEME_CATALOG.filter((t) => t.category === 'evening').map(
-                (themeDef) => {
-                  const isActive = activeTheme === themeDef.id;
-                  return (
-                    <button
-                      type="button"
-                      key={themeDef.id}
-                      aria-pressed={isActive}
-                      className={`${styles.themeSwatchCard} ${isActive ? styles.themeSwatchCardActive : ''}`}
-                      onClick={() => handleThemeChange(themeDef.id)}
-                    >
-                      <div
-                        className={styles.themePreviewBar}
-                        style={{
-                          backgroundColor: themeDef.swatchSurface,
-                          color: themeDef.swatchText,
-                          borderColor: themeDef.swatchAccent,
-                        }}
-                      >
-                        <span>
-                          {themeDef.isGlassSurface ? '✦ ' : ''}Aa · John 1:5
-                        </span>
-                        <span
-                          className={styles.swatchDot}
-                          style={{
-                            width: '14px',
-                            height: '14px',
-                            backgroundColor: themeDef.swatchAccent,
-                          }}
-                        />
-                      </div>
-                      <div className={styles.themeCardTitleRow}>
-                        <span className={styles.themeCardName}>
-                          {themeDef.label}
-                        </span>
-                        <span className={styles.featureBadge}>
-                          {isActive ? '✓' : themeDef.contrastNote}
-                        </span>
-                      </div>
-                      <span className={styles.themeCardTagline}>
-                        {themeDef.tagline}
-                      </span>
-                    </button>
-                  );
-                },
-              )}
-            </div>
-          </div>
-
-          {/* Font Selection */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Font</div>
-            <div className={styles.themeButtons}>
-              <button
-                type="button"
-                className={`${styles.themeBtn} ${fontFamily === 'serif' ? styles.themeBtnActive : ''}`}
-                onClick={() => handleFontChange('serif')}
-              >
-                Serif
-              </button>
-              <button
-                type="button"
-                className={`${styles.themeBtn} ${fontFamily === 'sans' ? styles.themeBtnActive : ''}`}
-                onClick={() => handleFontChange('sans')}
-              >
-                Sans Serif
-              </button>
-            </div>
-          </div>
-
-          {/* Voice Bible Navigation (One-Time Setup) */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>
-              Voice Bible Navigation (One-Time Setup)
-            </div>
-            <p
-              style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                marginBlockEnd: 'var(--space-2)',
-              }}
-            >
-              Set once and Understand Bible remembers your choice until you
-              change it here. Works with &ldquo;John 316&rdquo;, &ldquo;John
-              4:4&rdquo;, &ldquo;Psalm 231&rdquo;, and spoken numbers.
-            </p>
-            <div className={styles.themeButtons} style={{ flexWrap: 'wrap' }}>
-              {(
-                [
-                  { id: 'tap', label: 'Tap to Speak' },
-                  { id: 'always', label: 'Always Listening (Hands-Free)' },
-                  { id: 'off', label: 'Off' },
-                ] as Array<{ id: VoiceMicMode; label: string }>
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  className={`${styles.themeBtn} ${voicePrefs.mode === opt.id ? styles.themeBtnActive : ''}`}
-                  onClick={async () => {
-                    if (opt.id !== 'off' && !voicePrefs.permissionGranted) {
-                      const res = await requestMicPermissionOnce();
-                      setMicStatusMsg(res.message);
-                      if (!res.granted) return;
-                    }
-                    const updated = saveVoicePrefs({ mode: opt.id });
-                    setVoicePrefs(updated);
-                    if (opt.id === 'always') {
-                      setMicStatusMsg(
-                        'Always Listening enabled — say a verse anytime until you turn it off here.',
-                      );
-                    } else if (opt.id === 'off') {
-                      setMicStatusMsg('Voice navigation turned off.');
-                    } else {
-                      setMicStatusMsg('Tap-to-Speak mode saved.');
-                    }
-                  }}
+                <Link
+                  href="/wallpapers"
+                  locale={currentLocale}
+                  style={{ textDecoration: 'none' }}
                 >
-                  {opt.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={styles.themeBtn}
-                onClick={async () => {
-                  const res = await requestMicPermissionOnce();
-                  setMicStatusMsg(res.message);
-                  setVoicePrefs(loadVoicePrefs());
-                }}
-              >
-                {voicePrefs.permissionGranted
-                  ? '✓ Mic Saved (Test)'
-                  : 'Enable Microphone (1-Time)'}
-              </button>
-            </div>
-            {micStatusMsg && (
-              <div className={styles.statusNotice} role="status">
-                {micStatusMsg}
+                  <div className={styles.themeBtn}>🖼 Daily Wallpapers</div>
+                </Link>
+                <Link
+                  href="/widget"
+                  locale={currentLocale}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <div className={styles.themeBtn}>🧩 Daily Verse Widget</div>
+                </Link>
+                <Link
+                  href="/library"
+                  locale={currentLocale}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <div className={styles.themeBtn}>🏛 Licensed Library</div>
+                </Link>
               </div>
             )}
-          </div>
 
-          {/* Page Loading & Transition Animation Style */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>
-              Page Loading Animation Style
-            </div>
-            <div className={styles.themeButtons} style={{ flexWrap: 'wrap' }}>
-              {(
-                [
-                  { id: '3d-turn', label: '3D Book Turn' },
-                  { id: 'liquid-glass', label: 'Liquid Shimmer' },
-                  { id: 'calm', label: 'Calm Fade' },
-                  { id: 'instant', label: 'Instant' },
-                ] as const
-              ).map((anim) => (
-                <button
-                  key={anim.id}
-                  type="button"
-                  className={`${styles.themeBtn} ${pageAnimStyle === anim.id ? styles.themeBtnActive : ''}`}
-                  onClick={() => handleAnimationChange(anim.id)}
-                >
-                  {anim.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Wallpapers & Desktop/Mobile Widget Quick Links */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>
-              Desktop (Tauri) &amp; Mobile Studio Tools
-            </div>
-            <div
-              style={{
-                display: 'flex',
-                gap: 'var(--space-2)',
-                marginBlockStart: 'var(--space-2)',
-                flexWrap: 'wrap',
-              }}
-            >
-              <Link
-                href="/wallpapers"
-                locale={currentLocale}
-                style={{ textDecoration: 'none' }}
+            {/* 7. BIBLE & SETUP */}
+            {activeSection === 'profile' && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--space-4)',
+                }}
               >
-                <div className={styles.themeBtn}>🖼 Wallpapers</div>
-              </Link>
-              <Link
-                href="/widget"
-                locale={currentLocale}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.themeBtn}>🧩 Daily Verse Widget</div>
-              </Link>
-              <Link
-                href="/library"
-                locale={currentLocale}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={styles.themeBtn}>🏛 Licensed Library</div>
-              </Link>
-              <Link
-                href="/download"
-                locale={currentLocale}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={`${styles.themeBtn} ${styles.themeBtnActive}`}>
-                  💻 Download for Windows
+                <div>
+                  <div className={styles.settingLabel}>Tradition</div>
+                  <div className={styles.settingValue}>{traditionLabel}</div>
                 </div>
-              </Link>
-            </div>
-          </div>
-
-          {/* Tradition & Primary Edition from Onboarding */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Tradition</div>
-            <div className={styles.settingValue}>{traditionLabel}</div>
-          </div>
-
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Primary Translation</div>
-            <div className={styles.settingValue}>{primaryEditionLabel}</div>
-          </div>
-
-          {/* Onboarding Setup & Reset */}
-          <div className={styles.settingGroup}>
-            <div className={styles.settingLabel}>Setup &amp; Profile</div>
-            <p
-              style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                marginBlockEnd: 'var(--space-3)',
-              }}
-            >
-              Re-visit the liquid glass onboarding wizard or clear local reading
-              state to preview the fresh new-user experience.
-            </p>
-            <div
-              style={{
-                display: 'flex',
-                gap: 'var(--space-3)',
-                flexWrap: 'wrap',
-              }}
-            >
-              <Link
-                href="/onboarding?rerun=1"
-                locale={currentLocale}
-                style={{ textDecoration: 'none' }}
-              >
-                <div className={`${styles.themeBtn} ${styles.themeBtnActive}`}>
-                  Re-run Setup Wizard →
+                <div>
+                  <div className={styles.settingLabel}>Primary Translation</div>
+                  <div className={styles.settingValue}>
+                    {primaryEditionLabel}
+                  </div>
                 </div>
-              </Link>
-              <button
-                type="button"
-                className={styles.themeBtn}
-                onClick={handleResetAll}
-              >
-                Reset New-User State
-              </button>
-            </div>
-          </div>
+                <div>
+                  <div className={styles.settingLabel}>Setup &amp; Reset</div>
+                  <p
+                    style={{
+                      fontSize: 'var(--text-xs)',
+                      color: 'var(--color-text-secondary)',
+                      marginBlockEnd: 'var(--space-3)',
+                    }}
+                  >
+                    Re-visit the onboarding wizard or clear local reading state
+                    to preview the fresh new-user experience.
+                  </p>
+                  <div
+                    style={{
+                      display: 'flex',
+                      gap: 'var(--space-3)',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <Link
+                      href="/onboarding?rerun=1"
+                      locale={currentLocale}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <div
+                        className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                      >
+                        Re-run Setup Wizard →
+                      </div>
+                    </Link>
+                    <button
+                      type="button"
+                      className={styles.themeBtn}
+                      onClick={handleResetAll}
+                    >
+                      Reset New-User State
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
         </div>
       </PageContent>
     </>

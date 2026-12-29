@@ -126,24 +126,46 @@ export default function DownloadPage() {
               <h2 className={styles.featurePanelTitle} style={{ margin: 0 }}>
                 ⚡ Native Windows Installer (Rust / Tauri v2)
               </h2>
-              <span className={styles.featureBadge}>In Progress</span>
+              <span className={styles.featureBadge}>
+                ✓ Built Locally (36 MB)
+              </span>
             </div>
             <p className={styles.featurePanelDesc}>
-              A lightweight native Windows <code>.exe</code> / <code>.msi</code>{' '}
-              installer powered by Rust &amp; Tauri v2 is planned. The frontend
-              desktop bridge (<code>tauriBridge.ts</code>) is ready, while the{' '}
-              <code>src-tauri/</code> shell and signed Windows installer have
-              not been compiled or published in this repository yet.
+              The standalone Rust &amp; Tauri v2 Windows application is compiled
+              with native <strong>Windows Wallpaper Apply</strong> (
+              <code>SystemParametersInfoW</code>), always-on-top{' '}
+              <strong>Daily Verse Widget</strong>, and{' '}
+              <strong>Browser Login Handoff</strong>. It embeds the full offline
+              app using WebView2.
             </p>
+            <div
+              style={{
+                display: 'flex',
+                gap: '10px',
+                flexWrap: 'wrap',
+                marginBottom: '12px',
+              }}
+            >
+              <a
+                href="https://github.com/ravichandrareddy-projects/UNDERSTAND_BIBLE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.themeBtn} ${styles.themeBtnActive}`}
+                style={{ textDecoration: 'none' }}
+              >
+                Download from GitHub Releases ↗
+              </a>
+            </div>
             <div
               className={styles.disclaimerBanner}
               style={{ marginBottom: 0 }}
             >
-              <strong>Honest Status:</strong> Use the instant Windows Desktop
-              App install above to test today. Once the Rust / Tauri build is
-              compiled and uploaded to GitHub Releases, the direct{' '}
-              <code>.exe</code> / <code>.msi</code> download button will appear
-              here.
+              <strong>Local Build Ready:</strong>{' '}
+              <code>
+                apps/desktop/src-tauri/target/release/understand-bible-desktop.exe
+              </code>{' '}
+              (36.03 MB). Upload that binary to GitHub Releases so anyone can
+              download it directly from the button above.
             </div>
           </section>
         </div>

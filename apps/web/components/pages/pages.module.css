@@ -657,3 +657,85 @@
   line-height: 1.55;
   margin-bottom: 18px;
 }
+
+/* Settings Side-Headings Split Layout */
+.settingsSplitLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .settingsSplitLayout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.settingsSidebar {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+@media (min-width: 768px) {
+  .settingsSidebar {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+.settingsSideBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border, var(--color-border));
+  background-color: var(--color-card-bg, var(--color-bg-elevated));
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.settingsSideBtn:hover {
+  border-color: var(--color-card-hover-border, var(--color-accent));
+}
+
+.settingsSideBtnActive {
+  border: 1.5px solid var(--color-pill-active-border, var(--color-accent));
+  background-color: var(--color-pill-active-bg, var(--color-primary));
+  color: var(--color-pill-active-text, #ffffff);
+}
+
+.settingsSideIcon {
+  font-size: 16px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.settingsSideText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.settingsSideTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.settingsSideSummary {
+  font-size: 11px;
+  opacity: 0.78;
+  white-space: nowrap;
+}
