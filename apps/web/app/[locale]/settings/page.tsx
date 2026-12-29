@@ -109,10 +109,14 @@ export default function SettingsPage() {
     useState<PageAnimationStyle>('3d-turn');
   const [voicePrefs, setVoicePrefs] = useState<VoicePrefs>(DEFAULT_VOICE_PREFS);
   const [micStatusMsg, setMicStatusMsg] = useState<string | null>(null);
-  const [runningInTauri, setRunningInTauri] = useState(false);
+  const [runningInTauri, setRunningInTauri] = useState(
+    process.env.NEXT_PUBLIC_IS_TAURI === '1',
+  );
 
   useEffect(() => {
-    setRunningInTauri(isTauriNative());
+    setRunningInTauri(
+      process.env.NEXT_PUBLIC_IS_TAURI === '1' || isTauriNative(),
+    );
   }, []);
 
   useEffect(() => {
